@@ -20,6 +20,21 @@
     font-family: "Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",sans-serif;
     color: #8A93A3; font-size: 15px;
   }
+  /* ---- 日経電子版の記事本文に合わせた組み方（カードに "layout":"nikkei" があるときだけ） ---- */
+  .nk { font-family: "Hiragino Sans","Hiragino Sans JP",-apple-system,BlinkMacSystemFont,"Noto Sans JP","Noto Sans CJK JP",sans-serif; color: #333; }
+  .nk-body { font-size: 16px; line-height: 1.8; letter-spacing: normal; overflow-wrap: break-word; max-width: 38em; }
+  .nk-body p.nk-p { margin: 0 0 1em; }
+  .nk-title { font-size: 20px; font-weight: 700; line-height: 1.5; margin: 0 0 10px; color: #333; }
+  .nk-meta { font-size: 14px; color: #666; line-height: 1.6; margin: 0 0 18px; }
+  .nk-h { position: relative; padding-left: 16px; margin: 2em 0 1em; font-size: 1em; font-weight: 700; line-height: 1.5; color: #333; }
+  .nk-h::before { content: ""; position: absolute; left: 0; top: 0; width: 4px; height: 100%; background: #757575; }
+  .nk-fig { margin: 1em 0 1.4em; padding: 0; }
+  .nk-fig img { display: block; width: 100%; height: auto; border: 0; border-radius: 0; }
+  .nk-fig figcaption { font-size: 12px; line-height: 1.65; color: #333; text-align: left; margin-top: 6px; }
+  .nk-sum { background: #FBF7EC; border-top: 2px solid #C9A85C; padding: 12px 16px 2px; margin: 1.2em 0 1.4em; font-size: 0.94em; line-height: 1.85; }
+  .nk-sum-label { display: block; font-size: 12px; font-weight: 700; color: #9A7A2E; letter-spacing: 0.08em; margin-bottom: 4px; }
+  @media (min-width: 752px) { .nk-title { font-size: 24px; } .nk-h { font-size: 1.25em; } }
+  @media (min-width: 1232px) { .nk-body { font-size: 18px; } .nk-title { font-size: 26px; line-height: 1.35; } }
 </style>
 <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
 <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
@@ -83,7 +98,7 @@ function renderInline(text, key) {
 }
 
 // ---- 行配列の整形(段落・リスト)。onPickで文タップ選択に対応 ----
-function Lines({ lines, k, onPick, selected, note }) {
+function Lines({ lines, k, onPick, selected, note, nk }) {
   const out = [];
   let list = null;
   const pickStyle = (raw) => ({
@@ -154,6 +169,15 @@ function Lines({ lines, k, onPick, selected, note }) {
     const img = line.match(/^!\[([^\]]*)\]\(([^)\s]+)\)$/);
     if (img) {
       flush(i);
+      if (nk) {
+        out.push(
+          <figure key={`${k}-f${i}`} className="nk-fig">
+            <a href={img[2]} target="_blank" rel="noopener"><img src={img[2]} alt={img[1]} loading="lazy" /></a>
+            <figcaption>{img[1]}</figcaption>
+          </figure>
+        );
+        return;
+      }
       out.push(
         <figure key={`${k}-f${i}`} style={{ margin: "10px 0 22px", padding: 0 }}>
           <a href={img[2]} target="_blank" rel="noopener"><img
@@ -183,6 +207,27 @@ function Lines({ lines, k, onPick, selected, note }) {
     if (!line) return;
     const prevProse = i > 0 && isProse(lines[i - 1]);
     const nextProse = isProse(lines[i + 1]);
+    if (nk) {
+      // 太字だけの1行は中見出し（左に縦線）
+      const sub = line.match(/^\*\*([^*]+)\*\*$/);
+      if (sub && !/^(補足|用語メモ|まとめ)/.test(sub[1])) {
+        noteRun = null;
+        out.push(<h4 key={`${k}-h${i}`} className="nk-h" onClick={() => onPick && onPick(raw)}>{sub[1]}</h4>);
+        return;
+      }
+      // まとめ：本文と分けた枠
+      const sm = line.match(/^\*\*まとめ\*\*[：:]\s*(.*)$/);
+      if (sm) {
+        noteRun = null;
+        out.push(
+          <div key={`${k}-s${i}`} className="nk-sum" onClick={() => onPick && onPick(raw)}>
+            <span className="nk-sum-label">まとめ</span>
+            <p className="nk-p">{renderInline(sm[1], `${k}-s${i}`)}</p>
+          </div>
+        );
+        return;
+      }
+    }
     // 補足・用語メモは本文と区別する枠で表示（空行なしの続きの行も同じ枠）
     const kind = /^\*\*補足/.test(line) ? "note" : /^\*\*用語メモ/.test(line) ? "term" : (noteRun && prevProse ? noteRun : null);
     const isNote = !!kind;
@@ -199,8 +244,9 @@ function Lines({ lines, k, onPick, selected, note }) {
     out.push(
       <p
         key={`${k}-p${i}`}
+        className={nk ? "nk-p" : undefined}
         onClick={() => onPick && onPick(raw)}
-        style={{ margin: nextProse ? (isNote ? "0" : "0 0 0.2em") : "0 0 1.1em", lineHeight: 1.95, ...pickStyle(raw), ...noteStyle,
+        style={{ margin: nk ? (isNote ? (nextProse ? "0" : "0 0 1em") : "0 0 1em") : nextProse ? (isNote ? "0" : "0 0 0.2em") : "0 0 1.1em", lineHeight: nk ? (isNote ? 1.8 : 1.8) : 1.95, ...pickStyle(raw), ...noteStyle,
           ...(isNote && prevProse ? { borderTopLeftRadius: 0, borderTopRightRadius: 0, paddingTop: 2 } : {}),
           ...(isNote && nextProse ? { borderBottomLeftRadius: 0, borderBottomRightRadius: 0, paddingBottom: 2 } : {}) }}
       >
@@ -441,6 +487,7 @@ function ReadingCards() {
 
   const active = notes.find((n) => n.id === activeId);
   const book = useMemo(() => (active ? parseBook(active.body) : null), [active]);
+  const nk = !!(active && active.layout === "nikkei");   // 日経電子版風の組み方（カードごとに指定）
   const allTags = [...new Set(notes.flatMap((n) => n.tags))];
 
   const filtered = notes
@@ -583,7 +630,7 @@ function ReadingCards() {
     );
     const cur = curSec ? curSec.split("-").map(Number) : null;
     return (
-      <div style={{ minHeight: "100vh", background: N.group, color: N.text, fontFamily: SANS }}>
+      <div className={nk ? "nk" : undefined} style={{ minHeight: "100vh", background: N.group, color: nk ? "#333" : N.text, ...(nk ? {} : { fontFamily: SANS }) }}>
         {/* 上部：隠れるヘッダー＋いま読んでいる項＋進捗バー */}
         <div style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: 10, background: N.group }}>
           <div style={{ height: 48, marginTop: hdrHidden ? -48 : 0, transition: "margin-top .2s",
@@ -610,9 +657,10 @@ function ReadingCards() {
             <img src={active.cover} alt={active.title}
               style={{ display: "block", width: 120, height: "auto", margin: "8px auto 24px", borderRadius: 4, boxShadow: "0 2px 12px rgba(8,19,26,0.18)" }} />
           )}
-          <h1 style={{ fontSize: 22, fontWeight: 700, lineHeight: 1.55, margin: "0 0 8px", letterSpacing: "0.02em" }}>{active.title}</h1>
-          {active.author && <div style={{ fontSize: 13.5, color: N.sub, marginBottom: 12 }}>{active.author}</div>}
-          {active.tags.length > 0 && (
+          {nk ? <h1 className="nk-title">{active.title}</h1>
+            : <h1 style={{ fontSize: 22, fontWeight: 700, lineHeight: 1.55, margin: "0 0 8px", letterSpacing: "0.02em" }}>{active.title}</h1>}
+          {active.author && (nk ? <div className="nk-meta">{active.author}</div> : <div style={{ fontSize: 13.5, color: N.sub, marginBottom: 12 }}>{active.author}</div>)}
+          {!nk && active.tags.length > 0 && (
             <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 24 }}>
               {active.tags.map((t) => (
                 <span key={t} style={{ fontSize: 12, color: N.sub, background: N.soft, borderRadius: 999, padding: "3px 10px" }}>#{t}</span>
@@ -620,8 +668,8 @@ function ReadingCards() {
             </div>
           )}
           {hasText(book.preamble) && (
-            <div style={{ fontSize: 16, lineHeight: 2, letterSpacing: "0.03em", marginBottom: 8 }}>
-              <Lines lines={book.preamble} k="pre" note />
+            <div className={nk ? "nk-body" : undefined} style={nk ? { marginBottom: 8 } : { fontSize: 16, lineHeight: 2, letterSpacing: "0.03em", marginBottom: 8 }}>
+              <Lines lines={book.preamble} k="pre" note nk={nk} />
             </div>
           )}
           </div>
@@ -647,7 +695,7 @@ function ReadingCards() {
                     <div style={{ background: N.bg, borderRadius: 14, overflow: "hidden" }}>
                       {hasText(c.intro) && (
                         <div style={{ fontSize: 14.5, color: N.sub, lineHeight: 1.9, padding: "14px 16px 2px", borderBottom: `1px solid ${N.line}` }}>
-                          <Lines lines={c.intro} k={`c${ci}`} note />
+                          <Lines lines={c.intro} k={`c${ci}`} note nk={nk} />
                         </div>
                       )}
                       {c.sections.map((sx, si) => {
@@ -663,8 +711,9 @@ function ReadingCards() {
                               <span style={{ alignSelf: "center" }}>{chev(sOpen)}</span>
                             </button>
                             {sOpen && (
-                              <div style={{ fontSize: 16, lineHeight: 2, letterSpacing: "0.03em", padding: "0 16px 8px" }}>
-                                <Lines lines={sx.lines} k={key} note />
+                              <div className={nk ? "nk-body" : undefined} style={nk ? { padding: "4px 16px 8px" } : { fontSize: 16, lineHeight: 2, letterSpacing: "0.03em", padding: "0 16px 8px" }}>
+                                {nk && isSum ? <div className="nk-sum"><span className="nk-sum-label">この章のまとめ</span><Lines lines={sx.lines} k={key} note nk={nk} /></div>
+                                  : <Lines lines={sx.lines} k={key} note nk={nk} />}
                                 <div style={{ textAlign: "center", margin: "8px 0 16px" }}>
                                   <button onClick={() => closeSec(key)}
                                     style={{ border: `1px solid ${N.line}`, borderRadius: 999, background: N.bg, color: N.sub, fontSize: 13, padding: "9px 22px", cursor: "pointer" }}>
@@ -714,7 +763,7 @@ function ReadingCards() {
       }
     };
     return (
-      <div style={page}>
+      <div className={nk ? "nk" : undefined} style={nk ? { ...page, maxWidth: 780, color: "#333", fontFamily: undefined } : page}>
         <header
           style={{
             position: "sticky", top: 0, zIndex: 10, background: C.paper,
@@ -760,14 +809,15 @@ function ReadingCards() {
               style={{ display: "block", width: mobile ? 128 : 140, height: "auto", margin: "4px auto 22px", borderRadius: 3,
                 boxShadow: "0 1px 2px rgba(35,58,92,0.18), 0 8px 20px rgba(35,58,92,0.18)" }} />
           )}
+          {nk ? <h1 className="nk-title">{active.title}</h1> : (<>
           <div style={{ height: 3, background: C.red, width: 56, marginBottom: 14 }} />
           <h1 style={{ fontFamily: SERIF, fontSize: mobile ? 22 : 24, margin: "0 0 6px", lineHeight: 1.5 }}>
             {active.title}
-          </h1>
-          {active.author && (
+          </h1></>)}
+          {active.author && (nk ? <div className="nk-meta">{active.author}</div> :
             <div style={{ fontSize: 13, color: C.faint, marginBottom: 8 }}>{active.author}</div>
           )}
-          {active.tags.length > 0 && (
+          {!nk && active.tags.length > 0 && (
             <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 16 }}>
               {active.tags.map((t) => (
                 <span key={t} style={{ fontSize: 11, color: C.red, border: `1px solid ${C.red}`, borderRadius: 999, padding: "1px 9px" }}>
@@ -778,8 +828,9 @@ function ReadingCards() {
           )}
 
           {hasText(book.preamble) && (
-            <div style={{ fontSize: mobile ? 16 : 14.5, color: C.ink, marginBottom: 18, paddingBottom: 14, borderBottom: `1px dashed ${C.rule}` }}>
+            <div className={nk ? "nk-body" : undefined} style={nk ? { marginBottom: 18, paddingBottom: 14, borderBottom: "1px solid #E5E5E5" } : { fontSize: mobile ? 16 : 14.5, color: C.ink, marginBottom: 18, paddingBottom: 14, borderBottom: `1px dashed ${C.rule}` }}>
               <Lines
+                nk={nk}
                 lines={book.preamble}
                 k="pre"
                 selected={sel ? sel.line : null}
@@ -832,9 +883,10 @@ function ReadingCards() {
                   </button>
 
                   {cOpen && (
-                    <div style={{ padding: mobile ? "0 0 20px" : "0 16px 14px 38px", fontSize: mobile ? 16.5 : 15 }}>
+                    <div style={{ padding: mobile ? "0 0 20px" : nk ? "0 18px 14px" : "0 16px 14px 38px", fontSize: mobile ? 16.5 : 15 }}>
                       {hasText(c.intro) && (
                         <Lines
+                          nk={nk}
                           lines={c.intro}
                           k={`c${ci}`}
                           selected={sel ? sel.line : null}
@@ -862,13 +914,21 @@ function ReadingCards() {
                               <span>{s.title}</span>
                             </button>
                             {sOpen && (
-                              <div style={{ padding: mobile ? "4px 0 22px" : "0 0 10px 24px", fontSize: mobile ? 16.5 : 14.5, letterSpacing: mobile ? "0.02em" : 0 }}>
-                                <Lines
-                                  lines={s.lines}
-                                  k={key}
-                                  selected={sel ? sel.line : null}
-                                  onPick={(raw) => pickLine(raw, serializeChapter(c))}
-                                />
+                              <div className={nk ? "nk-body" : undefined} style={nk ? { padding: "4px 0 14px" } : { padding: mobile ? "4px 0 22px" : "0 0 10px 24px", fontSize: mobile ? 16.5 : 14.5, letterSpacing: mobile ? "0.02em" : 0 }}>
+                                {(() => {
+                                  const body = (
+                                    <Lines
+                                      nk={nk}
+                                      lines={s.lines}
+                                      k={key}
+                                      selected={sel ? sel.line : null}
+                                      onPick={(raw) => pickLine(raw, serializeChapter(c))}
+                                    />
+                                  );
+                                  return nk && /まとめ$/.test(s.title)
+                                    ? <div className="nk-sum"><span className="nk-sum-label">この章のまとめ</span>{body}</div>
+                                    : body;
+                                })()}
                               </div>
                             )}
                           </div>
