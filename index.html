@@ -80,7 +80,7 @@ function useIsMobile() {
 }
 
 // ---- インライン整形 ----
-function renderInline(text, key) {
+function renderInline(text, key, plain) {
   const parts = [];
   let rest = text;
   let i = 0;
@@ -89,7 +89,7 @@ function renderInline(text, key) {
     const m = rest.match(re);
     if (!m) { parts.push(rest); break; }
     if (m.index > 0) parts.push(rest.slice(0, m.index));
-    if (m[2] !== undefined) parts.push(<strong key={`${key}-b${i}`}>{m[2]}</strong>);
+    if (m[2] !== undefined) parts.push(plain ? m[2] : <strong key={`${key}-b${i}`}>{m[2]}</strong>);   // plain：太字を使わない（日経風）
     else parts.push(<mark key={`${key}-m${i}`} style={{ background: `linear-gradient(transparent 55%, ${C.mark} 55%)`, color: "inherit", padding: "0 1px" }}>{m[3]}</mark>);
     rest = rest.slice(m.index + m[0].length);
     i++;
@@ -118,7 +118,7 @@ function Lines({ lines, k, onPick, selected, note, nk }) {
             onClick={() => onPick && onPick(it.raw)}
             style={{ marginBottom: 6, lineHeight: 1.9, ...pickStyle(it.raw) }}
           >
-            {renderInline(it.text, `${k}-${i}-${j}`)}
+            {renderInline(it.text, `${k}-${i}-${j}`, nk)}
           </li>
         ))}
       </Tag>
@@ -222,7 +222,7 @@ function Lines({ lines, k, onPick, selected, note, nk }) {
         out.push(
           <div key={`${k}-s${i}`} className="nk-sum" onClick={() => onPick && onPick(raw)}>
             <span className="nk-sum-label">まとめ</span>
-            <p className="nk-p">{renderInline(sm[1], `${k}-s${i}`)}</p>
+            <p className="nk-p">{renderInline(sm[1], `${k}-s${i}`, true)}</p>
           </div>
         );
         return;
@@ -250,7 +250,12 @@ function Lines({ lines, k, onPick, selected, note, nk }) {
           ...(isNote && prevProse ? { borderTopLeftRadius: 0, borderTopRightRadius: 0, paddingTop: 2 } : {}),
           ...(isNote && nextProse ? { borderBottomLeftRadius: 0, borderBottomRightRadius: 0, paddingBottom: 2 } : {}) }}
       >
-        {renderInline(line, `${k}-p${i}`)}
+        {(() => {
+          if (!nk) return renderInline(line, `${k}-p${i}`);
+          // 日経風：本文の太字はなし。補足・用語メモの見出し語だけ太字で残す
+          const lab = line.match(/^\*\*((?:補足|用語メモ)[^*]*)\*\*([：:]?)(.*)$/);
+          return lab ? [<strong key="lab">{lab[1]}</strong>, lab[2], ...renderInline(lab[3], `${k}-p${i}`, true)] : renderInline(line, `${k}-p${i}`, true);
+        })()}
       </p>
     );
   });
