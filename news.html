@@ -74,6 +74,25 @@
   .sources{ margin:2em 0 0; padding-top:12px; border-top:1px solid var(--line); }
   .sources h4{ margin:0 0 6px; font-size:13px; color:#666; }
   .sources a{ display:block; font-size:14px; color:var(--tag); text-decoration:none; padding:4px 0; word-break:break-all; }
+  /* 写真（公式サイト・プレス素材からの出典付き引用。写真がない記事は色付きの札） */
+  .row{ display:flex; gap:12px; align-items:flex-start; }
+  .row .tx{ flex:1; min-width:0; }
+  .thumb{ width:104px; height:78px; object-fit:cover; flex-shrink:0; background:#eee; display:block; }
+  .phs{ width:104px; height:78px; flex-shrink:0; display:flex; align-items:flex-end; padding:6px 8px; color:#fff; font-size:10px; font-weight:700; line-height:1.25; }
+  .tophero{ width:100%; aspect-ratio:16/9; object-fit:cover; display:block; background:#eee; margin:0 0 10px; }
+  .qfig{ margin:1.2em 0 1.4em; padding:0; }
+  .qfig img{ display:block; width:100%; height:auto; max-height:460px; object-fit:cover; background:#eee; }
+  .qfig.hero{ margin:0 -18px 16px; }
+  .qfig.hero img{ aspect-ratio:3/2; max-height:none; }
+  .qfig.hero figcaption{ padding:0 18px; }
+  .qfig figcaption{ font-size:13px; line-height:1.65; color:#333; margin-top:6px; }
+  .qfig .cr{ display:block; font-size:11px; color:#999; margin-top:2px; }
+  .qfig .cr a{ color:#999; }
+  .plink{ display:block; border:1px solid var(--line); border-radius:4px; padding:10px 14px; margin:0 0 16px; font-size:14px; font-weight:700; text-decoration:none; color:#333; }
+  .plink small{ display:block; font-weight:400; color:#999; font-size:12px; margin-top:2px; }
+  .yt{ position:relative; aspect-ratio:16/9; margin:0 -18px 4px; background:#000; }
+  .yt iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; }
+  .ytc{ font-size:11px; color:#999; margin:0 0 16px; }
   @media (min-width:752px){ .nk-title{ font-size:27px; } .top .ttl{ font-size:26px; } .logo{ font-size:32px; } }
 </style>
 </head>
@@ -135,6 +154,53 @@
   var data = null, cat = "すべて";
   var short = function (t) { t = String(t || "").split(/[ 　――]/)[0]; return t.length > 14 ? t.slice(0, 13) + "…" : t; };
 
+
+  // ---- 写真まわり（Hotel Insight と同じ考え方：公式の写真を出典付きで引用、なければ色付きの札） ----
+  var heroQ = function (a) {
+    var qs = a.quote_photos || [];
+    for (var i = 0; i < qs.length; i++) { if (/^https:\/\//.test(qs[i].img || "") && /^https?:\/\//.test(qs[i].page || "")) return qs[i]; }
+    return null;
+  };
+  var grad = function (s) {
+    var h = 0; s = String(s || "");
+    for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 360;
+    return "linear-gradient(135deg,hsl(" + h + ",32%,30%),hsl(" + ((h + 40) % 360) + ",38%,46%))";
+  };
+  function thumb(a) {
+    var q = heroQ(a);
+    if (q) return '<img class="thumb" src="' + esc(q.img) + '" alt="" loading="lazy" onerror="this.remove()">';
+    return '<div class="phs" style="background:' + grad(a.headline) + '">' + esc((a.tags && a.tags[0]) || a.category || "NEWS") + "</div>";
+  }
+  function qfig(q, hero) {
+    return '<figure class="qfig' + (hero ? " hero" : "") + '"><img src="' + esc(q.img) + '" alt="' + esc(q.caption || "") + '" loading="lazy" onerror="this.closest(\'figure\').remove()">' +
+      "<figcaption>" + (q.render ? "<b>完成予想図</b>　" : "") + esc(q.caption || "") +
+      '<span class="cr">出典：' + esc(q.credit || q.site || "") + '（<a href="' + esc(q.page) + '" target="_blank" rel="noopener">' + esc(q.site || "元のページ") + "</a>）</span></figcaption></figure>";
+  }
+  function mediaBlock(a) {
+    var m = a.media || {};
+    if (m.type === "youtube" && /^[A-Za-z0-9_-]{11}$/.test(m.id || ""))
+      return '<div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/' + m.id + '?rel=0&playsinline=1" title="YouTube" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>' +
+        '<p class="ytc">公式YouTube' + (m.owner ? "：" + esc(m.owner) : "") + "</p>";
+    return "";
+  }
+  function plink(a) {
+    var l = a.photo_link || {};
+    if (!/^https:\/\//.test(l.url || "")) return "";
+    return '<a class="plink" href="' + esc(l.url) + '" target="_blank" rel="noopener">公式サイトで写真を見る ›<small>' + esc(l.site || l.url) + "</small></a>";
+  }
+  function withQuotes(html, a) {
+    var hq = heroQ(a);
+    (a.quote_photos || []).filter(function (q) { return q && q !== hq && /^https:\/\//.test(q.img || ""); }).forEach(function (q) {
+      var key = '<h2 class="nk-h">' + inline(q.section || "") + "</h2>";
+      var i = q.section ? html.indexOf(key) : -1;
+      if (i < 0) { html += qfig(q, false); return; }
+      var j = html.indexOf("</p>", i + key.length);
+      var at = j < 0 ? i + key.length : j + 4;
+      html = html.slice(0, at) + qfig(q, false) + html.slice(at);
+    });
+    return html;
+  }
+
   function renderTabs() {
     var books = [];
     (data.articles || []).forEach(function (a) { if (a.book && books.indexOf(a.book.title) < 0) books.push(a.book.title); });
@@ -156,9 +222,9 @@
     if (!arts.length) { $("#list").innerHTML = '<div class="empty">この本の記事はまだありません</div>'; return; }
     $("#list").innerHTML = arts.map(function (a, i) {
       var r = read[a.id] ? " read" : "";
-      if (i === 0) return '<article class="top' + r + '" data-id="' + esc(a.id) + '">' + rowMeta(a) +
+      if (i === 0) return '<article class="top' + r + '" data-id="' + esc(a.id) + '">' + (heroQ(a) ? '<img class="tophero" src="' + esc(heroQ(a).img) + '" alt="" onerror="this.remove()">' : "") + rowMeta(a) +
         '<h2 class="ttl">' + esc(a.headline) + '</h2><p class="lead">' + esc(a.summary_short || "") + "</p></article>";
-      return '<article class="item' + r + '" data-id="' + esc(a.id) + '">' + rowMeta(a) + '<h2 class="ttl">' + esc(a.headline) + "</h2></article>";
+      return '<article class="item' + r + '" data-id="' + esc(a.id) + '"><div class="row"><div class="tx">' + rowMeta(a) + '<h2 class="ttl">' + esc(a.headline) + "</h2></div>" + thumb(a) + "</div></article>";
     }).join("");
     [].forEach.call($("#list").querySelectorAll("article"), function (el) {
       el.onclick = function () { location.hash = el.getAttribute("data-id"); };
@@ -183,7 +249,8 @@
       '<h1 class="nk-title">' + esc(a.headline) + "</h1>" +
       '<p class="nk-meta">' + esc(fmtTime(a.datetime)) + (b.title ? "　関連書籍『" + esc(b.title) + "』" : "") + "</p>" +
       (a.summary_short ? '<p class="dsum">' + esc(a.summary_short) + "</p>" : "") +
-      '<div class="nk-body">' + md(a.body) + "</div>" + recall + tags + src;
+      (heroQ(a) ? qfig(heroQ(a), true) : "") + mediaBlock(a) + plink(a) +
+      '<div class="nk-body">' + withQuotes(md(a.body), a) + "</div>" + recall + tags + src;
   }
   function route() {
     var id = decodeURIComponent(location.hash.replace(/^#/, ""));
