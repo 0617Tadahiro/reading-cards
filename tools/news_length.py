@@ -4,9 +4,10 @@
 使い方: python3 tools/news_length.py [news/articles.json]
 文字数 = 見出し行と ** を除いた、空白以外の文字数。
 ニュース部分 = 「## 本で読み解く」より前の全部（用語・補足の箱を含む）。
-基準: 通常 = ニュース2000字以上・本で読み解く300〜600字
+基準: 通常 = ニュース2000字以上・本で読み解く300〜600字、1号に15〜17本まで
       豆知識 = ニュース1000字以上・本で読み解く200〜400字、1号に3〜5本
-問題があれば終了コード1。
+      1号20本前後。少ない分はエラーにしない（こじつけになるなら作らない）。
+問題（分量・見出しの外れ、通常が17本・豆知識が5本を超える）があれば終了コード1。
 """
 import json, re, sys
 
@@ -56,12 +57,18 @@ def main():
             flag.append("見出しの順番・欠け " + "/".join(heads))
         print(f"{a['id']:5} {t or '?':4} {cn:>6} {cb:>6}  {a['headline'][:28]}" + ("  ← " + "；".join(flag) if flag else ""))
         bad += flag
-    print(f"豆知識 {n_trivia} 本（1号3〜5本まで）")
+    n_normal = sum(1 for a in arts if a.get("article_type") == "通常")
+    print(f"合計 {len(arts)} 本（目安20本前後）／通常 {n_normal} 本（15〜17本）／豆知識 {n_trivia} 本（3〜5本）")
+    if n_normal > 17:
+        bad.append("通常の記事が17本を超えている")
+        print("← 通常の記事が17本を超えている")
     if n_trivia > 5:
         bad.append("豆知識が5本を超えている")
         print("← 豆知識が5本を超えている")
-    if len(arts) >= 20 and n_trivia < 3:
-        print("（参考）豆知識は3本未満")
+    if n_normal < 15:
+        print("（参考）通常の記事は15本未満。こじつけを避けた結果ならそのままでよい")
+    if n_trivia < 3:
+        print("（参考）豆知識は3本未満。こじつけを避けた結果ならそのままでよい")
     sys.exit(1 if bad else 0)
 
 
