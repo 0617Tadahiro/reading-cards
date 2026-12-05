@@ -58,5 +58,5 @@
 2. 本ごとに、直近1週間ほどのニュースをWeb検索で探す。本の主題に直接関係するものを優先し、毎日同じ本に偏らないよう、ここ数日の号で扱っていない本を優先する。実務寄りに限らず、本に関係すれば分野は問わない
 3. 1号あたり2〜4本。各記事は、事実（何が起きたか・背景・数字）を報道や公式発表から、自分の言葉で書く（原文の転載・長い引用はしない）。「本で読み解く」「この本で振り返る（recall）」はカードJSONに実際に書いてある内容だけを使い、本にない主張を本のものとして書かない
 4. 数字・日付・社名・施設名は出典で確認する。ホテルや会社の現在の持ち主・運営会社に触れるときは最新の状況を調べる
-5. 前の号を `news/archive/<その号の日付>.json` に移し、`news/archive/index.json`（`{app, today, dates:[{date,count}]}`）を作り直して7日分だけ残す（mybiz-news-data の `tools/archive.py` と同じやり方）
-6. 新しい `news/articles.json` を置き、JSONの妥当性を確認してから commit / push（作成者は Claude <noreply@anthropic.com>、メッセージは `news: update articles YYYY-MM-DD`）
+5. 新しい `news/articles.json` を置いたら、git add の前に `python3 tools/archive.py news/articles.json` を実行する。直前の号（HEAD の内容）が `news/archive/<その号の日付>.json` に移り、`news/archive/index.json`（`{app, today, dates:[{date,count}]}`）が作り直され、7日分だけ残る（同じ日付の号は上書き。mybiz-news-data の `tools/archive.py` と同じもの）
+6. JSONの妥当性を確認してから、`news/articles.json`・`news/archive` を commit / push（作成者は Claude <noreply@anthropic.com>、メッセージは `news: update articles YYYY-MM-DD`）
