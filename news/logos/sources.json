@@ -1,4 +1,41 @@
 {
-  "note": "図に添える会社ロゴの台帳。取得元は会社公式サイトの報道向けページ（ロゴのダウンロードがある所）かウィキメディア・コモンズだけ。ロゴは加工しない。",
-  "logos": []
+  "note": "図に添える会社ロゴの台帳。会社の公式サイトに今表示されているロゴを、ブラウザ（Playwright）でそのまま撮影したもの（ダウンロードはしない）。ロゴは加工しない。",
+  "logos": [
+    {
+      "file": "logos/integral.png",
+      "company": "インテグラル株式会社",
+      "from": "公式サイト",
+      "page": "https://www.integralkk.com/",
+      "method": "トップページのヘッダーのロゴ（a.logo）を撮影",
+      "retrieved": "2026-12-05",
+      "notes": ""
+    },
+    {
+      "file": "logos/advantage-partners.png",
+      "company": "株式会社アドバンテッジパートナーズ",
+      "from": "公式サイト",
+      "page": "https://www.advantagepartners.com/",
+      "method": "トップページのヘッダーのロゴを撮影",
+      "retrieved": "2026-12-05",
+      "notes": ""
+    },
+    {
+      "file": "logos/kadoya.png",
+      "company": "かどや製油株式会社",
+      "from": "公式サイト",
+      "page": "https://www.kadoya.com/",
+      "method": "トップページのヘッダーのロゴ（a.header__logo img）を撮影。タグライン「ひらけ、ごまの可能性。」と「SINCE 1858」も表示どおり含む",
+      "retrieved": "2026-12-05",
+      "notes": "ロゴの意味は https://www.kadoya.com/brand/ に説明あり"
+    },
+    {
+      "file": "logos/mitsui.png",
+      "company": "三井物産株式会社",
+      "from": "公式サイト",
+      "page": "https://www.mitsui.com/jp/ja/company/index.html",
+      "method": "会社情報ページの白地のヘッダーのロゴ（header svg）を撮影（トップページは動画の上の白抜き表示のため使わない）",
+      "retrieved": "2026-12-05",
+      "notes": ""
+    }
+  ]
 }
