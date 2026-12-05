@@ -142,7 +142,11 @@
   .struct .sitem b{display:inline-block;min-width:5.2em;color:#555;font-weight:700}
   /* 読書カード新聞：関連書籍と「この本で振り返る」 */
   .dbook{display:flex;align-items:center;gap:6px;font-size:14px;color:#333;margin:-8px 0 18px;line-height:1.5}
-  .dbook .bk{font-size:11px;font-weight:700;color:#fff;background:var(--navy);border-radius:4px;padding:1px 6px;white-space:nowrap}
+  .dbook .bauthor{font-size:13px;color:#666}
+  /* 関連書籍の札（一覧の見出しの上と、記事の冒頭で同じ形） */
+  .bookchip-row{margin:0 0 6px}
+  .bookchip{display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle;font-size:12px;font-weight:700;line-height:1.5;color:#2d5a8a;background:#e9f1fa;border-radius:4px;padding:2px 8px}
+  .item.read .bookchip{color:#8aa3bd;background:#f1f5fa}
   .recall{margin:2em 0 0;border-top:2px solid var(--navy);padding:14px 0 4px}
   .recall h4{margin:0 0 4px;font-size:17px;color:#333}
   .recall .rbook{font-size:13.5px;color:#666;margin:0 0 12px}
@@ -170,7 +174,8 @@
 </div>
 
 <div class="bnav" id="bnav">
-  <button id="navTop" class="on" onclick="setMode('feed')"><span class="ic">🏠</span>トップ</button>
+  <button onclick="location.href='../'"><span class="ic">📚</span>本棚</button>
+  <button id="navTop" class="on" onclick="setMode('feed')"><span class="ic">📰</span>ニュース</button>
   <button id="navSaved" onclick="setMode('saved')"><span class="ic">★</span>保存</button>
   <button onclick="load(true)"><span class="ic">⟳</span>更新</button>
 </div>
@@ -450,10 +455,11 @@ function recallBox(a){
 }
 function row(a){
   const thumb = mediaThumb(a);
-  const tag = (a.tags&&a.tags[0])?`<span class="tag">#${esc(a.tags[0])}</span>`:"";
+  const tag = (a.tags&&a.tags[0])?`<span class="tag">${esc(a.tags[0])}</span>`:"";
+  const bk = (a.book&&a.book.title)?`<div class="bookchip-row"><span class="bookchip">『${esc(a.book.title)}』</span></div>`:"";
   return `<div class="item ${isRead(a)?'read':''}" onclick="openDetail('${a.id}')">
     <div class="txt">
-      <h3 class="ttl">${esc(a.headline)}</h3>
+      ${bk}<h3 class="ttl">${esc(a.headline)}</h3>
       <div class="sub">${regionBadge(a)}<span>${ago(a.datetime)||fmtd(a.datetime)}</span>${tag}
         <button class="save-mini ${isSaved(a.id)?'on':''}" onclick="event.stopPropagation();toggleSave('${a.id}')">${isSaved(a.id)?'★':'☆'}</button>
       </div>
@@ -507,7 +513,7 @@ function openDetail(id){
       <h1 class="dtitle">${esc(a.headline)}</h1>
       ${a.original_title?`<div class="otitle">原題：${esc(a.original_title)}</div>`:""}
       <div class="dmeta">${fmtd(a.datetime)}${a.region?`　${esc(a.region==="国内"?"国内":(a.country||"海外"))}`:""}${a.source_name?`　出典：${esc(a.source_name)}`:""}</div>
-      ${a.book&&a.book.title?`<div class="dbook"><span class="bk">関連書籍</span>『${esc(a.book.title)}』${a.book.author?esc(a.book.author):""}</div>`:""}
+      ${a.book&&a.book.title?`<div class="dbook"><span class="bookchip">『${esc(a.book.title)}』</span>${a.book.author?`<span class="bauthor">${esc(a.book.author)}</span>`:""}</div>`:""}
       ${img}${credit}${photoLink(a)}
       <div class="body">${placeStruct(embedAfterFirst(withFigures(withQuotes(md(a.body), a), a), a), a)}</div>
       ${recallBox(a)}

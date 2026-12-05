@@ -35,6 +35,13 @@
   .nk-sum-label { display: block; font-size: 12px; font-weight: 700; color: #9A7A2E; letter-spacing: 0.08em; margin-bottom: 4px; }
   @media (min-width: 752px) { .nk-title { font-size: 24px; } .nk-h { font-size: 1.2em; } }
   @media (min-width: 1232px) { .nk-title { font-size: 26px; line-height: 1.35; } }
+  /* ---- 下のナビ（本棚／ニュース）。読書カード新聞（news/）の下のナビと同じ見た目 ---- */
+  .bnav{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 10px);transform:translateX(-50%);background:rgba(255,255,255,.94);backdrop-filter:saturate(180%) blur(12px);-webkit-backdrop-filter:saturate(180%) blur(12px);box-shadow:0 3px 14px rgba(0,0,0,.13);border-radius:24px;display:flex;gap:2px;padding:4px;z-index:80;transition:opacity .22s,transform .22s;font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN",-apple-system,BlinkMacSystemFont,"Noto Sans JP","Noto Sans CJK JP",sans-serif}
+  .bnav button,.bnav a{border:0;background:none;display:flex;align-items:center;gap:5px;font-size:11.5px;color:#9aa0a6;padding:7px 13px;border-radius:20px;cursor:pointer;font-weight:700;white-space:nowrap;text-decoration:none;font-family:inherit}
+  .bnav .ic{font-size:14px;line-height:1}
+  .bnav .on{color:#12383d;background:#eef1f6}
+  .bnav.hide{opacity:0;transform:translateX(-50%) translateY(26px);pointer-events:none}
+  body[data-view="add"] .bnav, body[data-view="sel"] .bnav{display:none}
 </style>
 <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
 <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
@@ -42,6 +49,15 @@
 </head>
 <body>
 <div id="root"><div class="app-loading">読み込み中…</div></div>
+<nav class="bnav" id="bnav">
+  <button class="on" onclick="window.dispatchEvent(new Event('rc-shelf'))"><span class="ic">📚</span>本棚</button>
+  <a href="news/"><span class="ic">📰</span>ニュース</a>
+</nav>
+<script>
+/* 下にスクロール中はナビを隠し、上に戻すと出す（読書カード新聞と同じ動き） */
+(function(){ let lastY=0; window.addEventListener("scroll",function(){ const nav=document.getElementById("bnav"); const y=window.scrollY;
+  if(y>lastY+8 && y>120) nav.classList.add("hide"); else if(y<lastY-8) nav.classList.remove("hide"); lastY=y; },{passive:true}); })();
+</script>
 
 <script type="text/babel" data-presets="react">
 const { useState, useEffect, useCallback, useMemo, useRef } = React;
@@ -522,6 +538,19 @@ function ReadingCards() {
     // 本を開いたら一番上から、一覧に戻ったら元の位置から
     window.scrollTo(0, view === "read" ? 0 : listScroll.current);
   }, [view, activeId]);
+
+  // 下のナビ：表示中の画面を body に伝える（追加画面・文の質問シートではナビを隠す）
+  useEffect(() => { document.body.dataset.view = sel ? "sel" : view; }, [view, sel]);
+  // 下のナビの「本棚」：カード画面なら一覧へ戻る。一覧なら一番上へ
+  useEffect(() => {
+    const onShelf = () => {
+      try { if (window.location.search) history.replaceState(null, "", window.location.pathname); } catch (e) { /* 無視 */ }
+      const nav = document.getElementById("bnav"); if (nav) nav.classList.remove("hide");
+      if (view !== "list") setView("list"); else window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+    window.addEventListener("rc-shelf", onShelf);
+    return () => window.removeEventListener("rc-shelf", onShelf);
+  }, [view]);
 
   const openBook = (id) => {
     listScroll.current = window.scrollY;
@@ -1094,7 +1123,7 @@ function ReadingCards() {
           <h1 style={mobile ? { fontSize: 24, fontWeight: 800, margin: 0, letterSpacing: "0.04em" } : { fontFamily: SERIF, fontSize: 26, fontWeight: 600, margin: 0, letterSpacing: 2 }}>
             読書カード
           </h1>
-          <span style={{ fontSize: 12, color: mobile ? N.sub : C.faint, display: "flex", alignItems: "baseline", gap: 14 }}><a href="news.html" style={{ color: mobile ? N.text : C.ink, fontWeight: 700, fontSize: 13, textDecoration: "none", borderBottom: `1px solid ${mobile ? N.text : C.ink}` }}>ニュース</a><span>{notes.length} 冊</span></span>
+          <span style={{ fontSize: 12, color: mobile ? N.sub : C.faint, display: "flex", alignItems: "baseline", gap: 14 }}><span>{notes.length} 冊</span></span>
         </div>
         {!mobile && <div style={{ height: 2, background: C.red, marginTop: 10 }} />}
       </header>
@@ -1159,7 +1188,7 @@ function ReadingCards() {
         <div
           style={{
             position: "fixed",
-            bottom: 24,
+            bottom: 72,
             left: "max(18px, calc(50% - 322px))",
             display: "flex",
             alignItems: "center",

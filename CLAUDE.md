@@ -3,7 +3,7 @@
 公開URL: https://0617tadahiro.github.io/reading-cards/ （GitHub Pages / main / root）
 
 ## 構成
-- `index.html` … サイト本体。カード追加では触らない
+- `index.html` … サイト本体。カード追加では触らない。下に読書カード新聞と同じ見た目のナビ（📚本棚／📰ニュース）があり、本棚はカード画面から一覧へ戻る・一覧では先頭へ、ニュースは `news/` へ移る
 - `cards.json` … `{"files": [...]}`。表示するカードJSONのファイル名一覧（この順で表示）
 - `<id>.json` … カード1冊 = 1ファイル。`{"id","title","author","tags":[],"body","cover"}`
 - `covers/<id>.jpg` … 表紙画像（幅600px以下のJPEG）。カードの `"cover": "covers/<id>.jpg"` で紐づける。無ければ書名入りの仮表紙が出る
@@ -19,7 +19,7 @@
 既読の本に関係するニュースを、本を振り返りながら読むための自分専用アプリ。公開URLは https://0617tadahiro.github.io/reading-cards/news/ 。**Hotel Insight（mybiz-news-data の `hotel/`）をそのまま真似た作り**で、見た目・動き・データの形・毎朝の作り方を Hotel Insight にそろえる。Claudeが記事JSONを作ってコミットし、ページがそれを読む方式。
 
 ### 構成（Hotel Insight の hotel/ と同じ並び）
-- `news/index.html` … アプリ本体。hotel/index.html を土台にしたもの。記事の追加では触らない。違いは、ブランド名・データの置き場所・保存などのキー名と、読書カード用の部分（記事の「関連書籍」、記事の下の「この本で振り返る」、本文に差し込む自作の図）だけ。Hotel Insight 側の見た目や動きを変えたら、同じ変更をこちらにも入れる
+- `news/index.html` … アプリ本体。hotel/index.html を土台にしたもの。記事の追加では触らない。違いは、ブランド名・データの置き場所・保存などのキー名と、読書カード用の部分（下のナビの「📚本棚」〈`../` へ〉と「トップ」を「📰ニュース」にした表記、一覧の見出しの上と記事冒頭の書名の札〈青系の淡い札『書名』〉、記事の下の「この本で振り返る」、本文に差し込む自作の図、タグの「#」を付けない表示）だけ。Hotel Insight 側の見た目や動きを変えたら、同じ変更をこちらにも入れる
 - `news/figs/<号の日付>-<記事id>-<番号>.svg` … 記事に差し込む自作の図・グラフ（下の「図・グラフのルール」）
 - `news/manifest.webmanifest`・`news/sw.js`・`news/icon-192.png`・`news/icon-512.png`・`news/icon-maskable.png` … PWA（ホーム画面に追加して使う）。Hotel Insight と同じ形
 - `news/articles.json` … 最新号。`{generated_at, app, version, note, articles:[...]}`
