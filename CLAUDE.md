@@ -23,6 +23,7 @@
 ### 構成（Hotel Insight の hotel/ と同じ並び）
 - `news/index.html` … アプリ本体。hotel/index.html を土台にしたもの。記事の追加では触らない。違いは、ブランド名・データの置き場所・保存などのキー名と、読書カード用の部分（下のナビの「本棚」〈`../` へ〉と「トップ」を「ニュース」にした表記（アイコンなしの文字だけ。保存ボタン・写真リンクなども記号を付けない）。index.html の中に入っているときは自分のナビを隠し、「読書カードを開く」は本棚側でカードを開いて横に流す、一覧の見出しの上と記事冒頭の書名の札〈青系の淡い札『書名』〉、記事の下の「この本で振り返る」、本文に差し込む自作の図、タグの「#」を付けない表示）だけ。Hotel Insight 側の見た目や動きを変えたら、同じ変更をこちらにも入れる
 - `news/figs/<号の日付>-<記事id>-<番号>.svg` … 記事に差し込む自作の図・グラフ（下の「図・グラフのルール」）
+- `news/logos/<会社名の英字スラッグ>.svg|png` と `news/logos/sources.json` … 図に添える会社ロゴの置き場と台帳（下の「図に会社のロゴを添えるとき」）。一度確かめたロゴはためて使い回す
 - `news/manifest.webmanifest`・`news/sw.js`・`news/icon-192.png`・`news/icon-512.png`・`news/icon-maskable.png` … PWA（ホーム画面に追加して使う）。Hotel Insight と同じ形
 - `news/articles.json` … 最新号。`{generated_at, app, version, note, articles:[...]}`
 - `news/archive/<YYYY-MM-DD>.json` と `news/archive/index.json` … 過去の号（上部の日付で切り替える。7日分）。同じ日に2号あるときは `2026-12-05-am` のように添え字を付ける（`am` は「朝」と表示）
@@ -49,7 +50,7 @@
  "media": {"type": "youtube|instagram|x|", "id": "YouTubeの動画ID", "url": "", "owner": "公式チャンネル名"},
  "quote_photos": [{"img": "https://（画像そのもののURL）", "page": "https://（その画像が載っている公式ページ）", "site": "〇〇 公式サイト", "credit": "権利者名", "caption": "写っているものの説明", "section": "差し込む見出し名（1枚目は記事冒頭）", "kind": "引用|プレス素材", "render": false}],
  "photo_link": {"url": "https://（写真が多い公式ページ）", "site": "〇〇 公式サイト"},
- "figures": [{"src": "figs/<号の日付>-<記事id>-<番号>.svg", "caption": "図が示していることの説明", "source": "〇〇、△△（「出典：〇〇をもとに作成」と表示される）", "section": "差し込む見出し名"}],
+ "figures": [{"src": "figs/<号の日付>-<記事id>-<番号>.svg", "caption": "図が示していることの説明", "source": "〇〇、△△（「出典：〇〇をもとに作成」と表示される）", "section": "差し込む見出し名", "logos": [{"name": "図に添えた会社名", "from": "公式サイト|ウィキメディア・コモンズ"}]}],
  "book": {"id": "<カードJSONのid>", "title": "書名", "author": "著者"},
  "recall": [{"section": "第N章 節名", "text": "その節の要点（カードに書いてある内容だけ）"}],
  "reread": ["読み返すとよい章"]
@@ -78,6 +79,16 @@
 - 作ったら Playwright でスマホ幅（390px程度）の表示を画像にして、文字の重なり・はみ出しがないかを目で確かめる
 - 一覧のサムネイルには図を使わない（縮小すると文字が読めず、写真だけが並ぶ Hotel Insight の一覧から見た目が大きくずれるため）。写真がない記事は、Hotel Insight と同じくサムネイルなし
 
+### 図に会社のロゴを添えるとき（読書カード新聞・Hotel Insight 共通）
+- ロゴは関係図・体制図などで「この会社」を示すために、社名の横に小さく添えるだけ。**基本は文字だけで、必要なときだけ。図と同じく、迷ったら入れない。** 推移のグラフや本の考え方の図には付けない
+- 取得元は、その会社の公式サイトの報道向けページ（ロゴのダウンロードがある所）か、ウィキメディア・コモンズに限る。報道機関のサイト・画像検索・まとめサイトの画像は使わない
+- 社名とロゴの取り違え（同名・似た名前の会社、親会社と子会社）と古いロゴに注意し、会社の公式サイトで今のロゴと同じかを確かめる。見つからない・確信が持てないときは文字だけにする
+- ロゴは加工しない（色を変えない、形を崩さない・縦横比を変えない、切り抜かない、文字を重ねない）。会社がロゴの使い方の決まり（余白・最小サイズ・背景色など）を公開していれば、それに沿う。ロゴの周りは白地にする
+- 直接表示はしない。ダウンロードして `news/logos/<会社名の英字スラッグ>.svg`（なければ .png）に保存し、`news/logos/sources.json` の `logos` に1社1件で記録する：`{"file": "logos/xxx.svg", "company": "正式社名", "from": "公式サイト|ウィキメディア・コモンズ", "page": "取得したページのURL", "download_url": "ファイルそのもののURL", "verified_page": "今のロゴと確かめた公式ページのURL", "guideline": "使い方の決まりのURLと要点（なければ \"\"）", "license": "コモンズならライセンス表記（公式なら \"\"）", "retrieved": "YYYY-MM-DD", "notes": ""}`
+- 一度確かめたロゴは logos/ にためて使い回し、新しい会社のときだけ探す（ロゴが変わったと分かったら新しいファイル名で保存し、古いファイルは過去号のために残す）
+- 図への入れ方：図は `<img>` で表示するので、図の中から外部ファイルは読めない。`tools/logo_embed.py` の `logo_image(ファイル, x, y, 高さ)` で、logos/ のファイルを加工せずに data URI として図の SVG に埋め込む（幅は元の比率から自動で決まる）。大きさは社名の文字と同じくらいの高さ（24〜32px）
+- ロゴを入れた図は、記事データの figures の `logos` に `{"name": "社名", "from": "公式サイト|ウィキメディア・コモンズ"}` を入れる。アプリが図の出典の後ろに「ロゴ：〇〇（公式サイト）」と表示する
+
 ### 毎日の作り方（定期タスク）
 1. `cards.json` の全カードを読み、既読の本（タグに「読書中」があるものも、読んだ章の範囲だけ対象）を把握する
 2. 本の選び方（ローテーション）：`cards.json` の既読の本を順番に回す。`news/articles.json` と `news/archive/` の直近の号で扱った本（各記事の `book.id`）を確かめ、しばらく出ていない本から選ぶ。**1号の中で同じ本は使わない**（1本の記事＝1冊）。M&A系（敵対的買収・買収ファンド）や教育系の本ばかりが続かないようにする
@@ -88,4 +99,4 @@
 3. 1号あたり2〜4本。各記事は Hotel Insight と同じく、元記事の翻訳や段落の言い換えではなく、事実（何が起きたか・背景・数字）を報道や公式発表から、自分の言葉で書く（原文の転載・長い引用はしない）。「本で読み解く」「この本で振り返る（recall）」はカードJSONに実際に書いてある内容だけを使い、本にない主張を本のものとして書かない
 4. 数字・日付・社名・施設名は出典で確認する。ホテルや会社の現在の持ち主・運営会社に触れるときは最新の状況を調べる
 5. 上の「記事1本の形」の項目をすべてそろえる（source_name・source_url は sources の先頭と同じ）。新しい `news/articles.json` を置いたら、git add の前に `python3 tools/archive.py news/articles.json` を実行する。直前の号（HEAD の内容）が `news/archive/<その号の日付>.json` に移り、`news/archive/index.json`（`{app, today, dates:[{date,count}]}`）が作り直され、7日分だけ残る（同じ日付の号は上書き。mybiz-news-data の `tools/archive.py` と同じもので、並べ順だけ generated_at 基準）
-6. JSONの妥当性を確認してから、`news/articles.json`・`news/archive`・`news/figs`（その号で作った図）を commit / push（作成者は Claude <noreply@anthropic.com>、メッセージは `news: update articles YYYY-MM-DD`）
+6. JSONの妥当性を確認してから、`news/articles.json`・`news/archive`・`news/figs`（その号で作った図）・`news/logos`（新しく足したロゴと sources.json）を commit / push（作成者は Claude <noreply@anthropic.com>、メッセージは `news: update articles YYYY-MM-DD`）
