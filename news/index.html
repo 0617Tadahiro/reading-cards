@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#ffffff" />
 <title>読書カード新聞</title>
+<script>if (window.parent !== window) document.documentElement.classList.add("embedded");</script>
 <link rel="manifest" href="./manifest.webmanifest" />
 <link rel="apple-touch-icon" href="./icon-192.png" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -38,8 +39,8 @@
   .item.read .sub{color:#bcc1c7}
   .item .sub{font-size:13px;color:var(--sub);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
   .item .tag{color:var(--tag);font-weight:700}
-  .item .save-mini{margin-left:auto;border:0;background:none;font-size:18px;line-height:1;color:#cfd3d9;cursor:pointer}
-  .item .save-mini.on{color:#e0a400}
+  .item .save-mini{margin-left:auto;border:1px solid #d5d9df;background:#fff;font-size:11px;font-weight:700;line-height:1;color:#8a929c;cursor:pointer;border-radius:10px;padding:4px 8px;white-space:nowrap;font-family:inherit}
+  .item .save-mini.on{color:#fff;background:var(--navy);border-color:var(--navy)}
   .thumb{width:96px;height:96px;border-radius:9px;object-fit:cover;flex-shrink:0;background:#e6e9ee}
   .phs{width:96px;height:96px;border-radius:9px;flex-shrink:0;display:flex;align-items:flex-end;padding:8px;color:#fff}
   .phs span{font-size:10px;font-weight:700;line-height:1.2;opacity:.95}
@@ -87,9 +88,9 @@
   /* bottom floating nav */
   .bnav{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 10px);transform:translateX(-50%);background:rgba(255,255,255,.94);backdrop-filter:saturate(180%) blur(12px);-webkit-backdrop-filter:saturate(180%) blur(12px);box-shadow:0 3px 14px rgba(0,0,0,.13);border-radius:24px;display:flex;gap:2px;padding:4px;z-index:80;transition:opacity .22s,transform .22s}
   .bnav button{border:0;background:none;display:flex;align-items:center;gap:5px;font-size:11.5px;color:#9aa0a6;padding:7px 13px;border-radius:20px;cursor:pointer;font-weight:700;white-space:nowrap}
-  .bnav button .ic{font-size:14px;line-height:1}
   .bnav button.on{color:var(--navy);background:#eef1f6}
   /* 記事を開いている間・下スクロール中は隠す */
+  html.embedded .bnav{display:none}   /* 本棚と横に並べた画面の中では、下のナビは外側が出す */
   .bnav.hide{opacity:0;transform:translateX(-50%) translateY(26px);pointer-events:none}
   .rg{font-size:10.5px;font-weight:700;color:#4f5a66;background:#eef1f4;padding:2px 7px;border-radius:10px;white-space:nowrap}
   .item.read .rg{opacity:.6}
@@ -99,7 +100,7 @@
   .playbadge{position:absolute;right:5px;bottom:5px;background:rgba(0,0,0,.62);color:#fff;font-size:10px;font-weight:700;border-radius:10px;padding:2px 7px}
   .ytwrap{position:relative;width:100%;aspect-ratio:16/9;cursor:pointer;overflow:hidden}
   .ytwrap img{width:100%;height:100%;object-fit:cover;display:block}
-  .ytplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:66px;height:46px;border-radius:12px;background:rgba(230,0,0,.9);color:#fff;font-size:20px;display:flex;align-items:center;justify-content:center}
+  .ytplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:0 16px;height:40px;border-radius:10px;background:rgba(230,0,0,.9);color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center}
   .ytframe{position:relative;width:100%;aspect-ratio:16/9;background:#000}
   .ytframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
   .embedwrap{padding:12px 10px 2px;background:#fafafa;min-height:120px}
@@ -169,15 +170,15 @@
 <div class="list" id="list"></div>
 
 <div class="detail" id="detail">
-  <div class="dhead"><button class="back" id="backBtn">← 一覧へ</button></div>
+  <div class="dhead"><button class="back" id="backBtn">一覧へ戻る</button></div>
   <div class="dwrap" id="detailBody"></div>
 </div>
 
 <div class="bnav" id="bnav">
-  <button onclick="location.href='../'"><span class="ic">📚</span>本棚</button>
-  <button id="navTop" class="on" onclick="setMode('feed')"><span class="ic">📰</span>ニュース</button>
-  <button id="navSaved" onclick="setMode('saved')"><span class="ic">★</span>保存</button>
-  <button onclick="load(true)"><span class="ic">⟳</span>更新</button>
+  <button onclick="location.href='../'">本棚</button>
+  <button id="navTop" class="on" onclick="setMode('feed')">ニュース</button>
+  <button id="navSaved" onclick="setMode('saved')">保存</button>
+  <button onclick="load(true)">更新</button>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -320,11 +321,11 @@ function mediaThumb(a){
   if(hq) return `<div class="thumbwrap"><img class="thumb" src="${esc(hq.img)}" loading="lazy" alt="" onerror="this.closest('.thumbwrap').remove()"></div>`;
   const id=ytId(a);
   if(!id) return "";
-  return `<div class="thumbwrap" style="background:${gradient(a.headline)}"><img class="thumb" src="https://i.ytimg.com/vi/${id}/mqdefault.jpg" loading="lazy" alt="" onerror="this.style.display='none'"><span class="playbadge">▶ 動画</span></div>`;
+  return `<div class="thumbwrap" style="background:${gradient(a.headline)}"><img class="thumb" src="https://i.ytimg.com/vi/${id}/mqdefault.jpg" loading="lazy" alt="" onerror="this.style.display='none'"><span class="playbadge">動画</span></div>`;
 }
 function mediaBlock(a){
   const m=a.media||{}; const id=ytId(a);
-  if(id) return `<div class="ytwrap" style="background:${gradient(a.headline)}" onclick="playYT(this,'${id}')"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" onerror="this.style.display='none'"><span class="ytplay">▶</span></div>`;
+  if(id) return `<div class="ytwrap" style="background:${gradient(a.headline)}" onclick="playYT(this,'${id}')"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" onerror="this.style.display='none'"><span class="ytplay">再生</span></div>`;
   if(m.type==="instagram" && /^https:\/\/www\.instagram\.com\/(p|reel)\/[A-Za-z0-9_-]+\/?$/.test(m.url||""))
     return `<div class="embedwrap"><blockquote class="instagram-media" data-instgrm-permalink="${esc(m.url)}" data-instgrm-version="14" style="margin:0 auto;max-width:540px;width:100%;min-width:260px"><a href="${esc(m.url)}" target="_blank" rel="noopener">Instagramで見る</a></blockquote></div>`;
   if(m.type==="x" && /^https:\/\/(x|twitter)\.com\/[A-Za-z0-9_]+\/status\/\d+\/?$/.test(m.url||""))
@@ -445,13 +446,18 @@ window.setDate=setDate;
 
 function bookBadge(a){
   const b=a.book||{}; if(!b.title) return "";
-  return `<span class="rg">📖${esc(b.title.length>14?b.title.slice(0,14)+"…":b.title)}</span>`;
+  return `<span class="rg">${esc(b.title.length>14?b.title.slice(0,14)+"…":b.title)}</span>`;
+}
+/* 「読書カードを開く」：本棚と横に並べた画面の中なら、ページを移らずに本棚側でカードを開いて横へ流す */
+function openCard(id){
+  try{ if(window.parent!==window && window.parent.rcShell){ window.parent.rcShell.openCard(id); return false; } }catch(e){}
+  return true;
 }
 function recallBox(a){
   const b=a.book||{}; if(!b.id && !b.title) return "";
   const items=(a.recall||[]).filter(r=>r&&r.text).map(r=>`<div class="ritem">${r.section?`<span class="rsec">${esc(r.section)}</span>`:""}<p>${esc(r.text)}</p></div>`).join("");
   const re=(a.reread||[]).filter(Boolean);
-  return `<div class="recall"><h4>この本で振り返る</h4><div class="rbook">『${esc(b.title||"")}』${b.author?esc(b.author):""}</div>${items}${re.length?`<div class="rre"><b>読み返すとよい章：</b>${re.map(esc).join("／")}</div>`:""}${b.id?`<a class="cardbtn" href="../?id=${encodeURIComponent(b.id)}">📚 読書カードを開く</a>`:""}</div>`;
+  return `<div class="recall"><h4>この本で振り返る</h4><div class="rbook">『${esc(b.title||"")}』${b.author?esc(b.author):""}</div>${items}${re.length?`<div class="rre"><b>読み返すとよい章：</b>${re.map(esc).join("／")}</div>`:""}${b.id?`<a class="cardbtn" href="../?id=${encodeURIComponent(b.id)}" onclick="return openCard('${esc(b.id)}')">読書カードを開く</a>`:""}</div>`;
 }
 function row(a){
   const thumb = mediaThumb(a);
@@ -461,7 +467,7 @@ function row(a){
     <div class="txt">
       ${bk}<h3 class="ttl">${esc(a.headline)}</h3>
       <div class="sub">${regionBadge(a)}<span>${ago(a.datetime)||fmtd(a.datetime)}</span>${tag}
-        <button class="save-mini ${isSaved(a.id)?'on':''}" onclick="event.stopPropagation();toggleSave('${a.id}')">${isSaved(a.id)?'★':'☆'}</button>
+        <button class="save-mini ${isSaved(a.id)?'on':''}" onclick="event.stopPropagation();toggleSave('${a.id}')">${isSaved(a.id)?'保存済み':'保存'}</button>
       </div>
     </div>
     ${thumb}
@@ -472,7 +478,7 @@ function render(){
   const el=document.getElementById("list");
   if(!items.length){
     el.innerHTML = mode==="saved"
-      ? '<div class="empty">まだ保存した記事はありません。<br>記事の☆で後から読めます。</div>'
+      ? '<div class="empty">まだ保存した記事はありません。<br>記事の「保存」で後から読めます。</div>'
       : '<div class="empty">記事を準備中です。<br>毎朝6時ごろに最新の記事が並びます。</div>';
     return;
   }
@@ -498,7 +504,7 @@ function placeStruct(html,a){
 function photoLink(a){
   const l=a.photo_link||{};
   if(!/^https:\/\//.test(l.url||"")) return "";
-  return `<a class="plink" href="${esc(l.url)}" target="_blank" rel="noopener">📷 公式サイトで写真を見る<small>${esc(l.site||l.url)}</small></a>`;
+  return `<a class="plink" href="${esc(l.url)}" target="_blank" rel="noopener">公式サイトで写真を見る<small>${esc(l.site||l.url)}</small></a>`;
 }
 /* ====== 詳細 ====== */
 function openDetail(id){
@@ -518,7 +524,7 @@ function openDetail(id){
       <div class="body">${placeStruct(embedAfterFirst(withFigures(withQuotes(md(a.body), a), a), a), a)}</div>
       ${recallBox(a)}
       ${srcs?`<div class="sources"><h4>出典</h4>${srcs}</div>`:""}
-      <div class="actions"><button class="btn btn-save ${isSaved(a.id)?'on':''}" id="saveBtn" onclick="toggleSave('${a.id}',true)">${isSaved(a.id)?'★ 保存済み':'☆ 保存する'}</button></div>
+      <div class="actions"><button class="btn btn-save ${isSaved(a.id)?'on':''}" id="saveBtn" onclick="toggleSave('${a.id}',true)">${isSaved(a.id)?'保存済み':'保存する'}</button></div>
     </div>`;
   listScrollY = window.scrollY; document.getElementById("detail").classList.add("on"); pushDetailState(); activateEmbeds();
   document.getElementById("detail").scrollTo(0,0);
@@ -544,13 +550,13 @@ function toggleSave(id,inDetail){
   if(isSaved(id)){ saved=saved.filter(x=>x.id!==id); toast("保存を解除しました"); }
   else { saved.unshift(a); toast("保存しました"); }
   persist(); render();
-  if(inDetail){ const b=document.getElementById("saveBtn"); if(b){ b.className="btn btn-save "+(isSaved(id)?"on":""); b.textContent=isSaved(id)?"★ 保存済み":"☆ 保存する"; } }
+  if(inDetail){ const b=document.getElementById("saveBtn"); if(b){ b.className="btn btn-save "+(isSaved(id)?"on":""); b.textContent=isSaved(id)?"保存済み":"保存する"; } }
 }
 
 async function ask(q,id){
   q=(q||"").trim(); if(!q)return;
   const ans=document.getElementById("aiAns");
-  if(!AI_ENDPOINT){ ans.textContent="⚠️ AI機能はまだ設定されていません。"; return; }
+  if(!AI_ENDPOINT){ ans.textContent="AI機能はまだ設定されていません。"; return; }
   const a=ARTICLES.find(x=>x.id===id)||saved.find(x=>x.id===id)||{};
   ans.innerHTML='<span class="thinking">AIが考えています…</span>';
   try{

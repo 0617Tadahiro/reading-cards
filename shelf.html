@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>読書カード</title>
+<script>if (window.parent !== window) document.documentElement.classList.add("embedded");</script>
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png" />
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+<link rel="manifest" href="manifest.webmanifest" />
+<meta name="theme-color" content="#FAFAF7" />
+<meta name="apple-mobile-web-app-title" content="読書カード" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="description" content="人文・社会科学の書籍を精読した読書カード" />
+<style>
+  * { -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; background: #FAFAF7; }
+  #root { min-height: 100vh; }
+  .app-loading {
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    font-family: "Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",sans-serif;
+    color: #8A93A3; font-size: 15px;
+  }
+  /* ---- 日経電子版の記事本文に合わせた組み方（カードに "layout":"nikkei" があるときだけ） ---- */
+  .nk { font-family: "Hiragino Sans","Hiragino Sans JP",-apple-system,BlinkMacSystemFont,"Noto Sans JP","Noto Sans CJK JP",sans-serif; color: #333; }
+  .nk-body { font-size: 18px; line-height: 1.85; letter-spacing: normal; overflow-wrap: break-word; max-width: 38em; }
+  .nk-body p.nk-p { margin: 0 0 1em; }
+  .nk-title { font-size: 22px; font-weight: 700; line-height: 1.5; margin: 0 0 10px; color: #333; }
+  .nk-meta { font-size: 15px; color: #666; line-height: 1.6; margin: 0 0 18px; }
+  .nk-h { position: relative; padding-left: 14px; margin: 1.8em 0 0.9em; font-size: 1.1em; font-weight: 700; line-height: 1.5; color: #333; }
+  .nk-h::before { content: ""; position: absolute; left: 0; top: 0; width: 4px; height: 100%; background: #757575; }
+  .nk-fig { margin: 1em 0 1.4em; padding: 0; }
+  .nk-fig img { display: block; width: 100%; height: auto; border: 0; border-radius: 0; }
+  .nk-fig figcaption { font-size: 13px; line-height: 1.65; color: #333; text-align: left; margin-top: 6px; }
+  .nk-sum { background: #FBF7EC; border-top: 2px solid #C9A85C; padding: 12px 16px 2px; margin: 1.2em 0 1.4em; font-size: 0.94em; line-height: 1.85; }
+  .nk-sum-label { display: block; font-size: 12px; font-weight: 700; color: #9A7A2E; letter-spacing: 0.08em; margin-bottom: 4px; }
+  @media (min-width: 752px) { .nk-title { font-size: 24px; } .nk-h { font-size: 1.2em; } }
+  @media (min-width: 1232px) { .nk-title { font-size: 26px; line-height: 1.35; } }
+  /* ---- 下のナビ（本棚／ニュース）。読書カード新聞（news/）の下のナビと同じ見た目 ---- */
+  .bnav{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 10px);transform:translateX(-50%);background:rgba(255,255,255,.94);backdrop-filter:saturate(180%) blur(12px);-webkit-backdrop-filter:saturate(180%) blur(12px);box-shadow:0 3px 14px rgba(0,0,0,.13);border-radius:24px;display:flex;gap:2px;padding:4px;z-index:80;transition:opacity .22s,transform .22s;font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN",-apple-system,BlinkMacSystemFont,"Noto Sans JP","Noto Sans CJK JP",sans-serif}
+  .bnav button,.bnav a{border:0;background:none;display:flex;align-items:center;gap:5px;font-size:11.5px;color:#9aa0a6;padding:7px 13px;border-radius:20px;cursor:pointer;font-weight:700;white-space:nowrap;text-decoration:none;font-family:inherit}
+  .bnav .on{color:#12383d;background:#eef1f6}
+  .bnav.hide{opacity:0;transform:translateX(-50%) translateY(26px);pointer-events:none}
+  body[data-view="add"] .bnav, body[data-view="sel"] .bnav{display:none}
+  /* 本棚とニュースを横に並べた画面（index.html）の中では、下のナビは外側が出す */
+  html.embedded .bnav{display:none}
+</style>
+<script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7/babel.min.js"></script>
+</head>
+<body>
+<div id="root"><div class="app-loading">読み込み中…</div></div>
+<nav class="bnav" id="bnav">
+  <button class="on" onclick="window.dispatchEvent(new Event('rc-shelf'))">本棚</button>
+  <a href="./?panel=news">ニュース</a>
+</nav>
+<script>
+/* 下にスクロール中はナビを隠し、上に戻すと出す（読書カード新聞と同じ動き） */
+(function(){ let lastY=0; window.addEventListener("scroll",function(){ const nav=document.getElementById("bnav"); const y=window.scrollY;
+  if(y>lastY+8 && y>120) nav.classList.add("hide"); else if(y<lastY-8) nav.classList.remove("hide"); lastY=y; },{passive:true}); })();
+</script>
+
+<script type="text/babel" data-presets="react">
+const { useState, useEffect, useCallback, useMemo, useRef } = React;
+
+// ---- 蔵書カード design tokens ----
+const C = {
+  paper: "#FAFAF7",
+  ink: "#233A5C",
+  rule: "#C9D4E0",
+  red: "#C8443E",
+  faint: "#8A93A3",
+  white: "#FFFFFF",
+  mark: "#FFF3B8",
+};
+// スマホ用（note風）の配色
+const N = { group: "#F2F2F4", bg: "#FFFFFF", text: "#08131A", sub: "#6F767B", line: "#EDEDED", soft: "#F5F6F6", accent: "#2CB696", mark: "#FFF0A8" };
+const SERIF = `"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif`;
+const SANS = `"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",sans-serif`;
+const KEY = "reading-cards-v1";
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+
+// ---- シード:職業としての学問 ----
+// カードデータは cards/ 配下のJSONから読み込む（下部の loadCards 参照）
+
+// ---- スマホ判定（幅640px以下でスマホ用の表示に切り替える）----
+const MOBILE_Q = "(max-width: 640px)";
+function useIsMobile() {
+  const [m, setM] = useState(() => window.matchMedia(MOBILE_Q).matches);
+  useEffect(() => {
+    const mq = window.matchMedia(MOBILE_Q);
+    const h = (e) => setM(e.matches);
+    mq.addEventListener ? mq.addEventListener("change", h) : mq.addListener(h);
+    return () => (mq.removeEventListener ? mq.removeEventListener("change", h) : mq.removeListener(h));
+  }, []);
+  return m;
+}
+
+// ---- インライン整形 ----
+function renderInline(text, key, plain) {
+  const parts = [];
+  let rest = text;
+  let i = 0;
+  const re = /(\*\*([^*]+)\*\*|==([^=]+)==)/;
+  while (rest) {
+    const m = rest.match(re);
+    if (!m) { parts.push(rest); break; }
+    if (m.index > 0) parts.push(rest.slice(0, m.index));
+    if (m[2] !== undefined) parts.push(plain ? m[2] : <strong key={`${key}-b${i}`}>{m[2]}</strong>);   // plain：太字を使わない（日経風）
+    else parts.push(<mark key={`${key}-m${i}`} style={{ background: `linear-gradient(transparent 55%, ${C.mark} 55%)`, color: "inherit", padding: "0 1px" }}>{m[3]}</mark>);
+    rest = rest.slice(m.index + m[0].length);
+    i++;
+  }
+  return parts;
+}
+
+// ---- 行配列の整形(段落・リスト)。onPickで文タップ選択に対応 ----
+function Lines({ lines, k, onPick, selected, note, nk }) {
+  const out = [];
+  let list = null;
+  const pickStyle = (raw) => ({
+    cursor: onPick ? "pointer" : "default",
+    background: selected === raw ? "#FCE9E8" : "transparent",
+    borderRadius: 4,
+    transition: "background .15s",
+  });
+  const flush = (i) => {
+    if (!list) return;
+    const Tag = list.type;
+    out.push(
+      <Tag key={`${k}-l${i}`} style={{ margin: "4px 0 12px", paddingLeft: 22 }}>
+        {list.items.map((it, j) => (
+          <li
+            key={j}
+            onClick={() => onPick && onPick(it.raw)}
+            style={{ marginBottom: 6, lineHeight: 1.9, ...pickStyle(it.raw) }}
+          >
+            {renderInline(it.text, `${k}-${i}-${j}`, nk)}
+          </li>
+        ))}
+      </Tag>
+    );
+    list = null;
+  };
+  let table = null;
+  const flushTable = (i) => {
+    if (!table) return;
+    const rows = table.filter((r) => !/^\|?\s*:?-{2,}/.test(r.replace(/\s/g, "").replace(/^\|/, "")));
+    const cells = rows.map((r) => r.replace(/^\||\|$/g, "").split("|").map((c) => c.trim()));
+    const [head, ...body] = cells;
+    out.push(
+      <div key={`${k}-t${i}`} style={{ overflowX: "auto", margin: "4px 0 18px", WebkitOverflowScrolling: "touch" }}>
+        <table style={{ borderCollapse: "collapse", fontSize: "0.88em", lineHeight: 1.7, minWidth: "100%" }}>
+          <thead>
+            <tr>{head.map((c, j) => (
+              <th key={j} style={{ textAlign: "left", padding: "8px 10px", background: note ? N.soft : "#EEF2F7", borderBottom: `${note ? 1 : 2}px solid ${note ? N.line : C.rule}`, whiteSpace: "nowrap" }}>
+                {renderInline(c, `${k}-th${i}-${j}`)}
+              </th>))}
+            </tr>
+          </thead>
+          <tbody>
+            {body.map((r, ri) => (
+              <tr key={ri}>{r.map((c, j) => (
+                <td key={j} style={{ padding: "8px 10px", borderBottom: `1px solid ${note ? N.line : C.rule}`, verticalAlign: "top", minWidth: j === 0 ? 88 : 150 }}>
+                  {renderInline(c, `${k}-td${i}-${ri}-${j}`)}
+                </td>))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    );
+    table = null;
+  };
+  // 空行をはさまずに続く地の文の行は、同じ段落の続きとして行間を詰める（補足の続きは同じ枠の色にする）
+  const isProse = (l) => !!(l && l.trim()) && !/^(#|!\[|\||[-・]\s|\d+[.)]\s)/.test(l.trim());
+  let noteRun = null;
+  lines.forEach((raw, i) => {
+    const line = raw.trimEnd();
+    if (/^\|.*\|$/.test(line.trim())) {
+      flush(i);
+      (table = table || []).push(line.trim());
+      return;
+    }
+    flushTable(i);
+    const img = line.match(/^!\[([^\]]*)\]\(([^)\s]+)\)$/);
+    if (img) {
+      flush(i);
+      if (nk) {
+        out.push(
+          <figure key={`${k}-f${i}`} className="nk-fig">
+            <a href={img[2]} target="_blank" rel="noopener"><img src={img[2]} alt={img[1]} loading="lazy" /></a>
+            <figcaption>{img[1]}</figcaption>
+          </figure>
+        );
+        return;
+      }
+      out.push(
+        <figure key={`${k}-f${i}`} style={{ margin: "10px 0 22px", padding: 0 }}>
+          <a href={img[2]} target="_blank" rel="noopener"><img
+            src={img[2]}
+            alt={img[1]}
+            loading="lazy"
+            style={{ display: "block", width: "100%", maxWidth: 680, height: "auto", margin: "0 auto", borderRadius: 8, border: `1px solid ${note ? N.line : C.rule}`, background: C.white }}
+          /></a>
+          <figcaption style={{ fontSize: 12, color: C.faint, textAlign: "center", marginTop: 6, lineHeight: 1.6 }}>{img[1]}</figcaption>
+        </figure>
+      );
+      return;
+    }
+    const ul = line.match(/^[-・]\s+(.*)/);
+    const ol = line.match(/^\d+[.)]\s+(.*)/);
+    if (ul) {
+      if (!list || list.type !== "ul") { flush(i); list = { type: "ul", items: [] }; }
+      list.items.push({ raw, text: ul[1] });
+      return;
+    }
+    if (ol) {
+      if (!list || list.type !== "ol") { flush(i); list = { type: "ol", items: [] }; }
+      list.items.push({ raw, text: ol[1] });
+      return;
+    }
+    flush(i);
+    if (!line) return;
+    const prevProse = i > 0 && isProse(lines[i - 1]);
+    const nextProse = isProse(lines[i + 1]);
+    if (nk) {
+      // 太字だけの1行は中見出し（左に縦線）
+      const sub = line.match(/^\*\*([^*]+)\*\*$/);
+      if (sub && !/^(補足|用語メモ|まとめ)/.test(sub[1])) {
+        noteRun = null;
+        out.push(<h4 key={`${k}-h${i}`} className="nk-h" onClick={() => onPick && onPick(raw)}>{sub[1]}</h4>);
+        return;
+      }
+      // まとめ：本文と分けた枠
+      const sm = line.match(/^\*\*まとめ\*\*[：:]\s*(.*)$/);
+      if (sm) {
+        noteRun = null;
+        out.push(
+          <div key={`${k}-s${i}`} className="nk-sum" onClick={() => onPick && onPick(raw)}>
+            <span className="nk-sum-label">まとめ</span>
+            <p className="nk-p">{renderInline(sm[1], `${k}-s${i}`, true)}</p>
+          </div>
+        );
+        return;
+      }
+    }
+    // 補足・用語メモは本文と区別する枠で表示（空行なしの続きの行も同じ枠）
+    const kind = /^\*\*補足/.test(line) ? "note" : /^\*\*用語メモ/.test(line) ? "term" : (noteRun && prevProse ? noteRun : null);
+    const isNote = !!kind;
+    noteRun = kind;
+    const noteStyle = kind === "term"
+      ? (note
+        ? { background: "#EEF7F4", padding: "12px 16px", borderRadius: 8, fontSize: "0.9em", lineHeight: 1.85, color: N.text }
+        : { background: "#EEF6F3", borderLeft: "3px solid #8CC5B3", padding: "8px 14px", borderRadius: 6, fontSize: "0.9em", lineHeight: 1.8 })
+      : isNote
+      ? (note
+        ? { background: N.soft, padding: "14px 16px", borderRadius: 8, fontSize: "0.92em", lineHeight: 1.9, color: N.text }
+        : { background: "#F2F4F7", borderLeft: `3px solid ${C.rule}`, padding: "10px 14px", borderRadius: 6, fontSize: "0.93em", lineHeight: 1.85 })
+      : {};
+    out.push(
+      <p
+        key={`${k}-p${i}`}
+        className={nk ? "nk-p" : undefined}
+        onClick={() => onPick && onPick(raw)}
+        style={{ margin: nk ? (isNote ? (nextProse ? "0" : "0 0 1em") : "0 0 1em") : nextProse ? (isNote ? "0" : "0 0 0.2em") : "0 0 1.1em", lineHeight: nk ? (isNote ? 1.8 : 1.8) : 1.95, ...pickStyle(raw), ...noteStyle,
+          ...(isNote && prevProse ? { borderTopLeftRadius: 0, borderTopRightRadius: 0, paddingTop: 2 } : {}),
+          ...(isNote && nextProse ? { borderBottomLeftRadius: 0, borderBottomRightRadius: 0, paddingBottom: 2 } : {}) }}
+      >
+        {(() => {
+          if (!nk) return renderInline(line, `${k}-p${i}`);
+          // 日経風：本文の太字はなし。補足・用語メモの見出し語だけ太字で残す
+          const lab = line.match(/^\*\*((?:補足|用語メモ)[^*]*)\*\*([：:]?)(.*)$/);
+          return lab ? [<strong key="lab">{lab[1]}</strong>, lab[2], ...renderInline(lab[3], `${k}-p${i}`, true)] : renderInline(line, `${k}-p${i}`, true);
+        })()}
+      </p>
+    );
+  });
+  flush("end");
+  flushTable("end");
+  return <div>{out}</div>;
+}
+
+// ---- 本文 → 章・項目の構造に分解 ----
+// ## 章タイトル / ### 項目タイトル / それ以外は本文行
+function parseBook(body) {
+  const preamble = [];
+  const chapters = [];
+  let ch = null;
+  let sec = null;
+  body.split("\n").forEach((raw) => {
+    const h2 = raw.match(/^##(?!#)\s+(.*)/);
+    const h3 = raw.match(/^###\s+(.*)/);
+    if (h2) {
+      ch = { title: h2[1].trim(), intro: [], sections: [] };
+      sec = null;
+      chapters.push(ch);
+      return;
+    }
+    if (h3 && ch) {
+      sec = { title: h3[1].trim(), lines: [] };
+      ch.sections.push(sec);
+      return;
+    }
+    if (sec) sec.lines.push(raw);
+    else if (ch) ch.intro.push(raw);
+    else preamble.push(raw);
+  });
+  return { preamble, chapters };
+}
+
+const hasText = (lines) => lines.some((l) => l.trim());
+
+// ---- 章構造 → テキストに戻す ----
+const serializeChapter = (c) => {
+  const lines = [`## ${c.title}`, ...c.intro];
+  c.sections.forEach((s) => {
+    lines.push(`### ${s.title}`, ...s.lines);
+  });
+  return lines.join("\n").replace(/\n{3,}/g, "\n\n").trim();
+};
+
+// ---- 章ラベル（案A：章カードの帯に出す）----
+function chapterLabel(title, idx) {
+  const m = title.match(/^第\s*([0-9０-９一二三四五六七八九十]+)\s*章\s*(.*)$/);
+  const kanji = { 一: 1, 二: 2, 三: 3, 四: 4, 五: 5, 六: 6, 七: 7, 八: 8, 九: 9, 十: 10 };
+  if (m) {
+    const raw = m[1].replace(/[０-９]/g, (d) => String.fromCharCode(d.charCodeAt(0) - 0xFEE0));
+    const n = /^\d+$/.test(raw) ? Number(raw) : (kanji[raw] || raw);
+    return { label: `CHAPTER ${n}`, name: m[2] || title, num: String(n) };
+  }
+  if (/^(はじめに|まえがき|序文|プロローグ)/.test(title)) return { label: "INTRODUCTION", name: title, num: "0" };
+  if (/^序章/.test(title)) return { label: "PROLOGUE", name: title.replace(/^序章\s*/, "") || title, num: "序" };
+  if (/^(むすび|おわりに|あとがき|終章|エピローグ)/.test(title)) return { label: "EPILOGUE", name: title, num: "終" };
+  return { label: `PART ${idx + 1}`, name: title, num: String(idx + 1) };
+}
+
+// ---- 開閉マーカー ----
+function Caret({ open }) {
+  // 記号は使わず、文字で開閉を示す
+  return (
+    <span style={{ color: C.red, fontSize: 11, fontWeight: 700, minWidth: 36, flexShrink: 0, whiteSpace: "nowrap" }}>
+      {open ? "閉じる" : "開く"}
+    </span>
+  );
+}
+
+// ---- 表紙（本棚用）----
+const COVER_TONES = ["#233A5C", "#5C3A2E", "#2E5C4A", "#4A2E5C", "#5C4F2E", "#2E4F5C"];
+function BookCover({ n }) {
+  const [broken, setBroken] = useState(false);
+  const frame = {
+    width: "100%", aspectRatio: "2 / 3", borderRadius: 3, overflow: "hidden",
+    boxShadow: "0 1px 2px rgba(35,58,92,0.18), 0 6px 14px rgba(35,58,92,0.16)",
+    background: "#E9ECEF",
+  };
+  if (n.cover && !broken) {
+    return (
+      <div style={{ ...frame, aspectRatio: "auto", background: "transparent" }}>
+        <img src={n.cover} alt={n.title} loading="lazy" onError={() => setBroken(true)}
+          style={{ width: "100%", height: "auto", display: "block" }} />
+      </div>
+    );
+  }
+  const tone = COVER_TONES[[...n.id].reduce((a, c) => a + c.charCodeAt(0), 0) % COVER_TONES.length];
+  return (
+    <div style={{ ...frame, background: tone, color: "#FAFAF7", display: "flex", flexDirection: "column",
+      justifyContent: "space-between", padding: "14% 11%", boxSizing: "border-box" }}>
+      <div style={{ fontFamily: SERIF, fontSize: 13, fontWeight: 600, lineHeight: 1.5,
+        display: "-webkit-box", WebkitLineClamp: 5, WebkitBoxOrient: "vertical", overflow: "hidden" }}>
+        {n.title}
+      </div>
+      <div style={{ fontSize: 10, opacity: 0.8 }}>{n.author}</div>
+    </div>
+  );
+}
+
+function ReadingCards() {
+  const [notes, setNotes] = useState([]);
+  const sharedRef = useRef({}); // GitHub上の共有カード（id → カード）
+  const [trash, setTrash] = useState([]); // 削除したカードの退避スタック（新しい順）
+  const [confirmId, setConfirmId] = useState(null); // 削除確認中のカードID
+  const [loaded, setLoaded] = useState(false);
+  const [view, setView] = useState("list"); // list | read | add
+  const [activeId, setActiveId] = useState(null);
+  const [query, setQuery] = useState("");
+  const [tag, setTag] = useState(null);
+  const [openCh, setOpenCh] = useState(new Set());
+  const [openSec, setOpenSec] = useState(new Set());
+  const mobile = useIsMobile();
+  const secRefs = useRef({});   // 項の要素（key → element）
+  const rowRefs = useRef({});   // 項の見出し行
+  const [curSec, setCurSec] = useState(null); // いま読んでいる開いた項
+  const [hdrHidden, setHdrHidden] = useState(false); // 下スクロールでヘッダーを隠す
+  const [prog, setProg] = useState(0);               // 読んだ位置（0〜1）
+  const lastY = useRef(0);
+
+  // スマホ：画面上部に「いま読んでいる項」を出すため、スクロール位置から判定
+  useEffect(() => {
+    if (!mobile || view !== "read") { setCurSec(null); return; }
+    const onScroll = () => {
+      let cur = null;
+      openSec.forEach((key) => {
+        const el = secRefs.current[key];
+        if (!el) return;
+        const r = el.getBoundingClientRect();
+        if (r.top < 60 && r.bottom > 100) cur = key;
+      });
+      setCurSec(cur);
+      const y = window.scrollY;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      setProg(max > 0 ? Math.min(1, y / max) : 0);
+      if (Math.abs(y - lastY.current) > 6) { setHdrHidden(y > lastY.current && y > 80); lastY.current = y; }
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [mobile, view, openSec]);
+
+  const closeSec = (key) => {
+    const next = new Set(openSec); next.delete(key); setOpenSec(next);
+    requestAnimationFrame(() => {
+      const row = rowRefs.current[key];
+      if (row) { row.scrollIntoView({ block: "start" }); setHdrHidden(false); }
+    });
+  };
+  // AI質問(文単位)
+  const [sel, setSel] = useState(null);       // { line: 選択した生テキスト行, ctx: 章のメモ全文 }
+  const [askText, setAskText] = useState("");
+  const [answer, setAnswer] = useState("");
+  const [asking, setAsking] = useState(false);
+  const [askErr, setAskErr] = useState("");
+
+  useEffect(() => {
+    (async () => {
+      // 1) GitHub上の共有カード（cards/*.json）を読む
+      let shared = [];
+      try {
+        const idxRes = await fetch("cards.json", { cache: "no-store" });
+        const idx = await idxRes.json();
+        const files = (idx && Array.isArray(idx.files)) ? idx.files : [];
+        const loaded = await Promise.all(
+          files.map((fn) =>
+            fetch(fn, { cache: "no-store" })
+              .then((r) => r.json())
+              .catch(() => null)
+          )
+        );
+        shared = loaded.filter(Boolean).map((c) => ({ ...c, createdAt: c.createdAt || 0 }));
+      } catch (e) { /* ローカルfile://で開いた等。共有カードなしで続行 */ }
+
+      // 2) このブラウザでの追加・編集分と、削除した共有カードのID（localStorage）
+      const sharedIds = new Set(shared.map((n) => n.id));
+      let localNotes = [];
+      let deleted = [];
+      try {
+        const raw = localStorage.getItem(KEY);
+        if (raw) {
+          const d = JSON.parse(raw);
+          if (d && d.v === 2) {
+            localNotes = Array.isArray(d.local) ? d.local : [];
+            deleted = Array.isArray(d.deleted) ? d.deleted : [];
+          } else if (d && Array.isArray(d.notes)) {
+            // 旧形式：全カードのスナップショット。共有カードは最新版を優先し、独自追加分だけ引き継ぐ
+            localNotes = d.notes.filter((n) => !sharedIds.has(n.id));
+          }
+        }
+      } catch (e) { /* 初回 */ }
+
+      sharedRef.current = Object.fromEntries(shared.map((n) => [n.id, n]));
+
+      // 3) マージ：独自追加カード → 共有カード（削除分は除外、編集分は上書き）
+      const merged = [
+        ...localNotes.filter((n) => !sharedIds.has(n.id)),
+        ...shared
+          .filter((n) => !deleted.includes(n.id))
+          .map((s) => {
+            const o = localNotes.find((n) => n.id === s.id);
+            return o ? { ...s, ...o, cover: s.cover || o.cover } : s;
+          }),
+      ];
+
+      setNotes(merged.length ? merged : shared);
+      setLoaded(true);
+
+      // ニュース記事などから ?id=<カードID> で開かれたら、そのカードを直接開く
+      try {
+        const qid = new URLSearchParams(window.location.search).get("id");
+        const list = merged.length ? merged : shared;
+        if (qid && list.some((n) => n.id === qid)) { setActiveId(qid); setView("read"); }
+      } catch (e) { /* 無視 */ }
+    })();
+  }, []);
+
+  const save = useCallback(async (next) => {
+    setNotes(next);
+    try {
+      // 共有カードと違うもの（独自追加・編集）と、削除した共有カードのIDだけを保存する
+      const sm = sharedRef.current;
+      const local = next.filter((n) => !sm[n.id] || n.body !== sm[n.id].body || n.title !== sm[n.id].title);
+      const deleted = Object.keys(sm).filter((id) => !next.some((n) => n.id === id));
+      localStorage.setItem(KEY, JSON.stringify({ v: 2, local, deleted }));
+    } catch (e) {
+      console.error("save failed", e);
+    }
+  }, []);
+
+  const active = notes.find((n) => n.id === activeId);
+  const book = useMemo(() => (active ? parseBook(active.body) : null), [active]);
+  const nk = !!(active && active.layout === "nikkei");   // 日経電子版風の組み方（カードごとに指定）
+  // タグは画面に出さない（カードJSONの tags は検索だけに使う）
+
+  const filtered = notes
+    .filter((n) => !tag || n.tags.includes(tag))
+    .filter((n) => {
+      if (!query.trim()) return true;
+      const q = query.toLowerCase();
+      return (
+        n.title.toLowerCase().includes(q) ||
+        (n.author || "").toLowerCase().includes(q) ||
+        n.tags.join(",").toLowerCase().includes(q) ||
+        n.body.toLowerCase().includes(q)
+      );
+    })
+    .sort((a, b) => b.createdAt - a.createdAt);
+
+  useEffect(() => { document.body.style.background = mobile ? N.bg : C.paper; }, [mobile]);
+  const listScroll = useRef(0);
+  useEffect(() => {
+    // 本を開いたら一番上から、一覧に戻ったら元の位置から
+    window.scrollTo(0, view === "read" ? 0 : listScroll.current);
+  }, [view, activeId]);
+
+  // 下のナビ：表示中の画面を body に伝える（追加画面・文の質問シートではナビを隠す）
+  useEffect(() => { document.body.dataset.view = sel ? "sel" : view; }, [view, sel]);
+  // 下のナビの「本棚」：カード画面なら一覧へ戻る。一覧なら一番上へ
+  useEffect(() => {
+    const onShelf = () => {
+      try { if (window.location.search) history.replaceState(null, "", window.location.pathname); } catch (e) { /* 無視 */ }
+      const nav = document.getElementById("bnav"); if (nav) nav.classList.remove("hide");
+      if (view !== "list") setView("list"); else window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+    window.addEventListener("rc-shelf", onShelf);
+    return () => window.removeEventListener("rc-shelf", onShelf);
+  }, [view]);
+
+  const openBook = (id) => {
+    if (view === "list") listScroll.current = window.scrollY;
+    setActiveId(id);
+    setOpenCh(new Set());   // 章も項も全部閉じた状態で開く
+    setOpenSec(new Set());
+    setView("read");
+  };
+
+  // ニュースの「読書カードを開く」：外側の画面から本のIDを受け取って、そのカードを開く
+  useEffect(() => {
+    const onOpen = (e) => { const id = e.detail; if (id && notes.some((n) => n.id === id)) openBook(id); };
+    window.addEventListener("rc-open", onOpen);
+    return () => window.removeEventListener("rc-open", onOpen);
+  });
+
+  const toggle = (set, setter, key) => {
+    const next = new Set(set);
+    next.has(key) ? next.delete(key) : next.add(key);
+    setter(next);
+  };
+
+  const removeNote = async (id) => {
+    const deleted = notes.find((n) => n.id === id);
+    await save(notes.filter((n) => n.id !== id));
+    if (deleted) setTrash((t) => [deleted, ...t]); // 退避してあとで戻せるようにする
+    setConfirmId(null);
+    setView("list");
+    setActiveId(null);
+  };
+
+  // ---- 直前に削除したカードを1枚戻す ----
+  const undoDelete = async () => {
+    if (trash.length === 0) return;
+    const [restore, ...rest] = trash;
+    if (!notes.some((n) => n.id === restore.id)) {
+      await save([restore, ...notes]);
+    }
+    setTrash(rest);
+  };
+
+  // ---- 元に戻すバーを閉じる（退避はすべて破棄） ----
+  const dismissUndo = () => setTrash([]);
+
+  // ---- 選択した文についてAIに質問 → 書き換え案を生成 ----
+  const askAI = async () => {
+    if (!sel || asking) return;
+    setAsking(true); setAskErr(""); setAnswer("");
+    // AI書き換え機能は公開版（GitHub Pages）では利用できません。
+    setAskErr("この公開版ではAI書き換え機能は使えません（閲覧・追加・削除・検索・元に戻すは使えます）。");
+    setAsking(false);
+  };
+
+  // ---- 書き換え案で選択した文だけを置き換える ----
+  const applyRewrite = async () => {
+    if (!sel || !answer) return;
+    const txt = answer.trim().replace(/```[a-z]*\n?|```/g, "").trim();
+    const body = active.body;
+    const idx = body.indexOf(sel.line);
+    if (idx === -1) {
+      setAskErr("対象の文が見つかりませんでした。");
+      return;
+    }
+    const newBody = body.slice(0, idx) + txt + body.slice(idx + sel.line.length);
+    const next = notes.map((n) => (n.id === active.id ? { ...n, body: newBody } : n));
+    await save(next);
+    setSel(null); setAskText(""); setAnswer("");
+  };
+
+  const pickLine = (raw, ctx) => {
+    if (mobile) return; // スマホでは読書の邪魔にならないよう文の選択を無効にする
+    setSel({ line: raw, ctx });
+    setAskText(""); setAnswer(""); setAskErr("");
+  };
+
+  const page = {
+    minHeight: "100vh",
+    background: C.paper,
+    fontFamily: SANS,
+    color: C.ink,
+    maxWidth: 680,
+    margin: "0 auto",
+  };
+  const input = {
+    width: "100%",
+    boxSizing: "border-box",
+    padding: "11px 14px",
+    border: `1px solid ${C.rule}`,
+    borderRadius: 8,
+    background: C.white,
+    fontSize: 15,
+    color: C.ink,
+    outline: "none",
+    fontFamily: SANS,
+  };
+  const chip = (on) => ({
+    padding: "5px 13px",
+    borderRadius: 999,
+    border: `1px solid ${on ? C.red : C.rule}`,
+    background: on ? C.red : C.white,
+    color: on ? C.white : C.ink,
+    fontSize: 13,
+    whiteSpace: "nowrap",
+    cursor: "pointer",
+  });
+
+  if (!loaded)
+    return (
+      <div style={{ ...page, display: "flex", alignItems: "center", justifyContent: "center" }}>
+        <span style={{ color: C.faint }}>読み込み中…</span>
+      </div>
+    );
+
+  // ================= 閲覧（スマホ：note風） =================
+  if (view === "read" && active && book && mobile) {
+    const allOpen = openCh.size >= book.chapters.length && book.chapters.length > 0;
+    const expandAll = () => {
+      if (allOpen) { setOpenCh(new Set()); setOpenSec(new Set()); }
+      else setOpenCh(new Set(book.chapters.map((_, i) => i)));
+    };
+    const chev = (open) => (
+      <span style={{ flexShrink: 0, fontSize: 11.5, fontWeight: 700, color: N.sub, whiteSpace: "nowrap" }}>{open ? "閉じる" : "開く"}</span>
+    );
+    const cur = curSec ? curSec.split("-").map(Number) : null;
+    return (
+      <div className={nk ? "nk" : undefined} style={{ minHeight: "100vh", background: N.group, color: nk ? "#333" : N.text, ...(nk ? {} : { fontFamily: SANS }) }}>
+        {/* 上部：隠れるヘッダー＋いま読んでいる項＋進捗バー */}
+        <div style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: 10, background: N.group }}>
+          <div style={{ height: 48, marginTop: hdrHidden ? -48 : 0, transition: "margin-top .2s",
+            display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 16px", borderBottom: `1px solid #E2E2E6` }}>
+            <button onClick={() => setView("list")} style={{ border: "none", background: "none", color: N.text, fontSize: 15, padding: 0, cursor: "pointer" }}>一覧へ</button>
+            <div style={{ display: "flex", gap: 18 }}>
+              <button onClick={expandAll} style={{ border: "none", background: "none", color: N.sub, fontSize: 13, padding: 0, cursor: "pointer" }}>{allOpen ? "章をたたむ" : "章をすべて表示"}</button>
+              <button onClick={() => setConfirmId(active.id)} style={{ border: "none", background: "none", color: N.sub, fontSize: 13, padding: 0, cursor: "pointer" }}>削除</button>
+            </div>
+          </div>
+          {cur && (
+            <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "10px 16px", borderBottom: `1px solid #E2E2E6`, background: N.bg }}>
+              <span style={{ fontSize: 12, color: N.sub, whiteSpace: "nowrap" }}>{chapterLabel(book.chapters[cur[0]].title, cur[0]).num}-{cur[1] + 1}</span>
+              <span style={{ flex: 1, fontSize: 13.5, fontWeight: 700, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{book.chapters[cur[0]].sections[cur[1]].title}</span>
+              <button onClick={() => closeSec(curSec)} style={{ border: `1px solid ${N.line}`, borderRadius: 999, background: N.bg, color: N.text, fontSize: 12.5, padding: "5px 12px", cursor: "pointer", whiteSpace: "nowrap" }}>閉じる</button>
+            </div>
+          )}
+          <div style={{ height: 2, background: "transparent" }}><div style={{ height: 2, width: `${prog * 100}%`, background: N.accent, transition: "width .1s" }} /></div>
+        </div>
+
+        <article style={{ padding: "64px 16px 120px" }}>
+          <div style={{ background: N.bg, borderRadius: 14, padding: "22px 18px 8px", marginTop: 8 }}>
+          {active.cover && (
+            <img src={active.cover} alt={active.title}
+              style={{ display: "block", width: 120, height: "auto", margin: "8px auto 24px", borderRadius: 4, boxShadow: "0 2px 12px rgba(8,19,26,0.18)" }} />
+          )}
+          {nk ? <h1 className="nk-title">{active.title}</h1>
+            : <h1 style={{ fontSize: 22, fontWeight: 700, lineHeight: 1.55, margin: "0 0 8px", letterSpacing: "0.02em" }}>{active.title}</h1>}
+          {active.author && (nk ? <div className="nk-meta">{active.author}</div> : <div style={{ fontSize: 13.5, color: N.sub, marginBottom: 24 }}>{active.author}</div>)}
+          {hasText(book.preamble) && (
+            <div className={nk ? "nk-body" : undefined} style={nk ? { marginBottom: 8 } : { fontSize: 16, lineHeight: 2, letterSpacing: "0.03em", marginBottom: 8 }}>
+              <Lines lines={book.preamble} k="pre" note nk={nk} />
+            </div>
+          )}
+          </div>
+
+          {/* 目次：章ごとのグループ（iPhoneの設定アプリ風） */}
+          <div>
+            {book.chapters.map((c, ci) => {
+              const cOpen = openCh.has(ci);
+              const lab = chapterLabel(c.title, ci);
+              return (
+                <section key={ci} style={{ marginTop: 28 }}>
+                  <button onClick={() => toggle(openCh, setOpenCh, ci)}
+                    style={{ display: "flex", alignItems: "flex-end", gap: 10, width: "100%", textAlign: "left", border: "none", background: "none", cursor: "pointer", padding: "0 6px 8px" }}>
+                    <span style={{ flex: 1, minWidth: 0 }}>
+                      <span style={{ display: "block", fontSize: 12, color: N.sub, letterSpacing: "0.06em" }}>
+                        {lab.label.startsWith("CHAPTER") ? `第${lab.num}章　・　` : lab.label === "PROLOGUE" ? "序章　・　" : ""}{c.sections.length}項
+                      </span>
+                      <span style={{ display: "block", fontSize: 17, fontWeight: 700, color: N.text, lineHeight: 1.5, marginTop: 1 }}>{lab.name}</span>
+                    </span>
+                    <span style={{ paddingBottom: 4 }}>{chev(cOpen)}</span>
+                  </button>
+                  {cOpen && (
+                    <div style={{ background: N.bg, borderRadius: 14, overflow: "hidden" }}>
+                      {hasText(c.intro) && (
+                        <div style={{ fontSize: 14.5, color: N.sub, lineHeight: 1.9, padding: "14px 16px 2px", borderBottom: `1px solid ${N.line}` }}>
+                          <Lines lines={c.intro} k={`c${ci}`} note nk={nk} />
+                        </div>
+                      )}
+                      {c.sections.map((sx, si) => {
+                        const key = `${ci}-${si}`;
+                        const sOpen = openSec.has(key);
+                        const isSum = /まとめ$/.test(sx.title);
+                        return (
+                          <div key={key} ref={(el) => (secRefs.current[key] = el)} style={{ borderTop: si > 0 ? `1px solid ${N.line}` : "none" }}>
+                            <button ref={(el) => (rowRefs.current[key] = el)} onClick={() => (sOpen ? closeSec(key) : toggle(openSec, setOpenSec, key))}
+                              style={{ display: "flex", alignItems: "baseline", gap: 12, width: "100%", textAlign: "left", border: "none", background: "none", cursor: "pointer", padding: "15px 16px", scrollMarginTop: 110 }}>
+                              <span style={{ fontSize: 12.5, color: sOpen ? N.accent : N.sub, minWidth: 30, fontVariantNumeric: "tabular-nums" }}>{isSum ? "まとめ" : `${lab.num}-${si + 1}`}</span>
+                              <span style={{ flex: 1, fontSize: 15.5, fontWeight: 700, color: N.text, lineHeight: 1.6 }}>{sx.title}</span>
+                              <span style={{ alignSelf: "center" }}>{chev(sOpen)}</span>
+                            </button>
+                            {sOpen && (
+                              <div className={nk ? "nk-body" : undefined} style={nk ? { padding: "4px 6px 8px" } : { fontSize: 16, lineHeight: 2, letterSpacing: "0.03em", padding: "0 16px 8px" }}>
+                                {nk && isSum ? <div className="nk-sum"><span className="nk-sum-label">この章のまとめ</span><Lines lines={sx.lines} k={key} note nk={nk} /></div>
+                                  : <Lines lines={sx.lines} k={key} note nk={nk} />}
+                                <div style={{ textAlign: "center", margin: "8px 0 16px" }}>
+                                  <button onClick={() => closeSec(key)}
+                                    style={{ border: `1px solid ${N.line}`, borderRadius: 999, background: N.bg, color: N.sub, fontSize: 13, padding: "9px 22px", cursor: "pointer" }}>
+                                    この項を閉じる
+                                  </button>
+                                </div>
+                              </div>
+                            )}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
+                </section>
+              );
+            })}
+          </div>
+        </article>
+
+        {confirmId && (
+          <div onClick={() => setConfirmId(null)}
+            style={{ position: "fixed", inset: 0, zIndex: 40, background: "rgba(8,19,26,0.35)", display: "flex", alignItems: "center", justifyContent: "center", padding: 20 }}>
+            <div onClick={(e) => e.stopPropagation()} style={{ background: N.bg, borderRadius: 14, padding: "22px 20px 18px", width: "min(340px, 100%)" }}>
+              <div style={{ fontSize: 16, fontWeight: 700, marginBottom: 8 }}>カードを削除しますか？</div>
+              <div style={{ fontSize: 13, color: N.sub, lineHeight: 1.7, marginBottom: 18 }}>「{active.title}」を削除します。削除後も一覧の「元に戻す」から復元できます。</div>
+              <div style={{ display: "flex", gap: 10 }}>
+                <button onClick={() => setConfirmId(null)} style={{ flex: 1, padding: "11px 14px", borderRadius: 8, border: `1px solid ${N.line}`, background: N.bg, color: N.text, fontSize: 14 }}>キャンセル</button>
+                <button onClick={() => removeNote(active.id)} style={{ flex: 1, padding: "11px 14px", borderRadius: 8, border: "none", background: N.text, color: N.bg, fontSize: 14 }}>削除する</button>
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+    );
+  }
+
+  // ================= 閲覧(目次アコーディオン) =================
+  if (view === "read" && active && book) {
+    const allOpen = openCh.size >= book.chapters.length && book.chapters.length > 0;
+    const expandAll = () => {
+      if (allOpen) { setOpenCh(new Set()); setOpenSec(new Set()); }
+      else {
+        setOpenCh(new Set(book.chapters.map((_, i) => i)));
+        const s = new Set();
+        book.chapters.forEach((c, ci) => c.sections.forEach((_, si) => s.add(`${ci}-${si}`)));
+        setOpenSec(s);
+      }
+    };
+    return (
+      <div className={nk ? "nk" : undefined} style={nk ? { ...page, maxWidth: 780, color: "#333", fontFamily: undefined } : page}>
+        <header
+          style={{
+            position: "sticky", top: 0, zIndex: 10, background: C.paper,
+            display: "flex", justifyContent: "space-between", alignItems: "center",
+            padding: "14px 18px 10px", borderBottom: `1px solid ${C.rule}`,
+          }}
+        >
+          <button onClick={() => setView("list")}
+            style={{ border: "none", background: "none", color: C.ink, fontSize: 15, cursor: "pointer", padding: 0 }}>
+            一覧へ
+          </button>
+          {mobile && curSec ? (() => {
+            const [ci, si] = curSec.split("-").map(Number);
+            const ch = book.chapters[ci]; const lab = chapterLabel(ch.title, ci);
+            return (
+              <div style={{ display: "flex", alignItems: "center", gap: 10, minWidth: 0, flex: 1, justifyContent: "flex-end" }}>
+                <span style={{ fontSize: 12.5, color: C.faint, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                  {lab.num}-{si + 1} {ch.sections[si].title}
+                </span>
+                <button onClick={() => closeSec(curSec)}
+                  style={{ border: "none", background: "none", color: C.red, fontSize: 13, fontWeight: 700, cursor: "pointer", padding: 0, whiteSpace: "nowrap" }}>
+                  閉じる
+                </button>
+              </div>
+            );
+          })() : (
+          <div style={{ display: "flex", gap: 16 }}>
+            <button onClick={expandAll}
+              style={{ border: "none", background: "none", color: C.ink, fontSize: 13, cursor: "pointer", padding: 0 }}>
+              {allOpen ? "すべて閉じる" : "すべて開く"}
+            </button>
+            <button onClick={() => setConfirmId(active.id)}
+              style={{ border: "none", background: "none", color: C.faint, fontSize: 13, cursor: "pointer", padding: 0 }}>
+              削除
+            </button>
+          </div>
+          )}
+        </header>
+
+        <article style={{ padding: mobile ? "24px 20px 96px" : "22px 18px 80px" }}>
+          {active.cover && (
+            <img src={active.cover} alt={active.title}
+              style={{ display: "block", width: mobile ? 128 : 140, height: "auto", margin: "4px auto 22px", borderRadius: 3,
+                boxShadow: "0 1px 2px rgba(35,58,92,0.18), 0 8px 20px rgba(35,58,92,0.18)" }} />
+          )}
+          {nk ? <h1 className="nk-title">{active.title}</h1> : (<>
+          <div style={{ height: 3, background: C.red, width: 56, marginBottom: 14 }} />
+          <h1 style={{ fontFamily: SERIF, fontSize: mobile ? 22 : 24, margin: "0 0 6px", lineHeight: 1.5 }}>
+            {active.title}
+          </h1></>)}
+          {active.author && (nk ? <div className="nk-meta">{active.author}</div> :
+            <div style={{ fontSize: 13, color: C.faint, marginBottom: 8 }}>{active.author}</div>
+          )}
+
+          {hasText(book.preamble) && (
+            <div className={nk ? "nk-body" : undefined} style={nk ? { marginBottom: 18, paddingBottom: 14, borderBottom: "1px solid #E5E5E5" } : { fontSize: mobile ? 16 : 14.5, color: C.ink, marginBottom: 18, paddingBottom: 14, borderBottom: `1px dashed ${C.rule}` }}>
+              <Lines
+                nk={nk}
+                lines={book.preamble}
+                k="pre"
+                selected={sel ? sel.line : null}
+                onPick={(raw) => pickLine(raw, book.preamble.join("\n"))}
+              />
+            </div>
+          )}
+
+          {!mobile && (
+            <div style={{ fontSize: 12, color: C.faint, marginBottom: 12 }}>
+              タップで文を選択できます
+            </div>
+          )}
+
+          {/* 目次 = 章のアコーディオン（パソコン） */}
+          {!mobile && (
+          <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+            {book.chapters.map((c, ci) => {
+              const cOpen = openCh.has(ci);
+              return (
+                <section
+                  key={ci}
+                  style={mobile ? {
+                    borderBottom: `1px solid ${C.rule}`,
+                  } : {
+                    background: C.white,
+                    border: `1px solid ${cOpen ? C.ink : C.rule}`,
+                    borderRadius: 10,
+                    overflow: "hidden",
+                  }}
+                >
+                  <button
+                    onClick={() => toggle(openCh, setOpenCh, ci)}
+                    style={{
+                      display: "flex", alignItems: "center", gap: 8,
+                      width: "100%", textAlign: "left",
+                      padding: mobile ? "18px 0" : "14px 14px",
+                      border: "none", background: "none", cursor: "pointer",
+                      fontFamily: SERIF, fontSize: mobile ? 18 : 16.5, fontWeight: mobile ? 600 : 400, color: C.ink, lineHeight: 1.5,
+                      position: mobile ? "sticky" : "static", top: mobile ? 45 : "auto", zIndex: 5, backgroundColor: mobile ? C.paper : "transparent",
+                    }}
+                  >
+                    <Caret open={cOpen} />
+                    <span style={{ flex: 1 }}>{c.title}</span>
+                    {c.sections.length > 0 && (
+                      <span style={{ fontSize: 11, color: C.faint, fontFamily: SANS }}>
+                        {c.sections.length}項目
+                      </span>
+                    )}
+                  </button>
+
+                  {cOpen && (
+                    <div style={{ padding: mobile ? "0 0 20px" : nk ? "0 18px 14px" : "0 16px 14px 38px", fontSize: mobile ? 16.5 : 15 }}>
+                      {hasText(c.intro) && (
+                        <Lines
+                          nk={nk}
+                          lines={c.intro}
+                          k={`c${ci}`}
+                          selected={sel ? sel.line : null}
+                          onPick={(raw) => pickLine(raw, serializeChapter(c))}
+                        />
+                      )}
+
+                      {/* 項目(###)のアコーディオン */}
+                      {c.sections.map((s, si) => {
+                        const key = `${ci}-${si}`;
+                        const sOpen = openSec.has(key);
+                        return (
+                          <div key={key} style={{ borderTop: `1px solid ${C.rule}` }}>
+                            <button
+                              onClick={() => toggle(openSec, setOpenSec, key)}
+                              style={{
+                                display: "flex", alignItems: "center", gap: 8,
+                                width: "100%", textAlign: "left",
+                                padding: mobile ? "15px 0" : "11px 0",
+                                border: "none", background: "none", cursor: "pointer",
+                                fontSize: mobile ? 16.5 : 14.5, fontWeight: mobile ? 700 : 600, color: C.ink, lineHeight: 1.55,
+                              }}
+                            >
+                              <Caret open={sOpen} />
+                              <span>{s.title}</span>
+                            </button>
+                            {sOpen && (
+                              <div className={nk ? "nk-body" : undefined} style={nk ? { padding: "4px 0 14px" } : { padding: mobile ? "4px 0 22px" : "0 0 10px 24px", fontSize: mobile ? 16.5 : 14.5, letterSpacing: mobile ? "0.02em" : 0 }}>
+                                {(() => {
+                                  const body = (
+                                    <Lines
+                                      nk={nk}
+                                      lines={s.lines}
+                                      k={key}
+                                      selected={sel ? sel.line : null}
+                                      onPick={(raw) => pickLine(raw, serializeChapter(c))}
+                                    />
+                                  );
+                                  return nk && /まとめ$/.test(s.title)
+                                    ? <div className="nk-sum"><span className="nk-sum-label">この章のまとめ</span>{body}</div>
+                                    : body;
+                                })()}
+                              </div>
+                            )}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
+                </section>
+              );
+            })}
+          </div>
+          )}
+        </article>
+
+        {/* 削除確認ダイアログ */}
+        {confirmId && (
+          <div
+            onClick={() => setConfirmId(null)}
+            style={{
+              position: "fixed", inset: 0, zIndex: 40,
+              background: "rgba(35,58,92,0.28)",
+              display: "flex", alignItems: "center", justifyContent: "center", padding: 20,
+            }}
+          >
+            <div
+              onClick={(e) => e.stopPropagation()}
+              style={{
+                background: C.white, borderRadius: 14, padding: "22px 20px 18px",
+                width: "min(340px, 100%)", boxShadow: "0 10px 30px rgba(35,58,92,0.3)",
+                borderTop: `4px solid ${C.red}`,
+              }}
+            >
+              <div style={{ fontFamily: SERIF, fontSize: 17, marginBottom: 8 }}>カードを削除しますか？</div>
+              <div style={{ fontSize: 13, color: C.faint, lineHeight: 1.7, marginBottom: 18 }}>
+                「{active.title}」を削除します。削除後も画面下の「元に戻す」から復元できます。
+              </div>
+              <div style={{ display: "flex", gap: 10 }}>
+                <button
+                  onClick={() => setConfirmId(null)}
+                  style={{ flex: 1, padding: "11px 14px", borderRadius: 8, border: `1px solid ${C.rule}`, background: C.white, color: C.ink, fontSize: 14, cursor: "pointer" }}
+                >
+                  キャンセル
+                </button>
+                <button
+                  onClick={() => removeNote(active.id)}
+                  style={{ flex: 1, padding: "11px 14px", borderRadius: 8, border: "none", background: C.red, color: C.white, fontSize: 14, cursor: "pointer" }}
+                >
+                  削除する
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* 文の質問・書き換えシート */}
+        {sel && (
+          <div
+            style={{
+              position: "fixed", bottom: 0, left: "50%", transform: "translateX(-50%)",
+              width: "min(680px, 100%)", boxSizing: "border-box",
+              maxHeight: "62vh", overflowY: "auto",
+              background: C.white, borderTop: `3px solid ${C.red}`,
+              boxShadow: "0 -6px 20px rgba(35,58,92,0.18)",
+              borderRadius: "14px 14px 0 0",
+              padding: "14px 18px 20px", zIndex: 20,
+            }}
+          >
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
+              <span style={{ fontSize: 12, color: C.red, fontWeight: 600, letterSpacing: 1 }}>選択中の文</span>
+              <button
+                onClick={() => { setSel(null); setAskText(""); setAnswer(""); setAskErr(""); }}
+                style={{ border: "none", background: "none", color: C.faint, fontSize: 13, cursor: "pointer", padding: 0 }}
+              >
+                閉じる
+              </button>
+            </div>
+            <div
+              style={{
+                fontSize: 13, lineHeight: 1.8, color: C.ink, background: C.paper,
+                border: `1px solid ${C.rule}`, borderRadius: 8, padding: "8px 12px", marginBottom: 10,
+                display: "-webkit-box", WebkitLineClamp: 3, WebkitBoxOrient: "vertical", overflow: "hidden",
+              }}
+            >
+              {sel.line.replace(/^[\s\-・]+/, "").replace(/\*\*|==/g, "")}
+            </div>
+
+            {!answer && (
+              <>
+                <textarea
+                  value={askText}
+                  onChange={(e) => setAskText(e.target.value)}
+                  placeholder="疑問を入力（空欄のまま送ると「より分かりやすく」書き直します）"
+                  style={{
+                    width: "100%", boxSizing: "border-box", minHeight: 64,
+                    padding: "10px 12px", border: `1px solid ${C.rule}`, borderRadius: 8,
+                    fontSize: 14, fontFamily: SANS, color: C.ink, outline: "none",
+                    lineHeight: 1.7, resize: "vertical",
+                  }}
+                />
+                <button
+                  onClick={askAI}
+                  disabled={asking}
+                  style={{
+                    marginTop: 8, padding: "11px 20px", borderRadius: 8, border: "none",
+                    background: asking ? C.rule : C.ink, color: C.white,
+                    fontSize: 14, cursor: asking ? "default" : "pointer", width: "100%",
+                  }}
+                >
+                  {asking ? "書き換え案を考え中…" : "AIに質問して書き換え案をもらう"}
+                </button>
+              </>
+            )}
+
+            {askErr && <div style={{ fontSize: 12.5, color: C.red, marginTop: 8 }}>{askErr}</div>}
+
+            {answer && (
+              <div style={{ background: C.paper, border: `1px solid ${C.rule}`, borderRadius: 8, padding: "12px 14px" }}>
+                <div style={{ fontSize: 11, color: C.red, fontWeight: 600, letterSpacing: 1, marginBottom: 6 }}>
+                  書き換え案
+                </div>
+                <div style={{ fontSize: 14, lineHeight: 1.9 }}>
+                  <Lines lines={answer.split("\n")} k="prev" />
+                </div>
+                <div style={{ display: "flex", gap: 10, marginTop: 10 }}>
+                  <button
+                    onClick={applyRewrite}
+                    style={{ flex: 1, padding: "11px 16px", borderRadius: 8, border: "none", background: C.red, color: C.white, fontSize: 14, cursor: "pointer" }}
+                  >
+                    この文を書き換える
+                  </button>
+                  <button
+                    onClick={() => setAnswer("")}
+                    style={{ padding: "11px 14px", borderRadius: 8, border: `1px solid ${C.rule}`, background: C.white, color: C.faint, fontSize: 13, cursor: "pointer" }}
+                  >
+                    破棄
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
+        )}
+      </div>
+    );
+  }
+
+  // ================= 一覧 =================
+  return (
+    <div style={mobile ? { ...page, background: N.bg, color: N.text } : page}>
+      <header style={{ padding: mobile ? "26px 20px 0" : "22px 18px 0" }}>
+        <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between" }}>
+          <h1 style={mobile ? { fontSize: 24, fontWeight: 800, margin: 0, letterSpacing: "0.04em" } : { fontFamily: SERIF, fontSize: 26, fontWeight: 600, margin: 0, letterSpacing: 2 }}>
+            読書カード
+          </h1>
+          <span style={{ fontSize: 12, color: mobile ? N.sub : C.faint, display: "flex", alignItems: "baseline", gap: 14 }}><span>{notes.length} 冊</span></span>
+        </div>
+        {!mobile && <div style={{ height: 2, background: C.red, marginTop: 10 }} />}
+      </header>
+
+      <div style={{ padding: mobile ? "16px 20px 6px" : "14px 18px 6px" }}>
+        <input
+          style={mobile ? { ...input, border: "none", background: N.soft, borderRadius: 10, padding: "12px 14px" } : input}
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder="書名・著者・本文を検索"
+        />
+      </div>
+
+
+      <main
+        style={{
+          padding: mobile ? "20px 20px 120px" : "16px 18px 120px",
+          display: "grid",
+          gridTemplateColumns: mobile ? "repeat(2, 1fr)" : "repeat(auto-fill, minmax(104px, 1fr))",
+          gap: mobile ? "30px 20px" : "26px 16px",
+          alignItems: "start",
+        }}
+      >
+        {filtered.length === 0 && (
+          <div style={{ gridColumn: "1 / -1", textAlign: "center", color: C.faint, padding: "48px 0", fontSize: 14 }}>
+            該当するカードがありません
+          </div>
+        )}
+        {filtered.map((n) => (
+          <article key={n.id} onClick={() => openBook(n.id)} style={{ cursor: "pointer", minWidth: 0 }}>
+            <BookCover n={n} />
+            <h2
+              style={{
+                fontFamily: SERIF, fontSize: mobile ? 14.5 : 12.5, fontWeight: 600, margin: "10px 0 3px", lineHeight: 1.5,
+                display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden",
+              }}
+            >
+              {n.title}
+            </h2>
+            {n.author && (
+              <div style={{ fontSize: mobile ? 12.5 : 11, color: C.faint, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                {n.author}
+              </div>
+            )}
+          </article>
+        ))}
+      </main>
+
+      {/* 削除の取り消しバー */}
+      {trash.length > 0 && (
+        <div
+          style={{
+            position: "fixed",
+            bottom: 72,
+            left: "max(18px, calc(50% - 322px))",
+            display: "flex",
+            alignItems: "center",
+            gap: 12,
+            maxWidth: "min(430px, calc(100% - 150px))",
+            background: C.ink,
+            color: C.white,
+            borderRadius: 10,
+            padding: "12px 14px",
+            boxShadow: "0 4px 14px rgba(35,58,92,0.3)",
+            fontSize: 13,
+            zIndex: 30,
+          }}
+        >
+          <span
+            style={{
+              flex: 1, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap",
+            }}
+          >
+            「{trash[0].title}」を削除しました
+          </span>
+          <button
+            onClick={undoDelete}
+            style={{
+              border: "none", background: "none", color: C.mark,
+              fontSize: 13, fontWeight: 700, cursor: "pointer", whiteSpace: "nowrap", padding: 0,
+            }}
+          >
+            元に戻す
+          </button>
+          <button
+            onClick={dismissUndo}
+            style={{
+              border: "none", background: "none", color: C.faint,
+              fontSize: 14, cursor: "pointer", padding: "0 2px", lineHeight: 1,
+            }}
+            aria-label="閉じる"
+          >
+            閉じる
+          </button>
+        </div>
+      )}
+
+    </div>
+  );
+}
+
+const rootEl = document.getElementById("root");
+ReactDOM.createRoot(rootEl).render(<ReadingCards />);
+</script>
+</body>
+</html>
