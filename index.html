@@ -516,7 +516,7 @@ function ReadingCards() {
   const active = notes.find((n) => n.id === activeId);
   const book = useMemo(() => (active ? parseBook(active.body) : null), [active]);
   const nk = !!(active && active.layout === "nikkei");   // 日経電子版風の組み方（カードごとに指定）
-  const allTags = [...new Set(notes.flatMap((n) => n.tags))];
+  // タグは画面に出さない（カードJSONの tags は検索だけに使う）
 
   const filtered = notes
     .filter((n) => !tag || n.tags.includes(tag))
@@ -700,14 +700,7 @@ function ReadingCards() {
           )}
           {nk ? <h1 className="nk-title">{active.title}</h1>
             : <h1 style={{ fontSize: 22, fontWeight: 700, lineHeight: 1.55, margin: "0 0 8px", letterSpacing: "0.02em" }}>{active.title}</h1>}
-          {active.author && (nk ? <div className="nk-meta">{active.author}</div> : <div style={{ fontSize: 13.5, color: N.sub, marginBottom: 12 }}>{active.author}</div>)}
-          {!nk && active.tags.length > 0 && (
-            <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 24 }}>
-              {active.tags.map((t) => (
-                <span key={t} style={{ fontSize: 12, color: N.sub, background: N.soft, borderRadius: 999, padding: "3px 10px" }}>{t}</span>
-              ))}
-            </div>
-          )}
+          {active.author && (nk ? <div className="nk-meta">{active.author}</div> : <div style={{ fontSize: 13.5, color: N.sub, marginBottom: 24 }}>{active.author}</div>)}
           {hasText(book.preamble) && (
             <div className={nk ? "nk-body" : undefined} style={nk ? { marginBottom: 8 } : { fontSize: 16, lineHeight: 2, letterSpacing: "0.03em", marginBottom: 8 }}>
               <Lines lines={book.preamble} k="pre" note nk={nk} />
@@ -857,15 +850,6 @@ function ReadingCards() {
           </h1></>)}
           {active.author && (nk ? <div className="nk-meta">{active.author}</div> :
             <div style={{ fontSize: 13, color: C.faint, marginBottom: 8 }}>{active.author}</div>
-          )}
-          {!nk && active.tags.length > 0 && (
-            <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 16 }}>
-              {active.tags.map((t) => (
-                <span key={t} style={{ fontSize: 11, color: C.red, border: `1px solid ${C.red}`, borderRadius: 999, padding: "1px 9px" }}>
-                  {t}
-                </span>
-              ))}
-            </div>
           )}
 
           {hasText(book.preamble) && (
@@ -1137,17 +1121,6 @@ function ReadingCards() {
         />
       </div>
 
-      {allTags.length > 0 && (
-        <div style={{ display: "flex", gap: 7, overflowX: "auto", padding: mobile ? "8px 20px 4px" : "6px 18px 4px" }}>
-          {allTags.map((t) => (
-            <button key={t} style={mobile
-              ? { padding: "6px 13px", borderRadius: 999, border: "none", background: tag === t ? N.text : N.soft, color: tag === t ? N.bg : N.sub, fontSize: 13, whiteSpace: "nowrap", cursor: "pointer" }
-              : chip(tag === t)} onClick={() => setTag(tag === t ? null : t)}>
-              {t}
-            </button>
-          ))}
-        </div>
-      )}
 
       <main
         style={{
