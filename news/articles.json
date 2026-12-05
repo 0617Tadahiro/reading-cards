@@ -2,7 +2,7 @@
  "generated_at": "2026-12-05T11:40:00+09:00",
  "app": "読書カード新聞",
  "version": 1,
- "note": "既読の本に関係するニュースを、本の内容を振り返りながら読むための記事。本文は報道や公式発表をもとにしたオリジナルの日本語解説で、原文の転載は含まない。",
+ "note": "既読の本に関係するニュースを、本の内容を振り返りながら読むための記事。本文は報道や公式発表をもとにしたオリジナルの日本語解説で、原文の転載は含まない。写真は当事者の公式サイト・プレス素材からの出典付き引用と、公式アカウントの埋め込み。無料素材や報道機関の写真は使わない。",
  "articles": [
   {
    "id": "n001",
@@ -62,6 +62,27 @@
      "name": "moneyhippo（note）",
      "url": "https://note.com/crazyhippo/n/n12c5a5f18443"
     }
+   ],
+   "media": {
+    "type": "",
+    "id": "",
+    "url": "",
+    "owner": ""
+   },
+   "photo_link": {
+    "url": "",
+    "site": ""
+   },
+   "quote_photos": [
+    {
+     "img": "https://www.ichibanya.jp/img/img_mv01_koma01_sp_Z1MX2bP.webp",
+     "page": "https://www.ichibanya.jp/",
+     "site": "株式会社壱番屋 公式サイト",
+     "credit": "株式会社壱番屋",
+     "caption": "CoCo壱番屋の店舗の厨房で、スタッフがご飯にカレーをかけて盛り付けている。",
+     "section": "",
+     "kind": "引用"
+    }
    ]
   },
   {
@@ -120,6 +141,27 @@
     {
      "name": "荒川豊（九州大学）のX投稿",
      "url": "https://x.com/rkwy/status/2090385615879864568"
+    }
+   ],
+   "media": {
+    "type": "",
+    "id": "",
+    "url": "",
+    "owner": ""
+   },
+   "photo_link": {
+    "url": "",
+    "site": ""
+   },
+   "quote_photos": [
+    {
+     "img": "https://www.kobe-u.ac.jp/sites/default/files/images/sites/mv/mv07/mv01_1_sp.jpg",
+     "page": "https://www.kobe-u.ac.jp/ja/",
+     "site": "神戸大学 公式サイト",
+     "credit": "国立大学法人神戸大学",
+     "caption": "神戸大学のキャンパスの校舎。本の著者・木村幹は、この大学の大学院国際協力研究科で研究科長を務める。",
+     "section": "",
+     "kind": "引用"
     }
    ]
   },
@@ -184,7 +226,18 @@
      "name": "琉球朝日放送（沖縄子ども調査10年）",
      "url": "https://www.qab.co.jp/news/20260716299804.html"
     }
-   ]
+   ],
+   "media": {
+    "type": "",
+    "id": "",
+    "url": "",
+    "owner": ""
+   },
+   "photo_link": {
+    "url": "",
+    "site": ""
+   },
+   "quote_photos": []
   }
  ]
 }
