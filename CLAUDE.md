@@ -15,48 +15,58 @@
 4. JSONの妥当性を確認してから commit / push（コミット作成者は Claude <noreply@anthropic.com>）
 5. 1〜2分後に公開URLと `<id>.json` が200で返るか確認
 
-## 読書カード新聞（news.html）
-既読の本に関係するニュースを、本を振り返りながら読むための紙面。見た目は日経電子版に寄せている。Hotel Insight（mybiz-news-data/hotel）と同じく、Claudeが記事JSONを作ってコミットし、ページがそれを読む方式。
+## 読書カード新聞（news/）
+既読の本に関係するニュースを、本を振り返りながら読むための自分専用アプリ。公開URLは https://0617tadahiro.github.io/reading-cards/news/ 。**Hotel Insight（mybiz-news-data の `hotel/`）をそのまま真似た作り**で、見た目・動き・データの形・毎朝の作り方を Hotel Insight にそろえる。Claudeが記事JSONを作ってコミットし、ページがそれを読む方式。
 
-### 構成
-- `news.html` … 紙面本体。記事の追加では触らない
+### 構成（Hotel Insight の hotel/ と同じ並び）
+- `news/index.html` … アプリ本体。hotel/index.html を土台にしたもの。記事の追加では触らない。違いは、ブランド名・データの置き場所・保存などのキー名と、読書カード用の部分（記事の「関連書籍」と、記事の下の「この本で振り返る」）だけ。Hotel Insight 側の見た目や動きを変えたら、同じ変更をこちらにも入れる
+- `news/manifest.webmanifest`・`news/sw.js`・`news/icon-192.png`・`news/icon-512.png`・`news/icon-maskable.png` … PWA（ホーム画面に追加して使う）。Hotel Insight と同じ形
 - `news/articles.json` … 最新号。`{generated_at, app, version, note, articles:[...]}`
-- `news/archive/<YYYY-MM-DD>.json` と `news/archive/index.json` … 過去の号（あれば紙面上部で号を選べる。1週間分を残す）
-- 記事の「読書カードを開く」は `./?id=<カードID>` で、そのカードを直接開く
+- `news/archive/<YYYY-MM-DD>.json` と `news/archive/index.json` … 過去の号（上部の日付で切り替える。7日分）。同じ日に2号あるときは `2026-12-05-am` のように添え字を付ける（`am` は「朝」と表示）
+- `news.html`（ルート）… `news/` へ移動するだけのページ。読書カードの「ニュース」リンクはここを指している
+- 記事の「読書カードを開く」は `../?id=<カードID>` で、そのカードを直接開く
 
-### 記事1本の形
+### 記事1本の形（Hotel Insight の項目名そのまま＋本の項目）
 ```
 {
  "id": "n001",
- "headline": "見出し（日経の見出しの長さ・語調。全角30字前後）",
- "summary_short": "リード（2文程度）",
- "body": "## 何が起きたか\n…\n\n## 背景\n…\n\n## 仕組みと数字\n…（必要なときだけ）\n\n## 本で読み解く\n…\n\n## 考えどころ\n…",
+ "headline": "日本語の新聞風見出し（35字程度まで）",
+ "original_title": "主たる元記事の原題（英語なら英語のまま）",
+ "summary_short": "1〜2行の要約",
+ "summary_long": "4〜6文の要約（アプリの記事画面には出さないが、データとして残す）",
+ "body": "## 何が起きたか\n…\n\n## 背景\n…\n\n## 仕組みと数字\n…\n\n## 本で読み解く\n…\n\n## 考えどころ\n…",
+ "structure": "（会社・ホテルの体制の話があるときだけ。Hotel Insight と同じ書き方。なければ \"\"）",
+ "source_name": "主要出典の媒体名", "source_url": "主要出典のURL",
+ "sources": [{"name": "媒体名（記事名）", "url": "https://..."}],
+ "region": "国内|海外", "country": "海外なら主な国・地域（国内は \"\"）",
+ "category": "M&A・投資 / 大学・教育 / 地域・社会 など（今はタブを出さないが、配分の管理に使う）",
+ "tags": ["一覧に #タグ として先頭だけ出る", "..."],
+ "datetime": "出来事・元記事の日時（ISO 8601、+09:00）",
+ "image_url": "", "image_credit": "", "image_source_url": "",
+ "media": {"type": "youtube|instagram|x|", "id": "YouTubeの動画ID", "url": "", "owner": "公式チャンネル名"},
+ "quote_photos": [{"img": "https://（画像そのもののURL）", "page": "https://（その画像が載っている公式ページ）", "site": "〇〇 公式サイト", "credit": "権利者名", "caption": "写っているものの説明", "section": "差し込む見出し名（1枚目は記事冒頭）", "kind": "引用|プレス素材", "render": false}],
+ "photo_link": {"url": "https://（写真が多い公式ページ）", "site": "〇〇 公式サイト"},
  "book": {"id": "<カードJSONのid>", "title": "書名", "author": "著者"},
  "recall": [{"section": "第N章 節名", "text": "その節の要点（カードに書いてある内容だけ）"}],
- "reread": ["読み返すとよい章"],
- "category": "M&A・投資 / 大学・教育 / 地域・社会 など",
- "tags": ["..."],
- "datetime": "出来事の日時（ISO 8601、+09:00）",
- "sources": [{"name": "媒体名（記事名）", "url": "https://..."}],
- "quote_photos": [{"img": "https://（画像そのもののURL）", "page": "https://（その画像が載っている公式ページ）", "site": "〇〇 公式サイト", "credit": "権利者名", "caption": "写っているものの説明（1〜2文）", "section": "差し込む見出し名（空なら記事冒頭の大きな写真）", "kind": "引用", "render": false}],
- "media": {"type": "youtube", "id": "（11文字の動画ID）", "url": "", "owner": "公式チャンネル名"},
- "photo_link": {"url": "https://（写真が多い公式ページ）", "site": "〇〇 公式サイト"}
+ "reread": ["読み返すとよい章"]
 }
 ```
-- 本文の記法：`##` 見出し、`**太字**`、`==マーカー==`、`**用語**：〈語〉説明`、`**補足**：〈題〉説明`（用語・補足は囲みで表示）
+- 本文の記法は Hotel Insight と同じ：`##` 見出し、`**太字**`、`**用語**：〈語〉説明`（段落の直後。続けて並べると1つの枠になる）、`**補足**：〈題〉説明`、体制の枠を置く位置に `**体制**` だけの行。`==マーカー==` は使わない（表示されない）
+- image_url・image_credit・image_source_url は Hotel Insight と同じく常に空文字
 
 ### 写真のルール（Hotel Insight と同じ）
 - 写真は、記事の当事者（会社・大学・自治体・施設など）の公式サイトやプレスリリース素材にある画像を、出典付きで引用する。quote_photos の最初の1枚が一覧のサムネイルと記事冒頭の大きな写真になる
 - 公式YouTubeの動画があれば media に入れてよい（埋め込み表示）
 - 新聞社・通信社などの報道写真、無料素材サイトの写真、人物が大きく写った写真（著名人の宣材など）は使わない。完成予想図は render を true にする
 - caption は画像を実際に見て、写っているものを書く。画像のURLが表示できるか確かめてから入れる
-- 公式の写真が見つからない記事は quote_photos を空にする（一覧では色付きの札になる）。写真の多い公式ページがあれば photo_link に入れる
+- 公式の写真が見つからない記事は無理に付けず、quote_photos を空にする（Hotel Insight と同じく、一覧にも記事にも写真の代わりの絵は出ない）。主役の施設・会社の公式サイトに写真の多いページがあれば photo_link に入れる（記事に「公式サイトで写真を見る」が出る）
+- img は curl -sI で HTTP 200 かつ Content-Type が image/ のものだけ使う。直リンクを拒否するサイト・ボット確認が出るサイトは使わない
 - 写真探しはWeb検索とページ取得で行い、ブラウザは使わない
 
 ### 毎日の作り方（定期タスク）
 1. `cards.json` の全カードを読み、既読の本（タグに「読書中」があるものも、読んだ章の範囲だけ対象）を把握する
 2. 本ごとに、直近1週間ほどのニュースをWeb検索で探す。本の主題に直接関係するものを優先し、毎日同じ本に偏らないよう、ここ数日の号で扱っていない本を優先する。実務寄りに限らず、本に関係すれば分野は問わない
-3. 1号あたり2〜4本。各記事は、事実（何が起きたか・背景・数字）を報道や公式発表から、自分の言葉で書く（原文の転載・長い引用はしない）。「本で読み解く」「この本で振り返る（recall）」はカードJSONに実際に書いてある内容だけを使い、本にない主張を本のものとして書かない
+3. 1号あたり2〜4本。各記事は Hotel Insight と同じく、元記事の翻訳や段落の言い換えではなく、事実（何が起きたか・背景・数字）を報道や公式発表から、自分の言葉で書く（原文の転載・長い引用はしない）。「本で読み解く」「この本で振り返る（recall）」はカードJSONに実際に書いてある内容だけを使い、本にない主張を本のものとして書かない
 4. 数字・日付・社名・施設名は出典で確認する。ホテルや会社の現在の持ち主・運営会社に触れるときは最新の状況を調べる
-5. 新しい `news/articles.json` を置いたら、git add の前に `python3 tools/archive.py news/articles.json` を実行する。直前の号（HEAD の内容）が `news/archive/<その号の日付>.json` に移り、`news/archive/index.json`（`{app, today, dates:[{date,count}]}`）が作り直され、7日分だけ残る（同じ日付の号は上書き。mybiz-news-data の `tools/archive.py` と同じもの）
+5. 上の「記事1本の形」の項目をすべてそろえる（source_name・source_url は sources の先頭と同じ）。新しい `news/articles.json` を置いたら、git add の前に `python3 tools/archive.py news/articles.json` を実行する。直前の号（HEAD の内容）が `news/archive/<その号の日付>.json` に移り、`news/archive/index.json`（`{app, today, dates:[{date,count}]}`）が作り直され、7日分だけ残る（同じ日付の号は上書き。mybiz-news-data の `tools/archive.py` と同じもので、並べ順だけ generated_at 基準）
 6. JSONの妥当性を確認してから、`news/articles.json`・`news/archive` を commit / push（作成者は Claude <noreply@anthropic.com>、メッセージは `news: update articles YYYY-MM-DD`）
