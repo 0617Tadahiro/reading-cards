@@ -474,6 +474,13 @@ function ReadingCards() {
 
       setNotes(merged.length ? merged : shared);
       setLoaded(true);
+
+      // ニュース記事などから ?id=<カードID> で開かれたら、そのカードを直接開く
+      try {
+        const qid = new URLSearchParams(window.location.search).get("id");
+        const list = merged.length ? merged : shared;
+        if (qid && list.some((n) => n.id === qid)) { setActiveId(qid); setView("read"); }
+      } catch (e) { /* 無視 */ }
     })();
   }, []);
 
@@ -668,7 +675,7 @@ function ReadingCards() {
           {!nk && active.tags.length > 0 && (
             <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 24 }}>
               {active.tags.map((t) => (
-                <span key={t} style={{ fontSize: 12, color: N.sub, background: N.soft, borderRadius: 999, padding: "3px 10px" }}>#{t}</span>
+                <span key={t} style={{ fontSize: 12, color: N.sub, background: N.soft, borderRadius: 999, padding: "3px 10px" }}>{t}</span>
               ))}
             </div>
           )}
@@ -826,7 +833,7 @@ function ReadingCards() {
             <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 16 }}>
               {active.tags.map((t) => (
                 <span key={t} style={{ fontSize: 11, color: C.red, border: `1px solid ${C.red}`, borderRadius: 999, padding: "1px 9px" }}>
-                  #{t}
+                  {t}
                 </span>
               ))}
             </div>
@@ -1087,7 +1094,7 @@ function ReadingCards() {
           <h1 style={mobile ? { fontSize: 24, fontWeight: 800, margin: 0, letterSpacing: "0.04em" } : { fontFamily: SERIF, fontSize: 26, fontWeight: 600, margin: 0, letterSpacing: 2 }}>
             読書カード
           </h1>
-          <span style={{ fontSize: 12, color: mobile ? N.sub : C.faint }}>{notes.length} 冊</span>
+          <span style={{ fontSize: 12, color: mobile ? N.sub : C.faint, display: "flex", alignItems: "baseline", gap: 14 }}><a href="news.html" style={{ color: mobile ? N.text : C.ink, fontWeight: 700, fontSize: 13, textDecoration: "none", borderBottom: `1px solid ${mobile ? N.text : C.ink}` }}>ニュース</a><span>{notes.length} 冊</span></span>
         </div>
         {!mobile && <div style={{ height: 2, background: C.red, marginTop: 10 }} />}
       </header>
@@ -1107,7 +1114,7 @@ function ReadingCards() {
             <button key={t} style={mobile
               ? { padding: "6px 13px", borderRadius: 999, border: "none", background: tag === t ? N.text : N.soft, color: tag === t ? N.bg : N.sub, fontSize: 13, whiteSpace: "nowrap", cursor: "pointer" }
               : chip(tag === t)} onClick={() => setTag(tag === t ? null : t)}>
-              #{t}
+              {t}
             </button>
           ))}
         </div>
