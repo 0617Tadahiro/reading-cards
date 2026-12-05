@@ -299,8 +299,7 @@ function markRead(a){
 function regionBadge(a){
   const r=(a.region||"").trim();
   if(!r) return "";
-  const icon = r==="国内" ? "🇯🇵" : "🌏";
-  return `<span class="rg">${icon}${esc(r)}${a.country&&r!=="国内"?"・"+esc(a.country):""}</span>`;
+  return `<span class="rg">${esc(r)}${a.country&&r!=="国内"?"・"+esc(a.country):""}</span>`;
 }
 /* ====== 公式メディア（YouTube・Instagram・X の公式埋め込み）。無料素材写真は使わない ====== */
 function ytId(a){ const m=a.media||{}; return (m.type==="youtube" && /^[A-Za-z0-9_-]{11}$/.test(m.id||"")) ? m.id : ""; }
