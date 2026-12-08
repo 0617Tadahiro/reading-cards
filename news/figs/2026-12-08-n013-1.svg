@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 510" width="600" height="510">
+<rect width="600" height="510" fill="#ffffff"/>
+<text x="300" y="40.0" font-size="26" fill="#12383d" text-anchor="middle" font-weight="bold" font-family="Hiragino Sans,Noto Sans JP,sans-serif">トキエアの貸借対照表（2026年3月末）</text>
+<text x="300" y="74.0" font-size="20" fill="#555" text-anchor="middle" font-weight="normal" font-family="Hiragino Sans,Noto Sans JP,sans-serif">単位：億円。高さを金額に比例させた</text>
+<text x="160.0" y="104.0" font-size="22" fill="#12383d" text-anchor="middle" font-weight="bold" font-family="Hiragino Sans,Noto Sans JP,sans-serif">資産 44.9</text>
+<rect x="60" y="118.0" width="200" height="49.0" fill="#1b7a74" stroke="none" stroke-width="2"/>
+<text x="160.0" y="150.5" font-size="20" fill="#fff" text-anchor="middle" font-weight="normal" font-family="Hiragino Sans,Noto Sans JP,sans-serif">その他 13.6</text>
+<rect x="60" y="167.0" width="200" height="112.7" fill="#e9dcc4" stroke="#b5833a" stroke-width="2"/>
+<text x="160.0" y="217.3" font-size="22" fill="#12383d" text-anchor="middle" font-weight="bold" font-family="Hiragino Sans,Noto Sans JP,sans-serif">繰延資産</text>
+<text x="160.0" y="245.3" font-size="20" fill="#12383d" text-anchor="middle" font-weight="normal" font-family="Hiragino Sans,Noto Sans JP,sans-serif">（開業費）31.3</text>
+<rect x="60" y="279.6" width="200" height="106.2" fill="#ffffff" stroke="#12383d" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="160.0" y="326.7" font-size="22" fill="#12383d" text-anchor="middle" font-weight="bold" font-family="Hiragino Sans,Noto Sans JP,sans-serif">債務超過</text>
+<text x="160.0" y="354.7" font-size="20" fill="#12383d" text-anchor="middle" font-weight="normal" font-family="Hiragino Sans,Noto Sans JP,sans-serif">△29.5</text>
+<text x="440.0" y="104.0" font-size="22" fill="#12383d" text-anchor="middle" font-weight="bold" font-family="Hiragino Sans,Noto Sans JP,sans-serif">負債 74.4</text>
+<rect x="340" y="118.0" width="200" height="267.8" fill="#9aa0a6" stroke="none" stroke-width="2"/>
+<text x="440.0" y="221.9" font-size="20" fill="#fff" text-anchor="middle" font-weight="normal" font-family="Hiragino Sans,Noto Sans JP,sans-serif">借入金 54.2</text>
+<text x="440.0" y="251.9" font-size="20" fill="#fff" text-anchor="middle" font-weight="normal" font-family="Hiragino Sans,Noto Sans JP,sans-serif">社債 11.0</text>
+<text x="440.0" y="281.9" font-size="20" fill="#fff" text-anchor="middle" font-weight="normal" font-family="Hiragino Sans,Noto Sans JP,sans-serif">その他 9.2</text>
+<text x="300" y="429.8" font-size="22" fill="#b5833a" text-anchor="middle" font-weight="bold" font-family="Hiragino Sans,Noto Sans JP,sans-serif">繰延資産を資産から外すと、債務超過は</text>
+<text x="300" y="461.8" font-size="24" fill="#b5833a" text-anchor="middle" font-weight="bold" font-family="Hiragino Sans,Noto Sans JP,sans-serif">29.5＋31.3＝約60.8（本紙計算）</text>
+<text x="300" y="493.8" font-size="20" fill="#555" text-anchor="middle" font-weight="normal" font-family="Hiragino Sans,Noto Sans JP,sans-serif">※県議の指摘は約60.7（端数の扱いの違い）</text>
+</svg>
