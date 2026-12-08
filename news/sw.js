@@ -1,5 +1,5 @@
 // 読書カード新聞 service worker（/news/ 配下だけを担当）
-const CACHE = "rcnews-v1";
+const CACHE = "rcnews-v2";
 const SHELL = ["./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
