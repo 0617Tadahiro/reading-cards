@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 585" width="600" height="585">
+<rect width="600" height="585" fill="#ffffff"/>
+<text x="24" y="44" font-family="Hiragino Sans,Noto Sans JP,sans-serif" font-size="26" font-weight="700" fill="#12383d">旧村上系のヤマダHD株：株数と保有割合</text>
+<text x="24" y="78" font-family="Hiragino Sans,Noto Sans JP,sans-serif" font-size="20" fill="#12383d">棒＝保有株数（万株）　上の数字＝保有割合</text>
+<rect x="40" y="304.4" width="62" height="125.6" fill="#1b7a74"/>
+<text x="71.0" y="266.4" font-family="Hiragino Sans,Noto Sans JP,sans-serif" font-size="22" font-weight="700" fill="#1b7a74" text-anchor="middle">5.10%</text>
+<text x="71.0" y="292.4" font-family="Hiragino Sans,Noto Sans JP,sans-serif" font-size="20" fill="#12383d" text-anchor="middle">4934</text>
+<text x="71.0" y="460" font-family="Hiragino Sans,Noto Sans JP,sans-serif" font-size="20" fill="#12383d" text-anchor="middle">7/13</text>
+<rect x="126" y="275.8" width="62" height="154.2" fill="#1b7a74"/>
+<text x="157.0" y="237.8" font-family="Hiragino Sans,Noto Sans JP,sans-serif" font-size="22" font-weight="700" fill="#1b7a74" text-anchor="middle">6.26%</text>
+<text x="157.0" y="263.8" font-family="Hiragino Sans,Noto Sans JP,sans-serif" font-size="20" fill="#12383d" text-anchor="middle">6056</text>
+<text x="157.0" y="460" font-family="Hiragino Sans,Noto Sans JP,sans-serif" font-size="20" fill="#12383d" text-anchor="middle">7/21</text>
+<rect x="212" y="249.7" width="62" height="180.3" fill="#1b7a74"/>
+<text x="243.0" y="211.7" font-family="Hiragino Sans,Noto Sans JP,sans-serif" font-size="22" font-weight="700" fill="#1b7a74" text-anchor="middle">7.33%</text>
+<text x="243.0" y="237.7" font-family="Hiragino Sans,Noto Sans JP,sans-serif" font-size="20" fill="#12383d" text-anchor="middle">7084</text>
+<text x="243.0" y="460" font-family="Hiragino Sans,Noto Sans JP,sans-serif" font-size="20" fill="#12383d" text-anchor="middle">8/14</text>
+<rect x="298" y="224.2" width="62" height="205.8" fill="#1b7a74"/>
+<text x="329.0" y="186.2" font-family="Hiragino Sans,Noto Sans JP,sans-serif" font-size="22" font-weight="700" fill="#1b7a74" text-anchor="middle">8.36%</text>
+<text x="329.0" y="212.2" font-family="Hiragino Sans,Noto Sans JP,sans-serif" font-size="20" fill="#12383d" text-anchor="middle">8084</text>
+<text x="329.0" y="460" font-family="Hiragino Sans,Noto Sans JP,sans-serif" font-size="20" fill="#12383d" text-anchor="middle">9/3</text>
+<rect x="384" y="199.0" width="62" height="231.0" fill="#1b7a74"/>
+<text x="415.0" y="161.0" font-family="Hiragino Sans,Noto Sans JP,sans-serif" font-size="22" font-weight="700" fill="#1b7a74" text-anchor="middle">9.39%</text>
+<text x="415.0" y="187.0" font-family="Hiragino Sans,Noto Sans JP,sans-serif" font-size="20" fill="#12383d" text-anchor="middle">9076</text>
+<text x="415.0" y="460" font-family="Hiragino Sans,Noto Sans JP,sans-serif" font-size="20" fill="#12383d" text-anchor="middle">10/9</text>
+<rect x="470" y="175.2" width="62" height="254.8" fill="#b5833a"/>
+<text x="501.0" y="137.2" font-family="Hiragino Sans,Noto Sans JP,sans-serif" font-size="22" font-weight="700" fill="#b5833a" text-anchor="middle">15.05%</text>
+<text x="501.0" y="163.2" font-family="Hiragino Sans,Noto Sans JP,sans-serif" font-size="20" fill="#12383d" text-anchor="middle">10009</text>
+<text x="501.0" y="460" font-family="Hiragino Sans,Noto Sans JP,sans-serif" font-size="20" fill="#12383d" text-anchor="middle">11/30</text>
+<line x1="30" y1="430" x2="576" y2="430" stroke="#9aa0a6" stroke-width="2"/>
+<text x="24" y="502" font-family="Hiragino Sans,Noto Sans JP,sans-serif" font-size="20" fill="#12383d">11/30にヤマダが自己株3億184万株を消却。</text>
+<text x="24" y="530" font-family="Hiragino Sans,Noto Sans JP,sans-serif" font-size="20" fill="#12383d">割合の分母が9億6686万株→6億6502万株に</text>
+<text x="24" y="556" font-family="Hiragino Sans,Noto Sans JP,sans-serif" font-size="20" fill="#12383d">減り、10/9以降の買い増しは約933万株。</text>
+</svg>
