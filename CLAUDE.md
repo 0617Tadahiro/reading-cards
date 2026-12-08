@@ -26,6 +26,7 @@
 - `news/logos/<会社名の英字スラッグ>.png` と `news/logos/sources.json` … 図に添える会社ロゴ（公式サイトのスクリーンショット）の置き場と台帳（下の「図に会社のロゴを添えるとき」）。一度確かめたロゴはためて使い回す
 - `news/manifest.webmanifest`・`news/sw.js`・`news/icon-192.png`・`news/icon-512.png`・`news/icon-maskable.png` … PWA（ホーム画面に追加して使う）。Hotel Insight と同じ形
 - `news/articles.json` … 最新号。`{generated_at, app, version, note, articles:[...]}`
+- `news/stock/<作った日>.json` … 次の号に入れる候補の「在庫」の記事（`{note, articles:[...]}`、記事の形は articles.json と同じで id は仮）。アプリは読まない。号を作るときに使う（下の「号の作り方」0の2）
 - `news/archive/<YYYY-MM-DD>.json` と `news/archive/index.json` … 過去の号（上部の日付で切り替える。7号分＝1日おきなので約2週間）。同じ日に2号あるときは `2026-12-05-am` のように添え字を付ける（`am` は「朝」と表示）
 - `news.html`（ルート）… `./?panel=news`（ニュースから始まる入口）へ移動するだけのページ
 - 記事の「読書カードを開く」は `../?id=<カードID>` で、そのカードを直接開く
@@ -130,6 +131,7 @@ M&A・TOB・ファンド・出資・上場・資金調達・株主の争いな�
 
 ### 号の作り方（定期タスク。2026-12-09から Hotel Insight と1日おきに交互）
 0. 発行日：読書カード新聞と Hotel Insight は同じ日に両方作らない（作っても読みきれず、利用上限にもすぐ届くため）。どちらも日本時間3:55に動き、2026-12-09 からの日数（日本時間の日付で数える）が偶数の日は Hotel Insight、奇数の日は読書カード新聞を作る（12/9 ホテル、12/10 読書、12/11 ホテル…）。自分の日でなければ何もしないで終える。1号は前の号からの2日分のニュースが中心（重要なものは直近1週間まで）。日経メモは当日と前日の2日分を読む
+0の2. 在庫：`news/stock/` に記事があれば、記事を書く前に読む。出来事が直近1週間に入っていて、続報で事実が変わっていないこと（数字・日付・結果）を出典で確かめ、変わっていれば直してから、その号に入れてよい（本数の目安に数え、book_hook の重複や1冊の上限も新しい記事と同じに扱う）。号に入れた記事と、古くなった・使わないと決めた記事は stock から消し、空になったファイルは消す。在庫の記事の図は `news/stock/figs/` にあり、figures の src は `stock/figs/…` になっているので、号の日付と記事idの名前（`figs/<号の日付>-<記事id>-<番号>.svg`）に付け替えて `news/figs/` に移す
 1. `cards.json` の全カードを読み、既読の本（タグに「読書中」があるものも、読んだ章の範囲だけ対象）を把握する
 2. 記事の選び方：対象は次の2種類。ニュースの中身が本の中に出てくるものである必要はなく、内容が共通していれば出してよい
    - ①本（カード）に出てくるもののニュース：カードのどの章・節・補足・Q&A・用語メモに出てくる会社・人・学校・制度・出来事・細部でもよい（例：名門校の本の寮生活の話→寮や留学のニュース、ファンドの本で一行だけ出てくる銀行→その銀行の今のニュース、沖縄の本のオリオンビールの話→オリオンの決算）。本の主題そのもののニュースも載せてよい
@@ -148,4 +150,4 @@ M&A・TOB・ファンド・出資・上場・資金調達・株主の争いな�
    各記事は Hotel Insight と同じく、元記事の翻訳や段落の言い換えではなく、事実（何が起きたか・背景・数字）を報道や公式発表から、自分の言葉で書く（原文の転載・長い引用はしない）。「本で読み解く」「この本で振り返る（recall）」はカードJSONに実際に書いてある内容だけを使い、本にない主張を本のものとして書かない。写真・図・補足の箱のルールは1本ごとにこれまでどおり（図は基本0枚、補足の箱は1記事0〜2つ）
 4. 数字・日付・社名・施設名は出典で確認する。ホテルや会社の現在の持ち主・運営会社に触れるときは最新の状況を調べる
 5. 上の「記事1本の形」の項目をすべてそろえる（source_name・source_url は sources の先頭と同じ）。新しい `news/articles.json` を置いたら、git add の前に `python3 tools/archive.py news/articles.json` を実行する。直前の号（HEAD の内容）が `news/archive/<その号の日付>.json` に移り、`news/archive/index.json`（`{app, today, dates:[{date,count}]}`）が作り直され、7号分（約2週間）だけ残る（同じ日付の号は上書き。mybiz-news-data の `tools/archive.py` と同じもので、並べ順だけ generated_at 基準）
-6. `python3 tools/news_length.py news/articles.json` で各記事の文字数（ニュース部分／本で読み解く）・article_type・見出しを確かめ、基準を外れた記事は調べ直して書き足すか、豆知識に回すか、外す（終了コード0になるまで）。JSONの妥当性を確認してから、`news/articles.json`・`news/archive`・`news/figs`（その号で作った図）・`news/logos`（新しく足したロゴと sources.json）を commit / push（作成者は Claude <noreply@anthropic.com>、メッセージは `news: update articles YYYY-MM-DD`）
+6. `python3 tools/news_length.py news/articles.json` で各記事の文字数（ニュース部分／本で読み解く）・article_type・見出しを確かめ、基準を外れた記事は調べ直して書き足すか、豆知識に回すか、外す（終了コード0になるまで）。JSONの妥当性を確認してから、`news/articles.json`・`news/archive`・`news/figs`（その号で作った図）・`news/logos`（新しく足したロゴと sources.json）・`news/stock`（在庫を使った・消したとき）を commit / push（作成者は Claude <noreply@anthropic.com>、メッセージは `news: update articles YYYY-MM-DD`）
