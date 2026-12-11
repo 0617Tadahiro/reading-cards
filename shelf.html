@@ -387,6 +387,12 @@ function ReadingCards() {
   const [tag, setTag] = useState(null);
   const [unread, setUnread] = useState([]);           // 未読（読むべき本）。unread.json から
   const [shelfTab, setShelfTab] = useState("done");   // done＝読了 | unread＝未読
+  const UKEY = "reading-cards-unread-removed";          // 自分で消した未読の題名（このブラウザだけ）
+  const [uRemoved, setURemoved] = useState(() => { try { return JSON.parse(localStorage.getItem(UKEY) || "[]"); } catch (e) { return []; } });
+  const [uUndo, setUUndo] = useState(null);             // 直前に消した題名（元に戻す用）
+  const setRemoved = (next) => { setURemoved(next); try { localStorage.setItem(UKEY, JSON.stringify(next)); } catch (e) {} };
+  const removeUnread = (title) => { setRemoved([...uRemoved.filter((t) => t !== title), title]); setUUndo(title); };
+  const undoUnread = () => { if (uUndo) setRemoved(uRemoved.filter((t) => t !== uUndo)); setUUndo(null); };
   const [openCh, setOpenCh] = useState(new Set());
   const [openSec, setOpenSec] = useState(new Set());
   const mobile = useIsMobile();
@@ -535,7 +541,8 @@ function ReadingCards() {
       );
     })
     .sort((a, b) => b.createdAt - a.createdAt);
-  const unreadShown = unread.filter((b) => {
+  const unreadLeft = unread.filter((b) => !uRemoved.includes(b.title));
+  const unreadShown = unreadLeft.filter((b) => {
     if (!query.trim()) return true;
     const q = query.toLowerCase();
     return [b.title, b.author, b.summary].some((s) => String(s || "").toLowerCase().includes(q));
@@ -1121,7 +1128,7 @@ function ReadingCards() {
           <h1 style={mobile ? { fontSize: 24, fontWeight: 800, margin: 0, letterSpacing: "0.04em" } : { fontFamily: SERIF, fontSize: 26, fontWeight: 600, margin: 0, letterSpacing: 2 }}>
             読書カード
           </h1>
-          <span style={{ fontSize: 12, color: mobile ? N.sub : C.faint, display: "flex", alignItems: "baseline", gap: 14 }}><span>{notes.length + unread.length} 冊</span></span>
+          <span style={{ fontSize: 12, color: mobile ? N.sub : C.faint, display: "flex", alignItems: "baseline", gap: 14 }}><span>{notes.length + unreadLeft.length} 冊</span></span>
         </div>
         {!mobile && <div style={{ height: 2, background: C.red, marginTop: 10 }} />}
       </header>
@@ -1137,7 +1144,7 @@ function ReadingCards() {
 
       {/* 読了／未読の切替 */}
       <div role="tablist" style={{ margin: mobile ? "8px 20px 0" : "8px 18px 0", padding: 3, display: "grid", gridTemplateColumns: "1fr 1fr", background: mobile ? N.soft : "#EFEEEA", borderRadius: 10, maxWidth: mobile ? "none" : 360 }}>
-        {[["done", "読了", notes.length], ["unread", "未読", unread.length]].map(([k, label, cnt]) => (
+        {[["done", "読了", notes.length], ["unread", "未読", unreadLeft.length]].map(([k, label, cnt]) => (
           <button
             key={k}
             role="tab"
@@ -1160,16 +1167,32 @@ function ReadingCards() {
         <main style={{ padding: mobile ? "8px 20px 120px" : "8px 18px 120px", maxWidth: 720 }}>
           {unreadShown.length === 0 && (
             <div style={{ textAlign: "center", color: C.faint, padding: "48px 0", fontSize: 14 }}>
-              {unread.length === 0 ? "未読の本はありません" : "該当する本がありません"}
+              {unreadLeft.length === 0 ? "未読の本はありません" : "該当する本がありません"}
             </div>
           )}
           {unreadShown.map((b, i) => (
             <article key={b.title + i} style={{ padding: "16px 0", borderBottom: `1px solid ${mobile ? N.line : C.rule}` }}>
-              <h2 style={{ fontFamily: SERIF, fontSize: 16, fontWeight: 600, margin: 0, lineHeight: 1.5 }}>{b.title}</h2>
+              <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 12 }}>
+                <h2 style={{ fontFamily: SERIF, fontSize: 16, fontWeight: 600, margin: 0, lineHeight: 1.5 }}>{b.title}</h2>
+                <button
+                  onClick={() => removeUnread(b.title)}
+                  aria-label={`「${b.title}」を未読から削除`}
+                  style={{ flex: "none", border: "none", background: "none", padding: "2px 0 6px 8px", fontSize: 12, fontWeight: 700, color: mobile ? N.sub : C.faint, cursor: "pointer", fontFamily: "inherit" }}
+                >
+                  削除
+                </button>
+              </div>
               {b.author && <div style={{ fontSize: 12.5, color: mobile ? N.sub : C.faint, margin: "2px 0 6px" }}>{b.author}</div>}
               {b.summary && <p style={{ margin: 0, fontSize: 13.5, lineHeight: 1.75 }}>{b.summary}</p>}
             </article>
           ))}
+          {uUndo && (
+            <div style={{ position: "fixed", bottom: 72, left: "50%", transform: "translateX(-50%)", display: "flex", alignItems: "center", gap: 14, width: "min(350px, calc(100% - 40px))", boxSizing: "border-box", background: C.ink, color: C.white, borderRadius: 10, padding: "12px 14px", boxShadow: "0 4px 14px rgba(35,58,92,0.3)", fontSize: 13, zIndex: 30 }}>
+              <span style={{ flex: 1, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>「{uUndo}」を削除しました</span>
+              <button onClick={undoUnread} style={{ border: "none", background: "none", color: C.mark, fontSize: 13, fontWeight: 700, cursor: "pointer", padding: 0, fontFamily: "inherit" }}>元に戻す</button>
+              <button onClick={() => setUUndo(null)} style={{ border: "none", background: "none", color: C.faint, fontSize: 13, cursor: "pointer", padding: 0, fontFamily: "inherit" }}>閉じる</button>
+            </div>
+          )}
         </main>
       )}
 
