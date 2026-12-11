@@ -1,8 +1,8 @@
 {
  "drive_log_prefix": "ニュース質問ログ_",
- "drive_checked_until": "2026-12-11T00:00:00+09:00",
+ "drive_checked_until": "2026-12-11T20:56:00+09:00",
  "session_id": "session_01SdKTnnXS1GGe3jFoZtezZv",
  "last_id": "8bf775c4-97ed-4827-b99a-fd01c0a04ad3",
- "checked_at": "2026-12-10T03:57:00+09:00",
+ "checked_at": "2026-12-12T04:00:00+09:00",
  "note": "Googleドライブの「ニュース質問ログ_」のうち drive_checked_until より後の日時の記録（アプリが読書カード新聞・両方）と、旧チャット「読書カード新聞 質問」の last_id より後のやりとりを読む（CLAUDE.md「質問チャットからの改善」）"
 }
