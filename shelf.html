@@ -397,17 +397,20 @@ function ReadingCards() {
   const undoUnread = () => { if (uUndo) setRemoved(uRemoved.filter((t) => t !== uUndo)); setUUndo(null); };
   // 未読の本の詳しい概要（下から出るシート）
   const [sheetBook, setSheetBook] = useState(null);
-  const [sheetFull, setSheetFull] = useState(false);
+  const [sheetClosing, setSheetClosing] = useState(false); // 閉じるときは下へ下がってから消す
   const [sheetDrag, setSheetDrag] = useState(0);       // 指で動かしている量（下向きが正）
   const sheetStart = useRef(null);
-  const openSheet = (b) => { setSheetBook(b); setSheetFull(false); setSheetDrag(0); };
-  const closeSheet = () => { setSheetBook(null); setSheetFull(false); setSheetDrag(0); };
+  const openSheet = (b) => { setSheetBook(b); setSheetClosing(false); setSheetDrag(0); };
+  const closeSheet = () => {
+    if (sheetClosing) return;
+    setSheetClosing(true);
+    setTimeout(() => { setSheetBook(null); setSheetClosing(false); setSheetDrag(0); }, 240);
+  };
   const onGripStart = (e) => { sheetStart.current = e.touches[0].clientY; };
-  const onGripMove = (e) => { if (sheetStart.current == null) return; setSheetDrag(e.touches[0].clientY - sheetStart.current); };
+  const onGripMove = (e) => { if (sheetStart.current == null) return; setSheetDrag(Math.max(0, e.touches[0].clientY - sheetStart.current)); };
   const onGripEnd = () => {
-    const d = sheetDrag; sheetStart.current = null; setSheetDrag(0);
-    if (d < -50) setSheetFull(true);
-    else if (d > 80) { if (sheetFull) setSheetFull(false); else closeSheet(); }
+    const d = sheetDrag; sheetStart.current = null;
+    if (d > 80) closeSheet(); else setSheetDrag(0);
   };
   useEffect(() => {
     if (!sheetBook) return;
@@ -1211,22 +1214,22 @@ function ReadingCards() {
           ))}
           {sheetBook && (
             <div style={{ position: "fixed", inset: 0, zIndex: 60 }}>
-              <div onClick={closeSheet} style={{ position: "absolute", inset: 0, background: "rgba(8,19,26,0.38)", animation: "rcDimIn .2s ease-out" }} />
+              <div onClick={closeSheet} style={{ position: "absolute", inset: 0, background: "rgba(8,19,26,0.38)", animation: "rcDimIn .2s ease-out", opacity: sheetClosing ? 0 : 1, transition: "opacity .24s ease" }} />
               <div
                 role="dialog"
                 aria-modal="true"
                 aria-label={sheetBook.title}
                 style={{
                   position: "absolute", left: 0, right: 0, bottom: 0, margin: "0 auto", maxWidth: 640,
-                  height: sheetFull ? "calc(100% - 24px)" : "74%",
+                  maxHeight: "calc(100% - 16px)",
                   background: "#FFFFFF", borderRadius: "18px 18px 0 0", boxShadow: "0 -4px 18px rgba(0,0,0,0.15)",
                   display: "flex", flexDirection: "column",
-                  transform: `translateY(${Math.max(sheetDrag, sheetFull ? 0 : -80)}px)`,
-                  transition: sheetDrag ? "none" : "height .25s ease, transform .2s ease",
+                  transform: sheetClosing ? "translateY(100%)" : `translateY(${sheetDrag}px)`,
+                  transition: (sheetDrag && !sheetClosing) ? "none" : "transform .24s cubic-bezier(.4,0,.6,1)",
                   animation: "rcSheetUp .26s cubic-bezier(.22,.7,.26,1)",
                 }}
               >
-                <div onTouchStart={onGripStart} onTouchMove={onGripMove} onTouchEnd={onGripEnd} onClick={() => setSheetFull(!sheetFull)} style={{ padding: "10px 0 6px", cursor: "pointer", touchAction: "none" }}>
+                <div onTouchStart={onGripStart} onTouchMove={onGripMove} onTouchEnd={onGripEnd} style={{ padding: "10px 0 6px", touchAction: "none" }}>
                   <div style={{ width: 40, height: 4, borderRadius: 2, background: "#D3D6D8", margin: "0 auto" }} />
                 </div>
                 <div style={{ padding: "4px 22px 0", display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 12 }}>
@@ -1236,7 +1239,7 @@ function ReadingCards() {
                   </div>
                   <button onClick={closeSheet} style={{ flex: "none", border: "none", background: "none", padding: "4px 0 8px 8px", fontSize: 13, fontWeight: 700, color: N.sub, cursor: "pointer", fontFamily: "inherit" }}>閉じる</button>
                 </div>
-                <div style={{ flex: 1, overflowY: "auto", padding: "14px 22px 40px", WebkitOverflowScrolling: "touch" }}>
+                <div style={{ flex: "0 1 auto", minHeight: 0, overflowY: "auto", padding: "14px 22px 32px", WebkitOverflowScrolling: "touch" }}>
                   <p style={{ margin: 0, fontSize: 14, lineHeight: 1.85 }}>{sheetBook.detail || sheetBook.summary}</p>
                   {sheetBook.points && sheetBook.points.length > 0 && (
                     <>
