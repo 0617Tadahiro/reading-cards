@@ -1240,6 +1240,16 @@ function ReadingCards() {
                   <button onClick={closeSheet} style={{ flex: "none", border: "none", background: "none", padding: "4px 0 8px 8px", fontSize: 13, fontWeight: 700, color: N.sub, cursor: "pointer", fontFamily: "inherit" }}>閉じる</button>
                 </div>
                 <div style={{ flex: 1, minHeight: 0, overflowY: "auto", padding: "14px 22px 32px", WebkitOverflowScrolling: "touch" }}>
+                  {sheetBook.position && sheetBook.position.text && (
+                    <div style={{ marginBottom: 18, padding: "12px 14px", background: "#F2F7F6", borderRadius: 10 }}>
+                      <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                        <span style={{ fontSize: 11.5, fontWeight: 700, letterSpacing: "0.1em", color: "#1b7a74" }}>位置づけ</span>
+                        {sheetBook.position.label && <span style={{ padding: "2px 9px", borderRadius: 10, background: "#12383d", color: "#FFFFFF", fontSize: 11, fontWeight: 700 }}>{sheetBook.position.label}</span>}
+                      </div>
+                      <p style={{ margin: "6px 0 0", fontSize: 13.5, lineHeight: 1.8 }}>{sheetBook.position.text}</p>
+                    </div>
+                  )}
+                  {sheetBook.position && sheetBook.position.text && <div style={{ margin: "0 0 6px", fontSize: 11.5, fontWeight: 700, letterSpacing: "0.1em", color: "#1b7a74" }}>概要</div>}
                   {String(sheetBook.detail || sheetBook.summary || "").split(/\n\s*\n/).map((para, j) => <p key={j} style={{ margin: j ? "12px 0 0" : 0, fontSize: 14, lineHeight: 1.85 }}>{para}</p>)}
                   {sheetBook.points && sheetBook.points.length > 0 && (
                     <>
