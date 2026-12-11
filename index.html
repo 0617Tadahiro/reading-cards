@@ -84,7 +84,7 @@
     document.getElementById("bShelf").classList.toggle("on", idx === 0);
     document.getElementById("bNews").classList.toggle("on", idx === 1 && !saved);
     document.getElementById("bSaved").classList.toggle("on", idx === 1 && saved);
-    const off = idx === 0 ? (sv === "add" || sv === "sel") : newsDetail();
+    const off = idx === 0 ? (sv === "add" || sv === "sel" || sv === "sheet") : newsDetail();
     nav.classList.toggle("off", off);
     const inner = (idx === 0 ? sDoc() : nd);
     const ib = inner && inner.getElementById("bnav");

@@ -40,7 +40,9 @@
   .bnav button,.bnav a{border:0;background:none;display:flex;align-items:center;gap:5px;font-size:11.5px;color:#9aa0a6;padding:7px 13px;border-radius:20px;cursor:pointer;font-weight:700;white-space:nowrap;text-decoration:none;font-family:inherit}
   .bnav .on{color:#12383d;background:#eef1f6}
   .bnav.hide{opacity:0;transform:translateX(-50%) translateY(26px);pointer-events:none}
-  body[data-view="add"] .bnav, body[data-view="sel"] .bnav{display:none}
+  body[data-view="add"] .bnav, body[data-view="sel"] .bnav, body[data-view="sheet"] .bnav{display:none}
+  @keyframes rcSheetUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+  @keyframes rcDimIn{from{opacity:0}to{opacity:1}}
   /* 本棚とニュースを横に並べた画面（index.html）の中では、下のナビは外側が出す */
   html.embedded .bnav{display:none}
 </style>
@@ -393,6 +395,27 @@ function ReadingCards() {
   const setRemoved = (next) => { setURemoved(next); try { localStorage.setItem(UKEY, JSON.stringify(next)); } catch (e) {} };
   const removeUnread = (title) => { setRemoved([...uRemoved.filter((t) => t !== title), title]); setUUndo(title); };
   const undoUnread = () => { if (uUndo) setRemoved(uRemoved.filter((t) => t !== uUndo)); setUUndo(null); };
+  // 未読の本の詳しい概要（下から出るシート）
+  const [sheetBook, setSheetBook] = useState(null);
+  const [sheetFull, setSheetFull] = useState(false);
+  const [sheetDrag, setSheetDrag] = useState(0);       // 指で動かしている量（下向きが正）
+  const sheetStart = useRef(null);
+  const openSheet = (b) => { setSheetBook(b); setSheetFull(false); setSheetDrag(0); };
+  const closeSheet = () => { setSheetBook(null); setSheetFull(false); setSheetDrag(0); };
+  const onGripStart = (e) => { sheetStart.current = e.touches[0].clientY; };
+  const onGripMove = (e) => { if (sheetStart.current == null) return; setSheetDrag(e.touches[0].clientY - sheetStart.current); };
+  const onGripEnd = () => {
+    const d = sheetDrag; sheetStart.current = null; setSheetDrag(0);
+    if (d < -50) setSheetFull(true);
+    else if (d > 80) { if (sheetFull) setSheetFull(false); else closeSheet(); }
+  };
+  useEffect(() => {
+    if (!sheetBook) return;
+    const onKey = (e) => { if (e.key === "Escape") closeSheet(); };
+    window.addEventListener("keydown", onKey);
+    const prev = document.body.style.overflow; document.body.style.overflow = "hidden";
+    return () => { window.removeEventListener("keydown", onKey); document.body.style.overflow = prev; };
+  }, [sheetBook]);
   const [openCh, setOpenCh] = useState(new Set());
   const [openSec, setOpenSec] = useState(new Set());
   const mobile = useIsMobile();
@@ -556,7 +579,7 @@ function ReadingCards() {
   }, [view, activeId]);
 
   // 下のナビ：表示中の画面を body に伝える（追加画面・文の質問シートではナビを隠す）
-  useEffect(() => { document.body.dataset.view = sel ? "sel" : view; }, [view, sel]);
+  useEffect(() => { document.body.dataset.view = sel ? "sel" : (sheetBook && view === "list") ? "sheet" : view; }, [view, sel, sheetBook]);
   // 下のナビの「本棚」：カード画面なら一覧へ戻る。一覧なら一番上へ
   useEffect(() => {
     const onShelf = () => {
@@ -1171,11 +1194,11 @@ function ReadingCards() {
             </div>
           )}
           {unreadShown.map((b, i) => (
-            <article key={b.title + i} style={{ padding: "16px 0", borderBottom: `1px solid ${mobile ? N.line : C.rule}` }}>
+            <article key={b.title + i} onClick={() => openSheet(b)} style={{ padding: "16px 0", borderBottom: `1px solid ${mobile ? N.line : C.rule}`, cursor: "pointer" }}>
               <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 12 }}>
                 <h2 style={{ fontFamily: SERIF, fontSize: 16, fontWeight: 600, margin: 0, lineHeight: 1.5 }}>{b.title}</h2>
                 <button
-                  onClick={() => removeUnread(b.title)}
+                  onClick={(e) => { e.stopPropagation(); removeUnread(b.title); }}
                   aria-label={`「${b.title}」を未読から削除`}
                   style={{ flex: "none", border: "none", background: "none", padding: "2px 0 6px 8px", fontSize: 12, fontWeight: 700, color: mobile ? N.sub : C.faint, cursor: "pointer", fontFamily: "inherit" }}
                 >
@@ -1184,8 +1207,56 @@ function ReadingCards() {
               </div>
               {b.author && <div style={{ fontSize: 12.5, color: mobile ? N.sub : C.faint, margin: "2px 0 6px" }}>{b.author}</div>}
               {b.summary && <p style={{ margin: 0, fontSize: 13.5, lineHeight: 1.75 }}>{b.summary}</p>}
+              {(b.detail || (b.points && b.points.length)) && <div style={{ marginTop: 6, fontSize: 12, fontWeight: 700, color: "#1b7a74" }}>詳しく見る</div>}
             </article>
           ))}
+          {sheetBook && (
+            <div style={{ position: "fixed", inset: 0, zIndex: 60 }}>
+              <div onClick={closeSheet} style={{ position: "absolute", inset: 0, background: "rgba(8,19,26,0.38)", animation: "rcDimIn .2s ease-out" }} />
+              <div
+                role="dialog"
+                aria-modal="true"
+                aria-label={sheetBook.title}
+                style={{
+                  position: "absolute", left: 0, right: 0, bottom: 0, margin: "0 auto", maxWidth: 640,
+                  height: sheetFull ? "calc(100% - 24px)" : "74%",
+                  background: "#FFFFFF", borderRadius: "18px 18px 0 0", boxShadow: "0 -4px 18px rgba(0,0,0,0.15)",
+                  display: "flex", flexDirection: "column",
+                  transform: `translateY(${Math.max(sheetDrag, sheetFull ? 0 : -80)}px)`,
+                  transition: sheetDrag ? "none" : "height .25s ease, transform .2s ease",
+                  animation: "rcSheetUp .26s cubic-bezier(.22,.7,.26,1)",
+                }}
+              >
+                <div onTouchStart={onGripStart} onTouchMove={onGripMove} onTouchEnd={onGripEnd} onClick={() => setSheetFull(!sheetFull)} style={{ padding: "10px 0 6px", cursor: "pointer", touchAction: "none" }}>
+                  <div style={{ width: 40, height: 4, borderRadius: 2, background: "#D3D6D8", margin: "0 auto" }} />
+                </div>
+                <div style={{ padding: "4px 22px 0", display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 12 }}>
+                  <div style={{ minWidth: 0 }}>
+                    <h2 style={{ fontFamily: SERIF, fontSize: 20, fontWeight: 600, margin: 0, lineHeight: 1.45 }}>{sheetBook.title}</h2>
+                    {sheetBook.author && <div style={{ fontSize: 12.5, color: N.sub, marginTop: 3 }}>{sheetBook.author}</div>}
+                  </div>
+                  <button onClick={closeSheet} style={{ flex: "none", border: "none", background: "none", padding: "4px 0 8px 8px", fontSize: 13, fontWeight: 700, color: N.sub, cursor: "pointer", fontFamily: "inherit" }}>閉じる</button>
+                </div>
+                <div style={{ flex: 1, overflowY: "auto", padding: "14px 22px 40px", WebkitOverflowScrolling: "touch" }}>
+                  <p style={{ margin: 0, fontSize: 14, lineHeight: 1.85 }}>{sheetBook.detail || sheetBook.summary}</p>
+                  {sheetBook.points && sheetBook.points.length > 0 && (
+                    <>
+                      <div style={{ margin: "18px 0 6px", fontSize: 11.5, fontWeight: 700, letterSpacing: "0.1em", color: "#1b7a74" }}>読みどころ</div>
+                      <ul style={{ margin: 0, paddingLeft: "1.2em", fontSize: 13.5, lineHeight: 1.8 }}>
+                        {sheetBook.points.map((p, j) => <li key={j} style={{ marginTop: j ? 4 : 0 }}>{p}</li>)}
+                      </ul>
+                    </>
+                  )}
+                  {sheetBook.when && (
+                    <div style={{ marginTop: 18, padding: "12px 14px", background: N.soft, borderRadius: 10, fontSize: 13, lineHeight: 1.75 }}>
+                      <b>こんなときに</b>　{sheetBook.when}
+                    </div>
+                  )}
+                  {sheetBook.biblio && <div style={{ marginTop: 16, fontSize: 12, lineHeight: 1.7, color: N.sub }}>{sheetBook.biblio}</div>}
+                </div>
+              </div>
+            </div>
+          )}
           {uUndo && (
             <div style={{ position: "fixed", bottom: 72, left: "50%", transform: "translateX(-50%)", display: "flex", alignItems: "center", gap: 14, width: "min(350px, calc(100% - 40px))", boxSizing: "border-box", background: C.ink, color: C.white, borderRadius: 10, padding: "12px 14px", boxShadow: "0 4px 14px rgba(35,58,92,0.3)", fontSize: 13, zIndex: 30 }}>
               <span style={{ flex: 1, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>「{uUndo}」を削除しました</span>
