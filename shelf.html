@@ -1207,7 +1207,6 @@ function ReadingCards() {
               </div>
               {b.author && <div style={{ fontSize: 12.5, color: mobile ? N.sub : C.faint, margin: "2px 0 6px" }}>{b.author}</div>}
               {b.summary && <p style={{ margin: 0, fontSize: 13.5, lineHeight: 1.75 }}>{b.summary}</p>}
-              {(b.detail || (b.points && b.points.length)) && <div style={{ marginTop: 6, fontSize: 12, fontWeight: 700, color: "#1b7a74" }}>詳しく見る</div>}
             </article>
           ))}
           {sheetBook && (
