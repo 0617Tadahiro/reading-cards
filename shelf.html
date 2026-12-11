@@ -385,6 +385,8 @@ function ReadingCards() {
   const [activeId, setActiveId] = useState(null);
   const [query, setQuery] = useState("");
   const [tag, setTag] = useState(null);
+  const [unread, setUnread] = useState([]);           // 未読（読むべき本）。unread.json から
+  const [shelfTab, setShelfTab] = useState("done");   // done＝読了 | unread＝未読
   const [openCh, setOpenCh] = useState(new Set());
   const [openSec, setOpenSec] = useState(new Set());
   const mobile = useIsMobile();
@@ -483,6 +485,16 @@ function ReadingCards() {
       setNotes(merged.length ? merged : shared);
       setLoaded(true);
 
+      // 未読（読むべき本）：unread.json。同じ題名の読書カードがある本は出さない
+      try {
+        const ur = await fetch("unread.json", { cache: "no-store" });
+        const ud = await ur.json();
+        const norm = (s) => String(s || "").replace(/[\s　「」『』・、。,.:：]/g, "").toLowerCase();
+        const read = new Set(shared.map((c) => norm(c.title)));
+        const books = (ud && Array.isArray(ud.books)) ? ud.books : [];
+        setUnread(books.filter((b) => b && b.title && !read.has(norm(b.title))));
+      } catch (e) { /* 未読リストなし */ }
+
       // ニュース記事などから ?id=<カードID> で開かれたら、そのカードを直接開く
       try {
         const qid = new URLSearchParams(window.location.search).get("id");
@@ -523,6 +535,11 @@ function ReadingCards() {
       );
     })
     .sort((a, b) => b.createdAt - a.createdAt);
+  const unreadShown = unread.filter((b) => {
+    if (!query.trim()) return true;
+    const q = query.toLowerCase();
+    return [b.title, b.author, b.summary].some((s) => String(s || "").toLowerCase().includes(q));
+  });
 
   useEffect(() => { document.body.style.background = mobile ? N.bg : C.paper; }, [mobile]);
   const listScroll = useRef(0);
@@ -1104,7 +1121,7 @@ function ReadingCards() {
           <h1 style={mobile ? { fontSize: 24, fontWeight: 800, margin: 0, letterSpacing: "0.04em" } : { fontFamily: SERIF, fontSize: 26, fontWeight: 600, margin: 0, letterSpacing: 2 }}>
             読書カード
           </h1>
-          <span style={{ fontSize: 12, color: mobile ? N.sub : C.faint, display: "flex", alignItems: "baseline", gap: 14 }}><span>{notes.length} 冊</span></span>
+          <span style={{ fontSize: 12, color: mobile ? N.sub : C.faint, display: "flex", alignItems: "baseline", gap: 14 }}><span>{notes.length + unread.length} 冊</span></span>
         </div>
         {!mobile && <div style={{ height: 2, background: C.red, marginTop: 10 }} />}
       </header>
@@ -1118,8 +1135,46 @@ function ReadingCards() {
         />
       </div>
 
+      {/* 読了／未読の切替 */}
+      <div role="tablist" style={{ margin: mobile ? "8px 20px 0" : "8px 18px 0", padding: 3, display: "grid", gridTemplateColumns: "1fr 1fr", background: mobile ? N.soft : "#EFEEEA", borderRadius: 10, maxWidth: mobile ? "none" : 360 }}>
+        {[["done", "読了", notes.length], ["unread", "未読", unread.length]].map(([k, label, cnt]) => (
+          <button
+            key={k}
+            role="tab"
+            aria-selected={shelfTab === k}
+            onClick={() => { setShelfTab(k); window.scrollTo(0, 0); }}
+            style={{
+              height: 36, border: "none", borderRadius: 8, cursor: "pointer", fontFamily: "inherit",
+              fontSize: 13, fontWeight: 700,
+              background: shelfTab === k ? "#FFFFFF" : "transparent",
+              boxShadow: shelfTab === k ? "0 1px 3px rgba(0,0,0,0.1)" : "none",
+              color: shelfTab === k ? "#12383d" : (mobile ? N.sub : C.faint),
+            }}
+          >
+            {label} {cnt}
+          </button>
+        ))}
+      </div>
 
-      <main
+      {shelfTab === "unread" && (
+        <main style={{ padding: mobile ? "8px 20px 120px" : "8px 18px 120px", maxWidth: 720 }}>
+          {unreadShown.length === 0 && (
+            <div style={{ textAlign: "center", color: C.faint, padding: "48px 0", fontSize: 14 }}>
+              {unread.length === 0 ? "未読の本はありません" : "該当する本がありません"}
+            </div>
+          )}
+          {unreadShown.map((b, i) => (
+            <article key={b.title + i} style={{ padding: "16px 0", borderBottom: `1px solid ${mobile ? N.line : C.rule}` }}>
+              <h2 style={{ fontFamily: SERIF, fontSize: 16, fontWeight: 600, margin: 0, lineHeight: 1.5 }}>{b.title}</h2>
+              {b.author && <div style={{ fontSize: 12.5, color: mobile ? N.sub : C.faint, margin: "2px 0 6px" }}>{b.author}</div>}
+              {b.summary && <p style={{ margin: 0, fontSize: 13.5, lineHeight: 1.75 }}>{b.summary}</p>}
+            </article>
+          ))}
+        </main>
+      )}
+
+
+      {shelfTab === "done" && <main
         style={{
           padding: mobile ? "20px 20px 120px" : "16px 18px 120px",
           display: "grid",
@@ -1151,7 +1206,7 @@ function ReadingCards() {
             )}
           </article>
         ))}
-      </main>
+      </main>}
 
       {/* 削除の取り消しバー */}
       {trash.length > 0 && (
