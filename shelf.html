@@ -1242,9 +1242,9 @@ function ReadingCards() {
                 <div style={{ flex: 1, minHeight: 0, overflowY: "auto", padding: "14px 22px 32px", WebkitOverflowScrolling: "touch" }}>
                   {sheetBook.position && sheetBook.position.text && (
                     <div style={{ marginBottom: 18, padding: "12px 14px", background: "#F2F7F6", borderRadius: 10 }}>
-                      <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                        <span style={{ fontSize: 11.5, fontWeight: 700, letterSpacing: "0.1em", color: "#1b7a74" }}>位置づけ</span>
-                        {sheetBook.position.label && <span style={{ padding: "2px 9px", borderRadius: 10, background: "#12383d", color: "#FFFFFF", fontSize: 11, fontWeight: 700 }}>{sheetBook.position.label}</span>}
+                      <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: 6 }}>
+                        <span style={{ fontSize: 11.5, fontWeight: 700, letterSpacing: "0.1em", color: "#1b7a74", marginRight: 2 }}>位置づけ</span>
+                        {(sheetBook.position.tags || []).map((t, j) => <span key={j} style={{ padding: "2px 9px", borderRadius: 10, background: j === 0 ? "#12383d" : "#DCEBE8", color: j === 0 ? "#FFFFFF" : "#12383d", fontSize: 11, fontWeight: 700 }}>{t}</span>)}
                       </div>
                       <p style={{ margin: "6px 0 0", fontSize: 13.5, lineHeight: 1.8 }}>{sheetBook.position.text}</p>
                     </div>
