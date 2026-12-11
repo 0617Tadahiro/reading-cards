@@ -52,7 +52,8 @@
   const q = new URLSearchParams(location.search);
   let idx = q.get("panel") === "news" ? 1 : 0;   // 0＝本棚、1＝ニュース
 
-  fShelf.src = "shelf.html" + (q.get("id") ? "?id=" + encodeURIComponent(q.get("id")) : "");
+  /* 本棚は毎回新しく読む（ブラウザに古い shelf.html が残って更新が出ないのを防ぐ） */
+  fShelf.src = "shelf.html?v=" + Date.now() + (q.get("id") ? "&id=" + encodeURIComponent(q.get("id")) : "");
   fNews.src = "news/";
 
   const W = () => window.innerWidth;
