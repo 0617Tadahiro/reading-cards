@@ -1221,7 +1221,7 @@ function ReadingCards() {
                 aria-label={sheetBook.title}
                 style={{
                   position: "absolute", left: 0, right: 0, bottom: 0, margin: "0 auto", maxWidth: 640,
-                  maxHeight: "calc(100% - 16px)",
+                  height: "88%",
                   background: "#FFFFFF", borderRadius: "18px 18px 0 0", boxShadow: "0 -4px 18px rgba(0,0,0,0.15)",
                   display: "flex", flexDirection: "column",
                   transform: sheetClosing ? "translateY(100%)" : `translateY(${sheetDrag}px)`,
@@ -1239,7 +1239,7 @@ function ReadingCards() {
                   </div>
                   <button onClick={closeSheet} style={{ flex: "none", border: "none", background: "none", padding: "4px 0 8px 8px", fontSize: 13, fontWeight: 700, color: N.sub, cursor: "pointer", fontFamily: "inherit" }}>閉じる</button>
                 </div>
-                <div style={{ flex: "0 1 auto", minHeight: 0, overflowY: "auto", padding: "14px 22px 32px", WebkitOverflowScrolling: "touch" }}>
+                <div style={{ flex: 1, minHeight: 0, overflowY: "auto", padding: "14px 22px 32px", WebkitOverflowScrolling: "touch" }}>
                   <p style={{ margin: 0, fontSize: 14, lineHeight: 1.85 }}>{sheetBook.detail || sheetBook.summary}</p>
                   {sheetBook.points && sheetBook.points.length > 0 && (
                     <>
