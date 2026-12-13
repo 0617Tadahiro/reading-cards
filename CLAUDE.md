@@ -15,6 +15,7 @@
 1. `<id>.json` を作る（idは半角英数字とハイフン。bodyはMarkdown：`##`章、`###`節、`**太字**`、`==ハイライト==`、各章末に`### この章のまとめ`）
 2. 表紙画像があれば `covers/<id>.jpg` に置き、`cover` を設定
 3. `cards.json` の `files` 末尾にファイル名を追加
+3の1. `python3 tools/card_index.py` を実行して索引（`news/card_index/`）を作り直し、一緒に commit する
 3の2. `unread.json` に同じ題名（空白・記号の違いは無視）の本があるか確かめ、あればその1件を消す。消したら最後のメッセージで「未読から『〇〇』を消した」と伝える
 4. JSONの妥当性を確認してから commit / push（コミット作成者は Claude <noreply@anthropic.com>）
 5. 1〜2分後に公開URLと `<id>.json` が200で返るか確認
@@ -30,6 +31,9 @@
 - `news/articles.json` … 最新号。`{generated_at, app, version, note, articles:[...]}`
 - `news/stock/<作った日>.json` … 次の号に入れる候補の「在庫」の記事（`{note, articles:[...]}`、記事の形は articles.json と同じで id は仮）。アプリは読まない。号を作るときに使う（下の「号の作り方」0の2）
 - `news/archive/<YYYY-MM-DD>.json` と `news/archive/index.json` … 過去の号（上部の日付で切り替える。7号分＝1日おきなので約2週間）。同じ日に2号あるときは `2026-12-05-am` のように添え字を付ける（`am` は「朝」と表示）
+- `news/card_index/<カードid>.md` … カードの索引（章・節の見出し、補足の題、Q&Aの質問だけ）。`python3 tools/card_index.py` で作る。号を作る担当はカード本体を丸ごと読まず、これで節を選んで `tools/card_section.py` で切り出す（2026-12-13から）
+- `news/agent_spec.md` … 記事を書く担当（サブエージェント）に渡す手引き。担当は CLAUDE.md を丸ごと読まず、これを読む。ここに書いた決まりを変えたら agent_spec.md も同じように直す
+- `tools/news_prep.py`（担当に渡す本ごとの使用済み細部 hooks/<id>.txt と used_urls.txt を作る）・`tools/news_assemble.py`（担当の記事をまとめて1号にし、機械チェックする）・`tools/card_section.py`（カードから1節だけ切り出す）・`tools/news_example.json`（投資の記事の見本）
 - `news.html`（ルート）… `./?panel=news`（ニュースから始まる入口）へ移動するだけのページ
 - 記事の「読書カードを開く」は `../?id=<カードID>` で、そのカードを直接開く
 
@@ -153,6 +157,7 @@ M&A・TOB・ファンド・出資・上場・資金調達・株主の争いな�
    - 上限を超えたら、大事な事実・数字・解説の箱は残し、背景・経緯のうち本筋から遠いものを削る。下限に届かないときは、背景・経緯・数字・関係者の動きを調べて足す。同じことの言い換えや水増しはしない。1,800字に届くだけの中身がないネタは、豆知識の記事にするか、記事にしない
    - 見出しは「何が起きたか／背景／仕組みと数字（必要なとき）／本で読み解く」。「考えどころ」は置かない
    各記事は Hotel Insight と同じく、元記事の翻訳や段落の言い換えではなく、事実（何が起きたか・背景・数字）を報道や公式発表から、自分の言葉で書く（原文の転載・長い引用はしない）。「本で読み解く」「この本で振り返る（recall）」はカードJSONに実際に書いてある内容だけを使い、本にない主張を本のものとして書かない。写真・図・補足の箱のルールは1本ごとにこれまでどおり（図は基本0枚、補足の箱は1記事0〜2つ）
+3の2. 担当の分け方（2026-12-13から。使用量を抑えるため）：担当（サブエージェント）は3〜4人にとどめ、1人に複数の本と7〜10本を任せる（担当1人ごとに読み込む固定の量が大きいので、人数を増やすと使用量が増える）。手順は ① `python3 tools/news_prep.py <作業フォルダ>` ② 担当に「今日の指示」（号の日付・対象期間・担当の本と本数・作業フォルダ・出力ファイル `<作業フォルダ>/<A〜D>.json`・WebSearch の回数〈全員で200回まで〉・日経メモの要点・新しく足した書き方の決まり）と `news/agent_spec.md` を渡す。担当には CLAUDE.md・カード本体・過去号を丸ごと読ませない ③ 在庫の記事は `<作業フォルダ>/S.json` に入れる ④ `python3 tools/news_assemble.py <作業フォルダ> <号の日付>` で1号にまとめ、PROB を直してから `issue.json` を `news/articles.json` に置き、`figmap.json` のとおり図を移す
 4. 数字・日付・社名・施設名は出典で確認する。ホテルや会社の現在の持ち主・運営会社に触れるときは最新の状況を調べる
 5. 上の「記事1本の形」の項目をすべてそろえる（source_name・source_url は sources の先頭と同じ）。新しい `news/articles.json` を置いたら、git add の前に `python3 tools/archive.py news/articles.json` を実行する。直前の号（HEAD の内容）が `news/archive/<その号の日付>.json` に移り、`news/archive/index.json`（`{app, today, dates:[{date,count}]}`）が作り直され、7号分（約2週間）だけ残る（同じ日付の号は上書き。mybiz-news-data の `tools/archive.py` と同じもので、並べ順だけ generated_at 基準）
 6. `python3 tools/news_length.py news/articles.json` で各記事の文字数（ニュース部分／本で読み解く）・article_type・見出しを確かめ、基準を外れた記事は調べ直して書き足すか、豆知識に回すか、外す（終了コード0になるまで）。JSONの妥当性を確認してから、`news/articles.json`・`news/archive`・`news/figs`（その号で作った図）・`news/logos`（新しく足したロゴと sources.json）・`news/stock`（在庫を使った・消したとき）を commit / push（作成者は Claude <noreply@anthropic.com>、メッセージは `news: update articles YYYY-MM-DD`）
