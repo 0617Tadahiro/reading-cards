@@ -79,6 +79,8 @@ def main():
             probs.append((tid, "== が残っている"))
         if a["image_url"] or a["image_credit"] or a["image_source_url"]:
             probs.append((tid, "image_* が空でない"))
+        if a["figures"] or a["note_logos"]:
+            probs.append((tid, "figures・note_logos は [] にする（図とロゴは2026-12-13でやめた）"))
         for nl in a["note_logos"] or []:
             if "〈" + nl["note"] + "〉" not in a["body"] or nl["file"] not in lfiles:
                 probs.append((tid, "note_logos が本文の題・台帳と合わない", nl))
