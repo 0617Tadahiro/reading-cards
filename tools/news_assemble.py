@@ -8,9 +8,12 @@
   source_name / source_url は sources の先頭に合わせる。
   図は figures の src（作業フォルダからの相対パス、または stock/figs/…）を figs/<号の日付>-<id>-<番号>.svg に付け替える。
 出力: <作業フォルダ>/issue.json（そのまま news/articles.json に置ける形）と figmap.json（[元のパス, 置き先]）
+English 版（en）も tools/en_check.py で調べる（news/en_style.md）。
 問題があれば PROB 行を出して終了コード1（issue.json は書く）。
 """
 import json, glob, os, re, subprocess, sys, datetime
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import en_check
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 R = ROOT + "/"
@@ -51,7 +54,12 @@ def main():
         miss = [k for k in KEYS if k not in a]
         if miss:
             probs.append((tid, "項目が足りない", miss))
+        src = a
         a = {k: a.get(k) for k in KEYS}
+        if src.get("en"):
+            a["en"] = src["en"]
+        for x in en_check.check_en(a):
+            probs.append((tid, "English 版: " + x))
         a["id"] = f"n{n:03d}"
         a["source_name"], a["source_url"] = a["sources"][0]["name"], a["sources"][0]["url"]
         dump = json.dumps(a, ensure_ascii=False)
@@ -109,14 +117,16 @@ def main():
             probs.append((tid, "たとえ？（本文で文字どおりの意味なら可）", a["body"][max(0, m.start() - 30):m.end() + 5].replace("\n", " ")))
         out.append(a)
     for b, c in books.items():
-        if c > 8:
-            probs.append((b, "1冊が8本を超えている"))
+        if c > 6:
+            probs.append((b, "1冊が6本を超えている（目安は5本まで）"))
     now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).isoformat(timespec="seconds")
     base = json.load(open(R + "news/articles.json", encoding="utf-8"))
     issue = {"generated_at": now, "app": base["app"], "version": base["version"], "note": base["note"], "articles": out}
     json.dump(issue, open(work + "issue.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     json.dump(figmap, open(work + "figmap.json", "w"))
+    ew = [en_check.stats(a) for a in out if a.get("en")]
     print("articles", len(out), "books", books, "figs", len(figmap))
+    print("English 版 %d本・合計%d語・意味を付けた語%d個" % (len(ew), sum(x[0] for x in ew), sum(x[1] for x in ew)))
     for p in probs:
         print("PROB", p)
     sys.exit(1 if [p for p in probs if not str(p[1]).startswith("たとえ")] else 0)

@@ -48,6 +48,11 @@
 - sources の URL は `<作業フォルダ>/used_urls.txt`（過去号で使ったURL）と重ならないこと（`grep -Fx` で確かめる）。
 - アリエリー『予想どおりに不合理』のカード第7章の締切の実験（Ariely & Wertenbroch 2002）は2026年9月に撤回された。記事の根拠にしない。
 
+## English 版（全記事。2026-12-22から）
+- 日本語の記事を1本書き終えて news_length.py を通したら、すぐにその記事の英語版を書いて "en" に入れる。`news/en_style.md` を最初に1回読み、その「現在のレベル」と決まりのとおりに書く。見本は `tools/en_example.json`。
+- 日本語の body を上から順に全部英語にする（見出し・段落・用語と補足の箱を同じ数・同じ順番で）。英語版のための新しい調べ物はしない。日本語記事にない事実を足さない。
+- 書いたら `python3 tools/en_check.py <出力ファイル>` で PROB が出なくなるまで直す。
+
 ## 写真（基本は付けない。迷ったら []）
 - 写真：当事者の公式サイト・プレス素材の画像だけ（報道写真・人物の宣材・素材サイトは不可）。img は `curl -sI` で 200 かつ Content-Type: image/。画像をダウンロードして実際に見て caption を書く。1記事0〜3枚、2枚目以降は section に見出し名。photo_link は主役の公式サイトに写真の多いページがあれば。
 - 図・会社ロゴは作らない（2026-12-13でやめた）。figures と note_logos は常に []。
@@ -56,5 +61,6 @@
 - 1記事の項目（すべてそろえる。id は仮でよい）：
   {"id","headline"(35字程度まで),"original_title","summary_short"(1〜2行),"summary_long"(4〜6文),"article_type","body","structure":"","source_name","source_url","sources":[{"name":"媒体名（記事名）","url"}],"region":"国内|海外","country"(海外なら国名、国内は""),"category","tags":[...],"datetime":"ISO8601 +09:00","image_url":"","image_credit":"","image_source_url":"","media":{"type":"","id":"","url":"","owner":""},"quote_photos":[],"photo_link":{"url":"","site":""},"note_logos":[],"figures":[],"book":{"id","title","author"},"book_hook":{"section":"きっかけにしたカードの場所","detail":"使った細部・考え方を一言で"},"recall":[{"section","text"}](2〜3件、カードの内容だけ),"reread":[...]}
 - source_name / source_url は sources の先頭と同じ。
-- {"articles":[...]} の形で出力ファイルに保存し、`python3 tools/news_length.py <出力ファイル>` が終了コード0になることを確かめる（本数の「参考」表示は無視してよい）。書けた記事から順に保存し、途中の記事を中途半端に残さない。
-- 最後の報告（短く）：記事ごとに 仮id／見出し／種類／文字数（ニュース／本で読み解く）／book_hook の section／主要出典URL。読めなかった出典や、確かめきれずに書かなかった事実があれば一言。
+- 上の項目に加えて "en": {"level","headline","body"}（English 版）。
+- {"articles":[...]} の形で出力ファイルに保存し、`python3 tools/news_length.py <出力ファイル>` と `python3 tools/en_check.py <出力ファイル>` が終了コード0になることを確かめる（本数の「参考」表示は無視してよい）。書けた記事から順に保存し、途中の記事を中途半端に残さない。
+- 最後の報告（短く）：記事ごとに 仮id／見出し／種類／文字数（ニュース／本で読み解く）／英語の語数／book_hook の section／主要出典URL。読めなかった出典や、確かめきれずに書かなかった事実があれば一言。
