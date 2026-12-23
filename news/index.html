@@ -492,12 +492,11 @@ function recallBox(a){
 }
 function row(a){
   const thumb = mediaThumb(a);
-  const tag = (a.tags&&a.tags[0])?`<span class="tag">${esc(a.tags[0])}</span>`:"";
   const bk = (a.book&&a.book.title)?`<div class="bookchip-row"><span class="bookchip">『${esc(a.book.title)}』</span></div>`:"";
   return `<div class="item ${isRead(a)?'read':''}" onclick="openDetail('${a.id}')">
     <div class="txt">
       ${bk}<h3 class="ttl">${esc(a.headline)}</h3>
-      <div class="sub">${regionBadge(a)}<span>${ago(a.datetime)||fmtd(a.datetime)}</span>${tag}
+      <div class="sub">${regionBadge(a)}<span>${ago(a.datetime)||fmtd(a.datetime)}</span>
         <button class="save-mini ${isSaved(a.id)?'on':''}" onclick="event.stopPropagation();toggleSave('${a.id}')">${isSaved(a.id)?'保存済み':'保存'}</button>
       </div>
     </div>

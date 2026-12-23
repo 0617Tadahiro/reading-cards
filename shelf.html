@@ -395,6 +395,21 @@ function ReadingCards() {
   const setRemoved = (next) => { setURemoved(next); try { localStorage.setItem(UKEY, JSON.stringify(next)); } catch (e) {} };
   const removeUnread = (title) => { setRemoved([...uRemoved.filter((t) => t !== title), title]); setUUndo(title); };
   const undoUnread = () => { if (uUndo) setRemoved(uRemoved.filter((t) => t !== uUndo)); setUUndo(null); };
+  // 未読の本の長押し（パソコンは右クリックか Delete キー）で削除の確認を出す
+  const [uAsk, setUAsk] = useState(null);
+  const press = useRef({ t: 0, x: 0, y: 0, held: false });
+  const askUnread = (title) => { clearTimeout(press.current.t); press.current.held = true; setUAsk(title); };
+  const pressProps = (b) => ({
+    tabIndex: 0,
+    onPointerDown: (e) => { const p = press.current; clearTimeout(p.t); p.held = false; if (e.button) return; p.x = e.clientX; p.y = e.clientY; p.t = setTimeout(() => askUnread(b.title), 500); },
+    onPointerMove: (e) => { const p = press.current; if (Math.hypot(e.clientX - p.x, e.clientY - p.y) > 10) clearTimeout(p.t); },
+    onPointerUp: () => clearTimeout(press.current.t),
+    onPointerCancel: () => clearTimeout(press.current.t),
+    onPointerLeave: () => clearTimeout(press.current.t),
+    onContextMenu: (e) => { e.preventDefault(); askUnread(b.title); },
+    onKeyDown: (e) => { if (e.key === "Delete") askUnread(b.title); if (e.key === "Enter") openSheet(b); },
+    onClick: () => { if (press.current.held) { press.current.held = false; return; } openSheet(b); },
+  });
   // 未読の本の詳しい概要（下から出るシート）
   const [sheetBook, setSheetBook] = useState(null);
   const [sheetClosing, setSheetClosing] = useState(false); // 閉じるときは下へ下がってから消す
@@ -582,7 +597,7 @@ function ReadingCards() {
   }, [view, activeId]);
 
   // 下のナビ：表示中の画面を body に伝える（追加画面・文の質問シートではナビを隠す）
-  useEffect(() => { document.body.dataset.view = sel ? "sel" : (sheetBook && view === "list") ? "sheet" : view; }, [view, sel, sheetBook]);
+  useEffect(() => { document.body.dataset.view = sel ? "sel" : ((sheetBook || uAsk) && view === "list") ? "sheet" : view; }, [view, sel, sheetBook, uAsk]);
   // 下のナビの「本棚」：カード画面なら一覧へ戻る。一覧なら一番上へ
   useEffect(() => {
     const onShelf = () => {
@@ -1196,18 +1211,10 @@ function ReadingCards() {
               {unreadLeft.length === 0 ? "未読の本はありません" : "該当する本がありません"}
             </div>
           )}
+          {unreadShown.length > 0 && <p style={{ margin: "8px 0 0", fontSize: 12, color: mobile ? N.sub : C.faint }}>長押しすると削除できます</p>}
           {unreadShown.map((b, i) => (
-            <article key={b.title + i} onClick={() => openSheet(b)} style={{ padding: "16px 0", borderBottom: `1px solid ${mobile ? N.line : C.rule}`, cursor: "pointer" }}>
-              <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 12 }}>
-                <h2 style={{ fontFamily: SERIF, fontSize: 16, fontWeight: 600, margin: 0, lineHeight: 1.5 }}>{b.title}</h2>
-                <button
-                  onClick={(e) => { e.stopPropagation(); removeUnread(b.title); }}
-                  aria-label={`「${b.title}」を未読から削除`}
-                  style={{ flex: "none", border: "none", background: "none", padding: "2px 0 6px 8px", fontSize: 12, fontWeight: 700, color: mobile ? N.sub : C.faint, cursor: "pointer", fontFamily: "inherit" }}
-                >
-                  削除
-                </button>
-              </div>
+            <article key={b.title + i} {...pressProps(b)} style={{ padding: "16px 0", borderBottom: `1px solid ${mobile ? N.line : C.rule}`, cursor: "pointer", WebkitUserSelect: "none", userSelect: "none", WebkitTouchCallout: "none" }}>
+              <h2 style={{ fontFamily: SERIF, fontSize: 16, fontWeight: 600, margin: 0, lineHeight: 1.5 }}>{b.title}</h2>
               {b.author && <div style={{ fontSize: 12.5, color: mobile ? N.sub : C.faint, margin: "2px 0 6px" }}>{b.author}</div>}
               {b.summary && <p style={{ margin: 0, fontSize: 13.5, lineHeight: 1.75 }}>{b.summary}</p>}
             </article>
@@ -1265,6 +1272,18 @@ function ReadingCards() {
                     </div>
                   )}
                   {sheetBook.biblio && <div style={{ marginTop: 16, fontSize: 12, lineHeight: 1.7, color: N.sub }}>{sheetBook.biblio}</div>}
+                </div>
+              </div>
+            </div>
+          )}
+          {uAsk && (
+            <div style={{ position: "fixed", inset: 0, zIndex: 70, display: "flex", alignItems: "center", justifyContent: "center" }}>
+              <div onPointerDown={() => setUAsk(null)} style={{ position: "absolute", inset: 0, background: "rgba(8,19,26,0.38)" }} />
+              <div role="dialog" aria-modal="true" style={{ position: "relative", width: "min(340px, calc(100% - 40px))", boxSizing: "border-box", background: "#FFFFFF", borderRadius: 14, padding: 20 }}>
+                <p style={{ margin: "0 0 16px", fontSize: 15, lineHeight: 1.7 }}>『{uAsk}』を未読から削除しますか？</p>
+                <div style={{ display: "flex", gap: 10 }}>
+                  <button autoFocus onClick={() => setUAsk(null)} style={{ flex: 1, minHeight: 44, borderRadius: 10, border: "1px solid #d5d9df", background: "#fff", color: "#333", fontSize: 14, fontWeight: 700, fontFamily: "inherit", cursor: "pointer" }}>やめる</button>
+                  <button onClick={() => { removeUnread(uAsk); setUAsk(null); }} style={{ flex: 1, minHeight: 44, borderRadius: 10, border: "none", background: "#a63a2a", color: "#fff", fontSize: 14, fontWeight: 700, fontFamily: "inherit", cursor: "pointer" }}>削除する</button>
                 </div>
               </div>
             </div>
