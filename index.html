@@ -42,7 +42,6 @@
   <button id="bShelf" class="on" type="button">本棚</button>
   <button id="bNews" type="button">ニュース</button>
   <button id="bSaved" class="newsonly" type="button">保存</button>
-  <button id="bReload" class="newsonly" type="button">更新</button>
 </nav>
 <script>
 (function () {
@@ -102,7 +101,6 @@
     else if (w.setMode) w.setMode("feed");
   };
   document.getElementById("bSaved").onclick = () => { const w = nWin(); if (idx !== 1) go(1); if (w.setMode) w.setMode("saved"); };
-  document.getElementById("bReload").onclick = () => { const w = nWin(); if (w.load) w.load(true); };
 
   /* ニュースの「読書カードを開く」から呼ばれる：本棚でそのカードを開いて、本棚へ横に流す */
   window.rcShell = {
