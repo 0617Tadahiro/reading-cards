@@ -126,7 +126,7 @@ def main():
     json.dump(figmap, open(work + "figmap.json", "w"))
     ew = [en_check.stats(a) for a in out if a.get("en")]
     print("articles", len(out), "books", books, "figs", len(figmap))
-    print("English 版 %d本・合計%d語・意味を付けた語%d個" % (len(ew), sum(x[0] for x in ew), sum(x[1] for x in ew)))
+    print("English 版 %d本・合計%d語" % (len(ew), sum(x[0] for x in ew)))
     for p in probs:
         print("PROB", p)
     sys.exit(1 if [p for p in probs if not str(p[1]).startswith("たとえ")] else 0)

@@ -1,0 +1,716 @@
+# 英語版の単語タップで出す「ニュースでよく出る意味」（手書き）。1行に「語<TAB>意味」。2語以上なら熟語として引く。
+# 辞書（EJDict）に無い・辞書の上のほうに出てこないビジネスの意味だけを書く。直したら python3 tools/dict_build.py を実行する。
+a number of	いくつもの
+academic journals	学術誌、論文誌
+according to	〜によると
+accounting	会計
+acquire	買収する・取得する
+acquisition	買収
+act	法律／行動する
+activist	物言う株主（会社に変化を求める投資家）
+adverse selection	逆選択
+advisory fees	助言費用（アドバイザーへの手数料）
+affiliate	関連会社・系列会社
+agreement	契約・合意
+ai agent	人の代わりに作業を進めるAI
+algebraic geometry	代数幾何学
+alliance	提携
+amenity	客室の備品・設備
+analyst	アナリスト・分析の専門家
+annual report	年次報告書
+antimonopoly act	独占禁止法
+antitrust	独占禁止の
+app	アプリ
+appeals court	控訴裁判所
+appraisal	鑑定評価・査定
+approval	承認
+approve	承認する
+arrest warrants	逮捕状
+articles of incorporation	定款（会社の基本ルール）
+as of	〜の時点で
+as well as	〜だけでなく・〜も
+asset	資産
+asset managers	アセットマネジャー（所有者に代わって資産を管理する人）
+assistant professor	助教
+associate professor	准教授
+at least	少なくとも
+at the last minute	直前になって
+audit	監査（する）
+auditor	会計監査人・監査人
+average daily rate	客室単価（ADR）
+balance sheet	貸借対照表（BS）
+bankruptcy	破産・倒産
+banquet halls	宴会場
+bargaining power	交渉力
+base rate	基準金利
+based in	〜に本社がある
+based on	〜にもとづいて
+basic agreement	基本合意（大枠の約束）
+basic research	基礎研究
+below zero	氷点下に
+bid	入札・買収提案（をする）
+bidder	入札者・買収の提案者
+bill	法案／請求書
+biotech	バイオ技術（の会社）
+birth rate	出生率（少子化＝出生率の低下）
+blast furnace	高炉（鉄鉱石を溶かす炉）
+block grant	一括交付金（国が使い道を細かく決めない交付金）
+blood vessel	血管
+board	取締役会／委員会
+board members	取締役
+boarding school	寄宿学校（全寮制の学校）
+boards of education	教育委員会
+bond	債券・社債
+bond yield	債券の利回り
+book value	帳簿価額（帳簿上の値段）
+booking	予約
+booking curve	予約曲線（予約の積み上がり方を表す線）
+booking engine	予約エンジン（自社サイトの予約システム）
+borrow against	〜を担保に借りる
+brand	ブランド
+branded residences	ホテルなどのブランド名を付けた分譲住宅
+break even	元を取る（損も得もない）
+break-up fee	違約金
+bring in	（お金や人を）取り入れる
+browser	（ネットを見る）ブラウザー
+bubble economy	バブル経済
+budget	予算
+bullet train	新幹線
+business succession	事業承継
+buy out	（株や権利を）すべて買い取る
+buyback	自社株買い
+buyout	買収（株をすべて買い取ること）
+buyout fund	買収ファンド（会社を買い、価値を上げて売る投資会社）
+call for proposals	公募の募集要項
+called off	中止された
+cap rate	キャップレート（物件価格に対する年間利益の割合）
+capital	資本・資金／首都
+capital allocation	資本配分（お金の使い道の決め方）
+capital and business alliance	資本業務提携（出資を伴う協力関係）
+capital policy	資本政策（株や借金の組み立て方）
+capital reserves	資本準備金
+capital structure	資本構成（借金と株主のお金の割合）
+capital surplus	資本剰余金（株主が出したお金のうち資本金にしなかった分）
+capsule hotel	カプセルホテル
+career support	キャリアの支援
+carried out	実施する
+carry out	実施する
+cash flow	キャッシュフロー（事業が生む現金）
+cash register	レジ
+cashless	現金を使わない
+castle town	城下町
+central bank	中央銀行
+chain	（店やホテルの）チェーン
+chair	議長・会長
+chairman	会長・議長
+charge	（料金を）請求する・料金／起訴する
+chatbot	チャットボット（自動で会話するプログラム）
+check-in	チェックイン
+check-ins	チェックイン
+check-out	チェックアウト
+chief	最高責任者・トップの
+chief executive	最高経営責任者
+chief executive officer	最高経営責任者（CEO）
+child-bearing age	出産する年代
+circuit boards	回路基板
+circular financing	循環的な資金の流れ
+city planning	都市計画
+clash with	〜と衝突する・対立する
+class action	集団訴訟
+close	（取引が）完了する／閉める
+closing	（株の）終値の／閉店・閉鎖
+closing price	終値
+collateral	担保
+common room	談話室
+common shares	普通株
+communication devices	通信機器
+complete	完了する
+computer vision	コンピュータービジョン（画像から人や物を見分ける技術）
+confidence vote	信任投票
+conflict of interest	利益相反（立場の違いで利益がぶつかること）
+consist of	〜から成る
+constitutional court	憲法裁判所
+consumer affairs	消費者問題
+consumer group	消費者団体
+consumer price index	消費者物価指数
+contract	契約
+convention center	会議場・展示場
+conversion	（別のブランドや用途への）転換
+convertible bonds	転換社債（株に換えられる社債）
+cooling-off period	クーリング・オフ期間
+core profit	本業の利益
+core system	基幹システム（業務の中心になる仕組み）
+corporate reorganization	会社更生（裁判所のもとで会社を立て直す手続き）
+corporate tax	法人税
+cost	費用
+cost cuts	経費削減
+cost of capital	資本コスト
+county council	郡議会
+court	裁判所
+cracked down on	厳しく取り締まる
+cram schools	学習塾
+credence goods	信用財（買った後でも質が分からない財）
+credit line	融資枠
+credit rating	信用格付け
+credit risk	信用リスク（貸したお金が返らない危険）
+credit score	信用スコア（お金の約束を守るかの点数）
+critical thinking	批判的思考（うのみにせず考えること）
+cross-held shares	政策保有株式（取引先などの株）
+crude steel	粗鋼（加工する前の鋼）
+curriculum guidelines	学習指導要領（学校で教える内容の国の基準）
+cut back	減らす・縮小する
+deal	取引・契約
+deal protection	ディールプロテクション（取引保護）
+deal with	〜に対処する
+debt	借金・負債
+decline	減少（する）
+deduction points	減点
+default	債務不履行（借金を返せないこと）
+delist	上場を廃止する
+delisting	上場廃止
+demand	需要
+deputy head	副校長
+deputy mayor	副市長
+deregulation	規制緩和
+developer	開発会社
+deviation score	偏差値
+digital transformation	デジタル化（仕事のやり方をデジタルで変えること）
+director	取締役・部長
+disclose	開示する・公表する
+disclosure	開示
+discount rate	割引率
+discretionary work system	裁量労働制（実際の時間でなく、決めた時間を働いたとみなす制度）
+district court	地方裁判所
+divided over	〜をめぐって意見が割れている
+dividend	配当
+draw up	（計画や書類を）作成する
+drop	下がる・減少
+due diligence	買収前の詳しい調査
+due to	〜が原因で
+due weight	正当な重み（十分に尊重すること）
+duty of care	善管注意義務
+early childhood education	幼児教育
+earnings	利益・決算
+earnings call	決算説明会（電話やネットで行う）
+election campaign	選挙戦
+elliptic curves	楕円曲線
+enterprise value	企業価値
+enterprise value collateral	企業価値担保（事業全体を担保にすること）
+equity	自己資本・株式
+equity investment	出資（株式への投資）
+equity ratio	自己資本比率
+escape routes	避難路
+exchange rate	為替レート
+executive	役員・幹部
+executive producer	製作総指揮
+expand	拡大する
+expansion	拡大
+export controls	輸出規制
+extra charge	追加料金
+extraordinary loss	特別損失
+extraordinary shareholders' meeting	臨時株主総会
+fair trade commission	公正取引委員会
+farm team	育成チーム（二軍）
+fee	手数料・報酬
+file	（書類・訴えを）提出する
+filing	（役所などへの）提出書類・届け出
+final figures	確定値
+financial products	金融商品
+financial statements	決算書・財務諸表
+financial strategy	財務戦略
+fine	罰金（を科す）
+firm	会社・事務所
+first mortgage	第一順位の抵当ローン
+fiscal year	会計年度（日本では4月〜翌年3月）
+fitting room	試着室
+fixed cost	固定費
+fixed interest rate	固定金利
+fixed-term contracts	有期の雇用契約
+flight code	便名の記号
+floor area	延べ床面積
+forecast	予想・見通し
+foreclosure	差し押さえ
+founding family	創業家
+franchise	フランチャイズ（名前と仕組みを貸す契約）
+franchisee	フランチャイズの加盟者
+free cash flow	フリーキャッシュフロー（自由に使える現金）
+freedom of religion	信教の自由
+from the ground up	土台から・全面的に
+front desk	ホテルのフロント
+fund	ファンド・基金／資金を出す
+gap year	ギャップイヤー（入学前や卒業後の1年ほどの空き期間）
+general manager	総支配人
+generative ai	生成AI（文章や画像などを作るAI）
+go private	非上場になる
+go public	上場する
+going concern	会社が続いていく前提（継続企業）
+governing board	理事会
+governor	知事／（中央銀行の）総裁
+grace period	猶予期間
+grammar schools	グラマースクール（学力の高い子が入る英国の中等学校）
+grant	補助金・助成金／与える
+gross margin	粗利率（売上高に対する粗利益の割合）
+group	（企業）グループ
+guest nights	延べ宿泊数
+guidance	（会社が出す）業績の見通し
+hang up	電話を切る
+head office	本社
+hedge fund	ヘッジファンド（値動きで利益を狙う投資ファンド）
+higher education	高等教育（大学・短大）
+hire	採用する
+holding company	持ち株会社
+hot spring	温泉
+household account book	家計簿
+human capital	人的資本（人の知識や技能を資本とみなす考え方）
+human resources	人事
+idle cash	使われずに眠っている現金
+impairment	減損（資産の価値が下がった分を損として出すこと）
+impairment loss	減損損失
+in addition	さらに・加えて
+in advance	前もって
+in contrast	対照的に・一方で
+in practice	実際には
+in principle	原則として
+incentive trips	報奨旅行（社員へのごほうびの旅行）
+income statement	損益計算書（PL）
+income tax	所得税
+independent directors	独立社外取締役
+independent hotels	独立系ホテル（チェーンに属さないホテル）
+indirect costs	間接経費
+infinity pool	縁が見えないように作ったプール
+inflation	物価上昇・インフレ
+information asymmetry	情報の非対称性（売り手と買い手の情報の差）
+information gap	情報の差
+inquiry committee	調査特別委員会（百条委員会）
+instead of	〜の代わりに
+institutional investors	機関投資家（生保・年金など）
+intangible assets	無形資産（形のない資産）
+integrated report	統合報告書
+interchangeable lenses	交換レンズ
+interest	利息・金利／関心
+interest rate	金利
+interest rates	金利
+interest-bearing debt	有利子負債（利息を払う借金）
+interim measures	暫定措置（結論が出るまでの一時的な命令）
+interim ruling	中間判決（途中の段階の判断）
+internal affairs minister	総務大臣
+inventory	在庫・（ホテルの）販売できる客室
+investment	投資
+investment adviser	投資顧問会社
+investment bank	投資銀行
+investment company	投資会社
+investment firm	投資会社
+investment manager	投資運用会社
+investment trusts	投資信託（多くの人のお金を集めて運用する仕組み）
+investment units	投資口（REITの株にあたるもの）
+investor	投資家
+iron ore	鉄鉱石
+issue	（株・債券を）発行する／問題
+issued shares	発行済み株式
+jet fuel tax	航空機燃料税
+jet lag	時差ぼけ
+joint notice	共同の届け出
+joint venture	合弁会社
+junior college	短期大学
+known as	〜として知られている
+known for	〜で知られている
+labor	労働・労働者
+labor contract act	労働契約法
+labor costs	人件費
+labor disputes	労使の対立
+labor shortage	人手不足
+labor union	労働組合
+landing fees	着陸料
+landlord	貸主・大家
+large shareholding report	大量保有報告書（5%超を持つと出す書類）
+launch	始める・発売する
+law	法律
+lawmaker	国会議員・議員
+lawsuit	訴訟
+lay off	（人を）解雇する
+layoff	人員削減・解雇
+lead to	〜につながる
+lease	賃貸契約（する）
+left out	外す・除外する
+legally binding	法的拘束力のある
+lender	お金を貸す側・銀行など
+letters of interest	意向表明書
+leveraged buyout	LBO（借金を使った買収）
+liability	負債／法的責任
+list	上場する／一覧に載せる
+listed companies	上場企業
+listing	上場／掲載物件
+liveness detection	生体の検知（写真などでなく本人がその場にいるかを調べること）
+loan	融資・貸付
+local allocation tax	地方交付税（国が自治体に配るお金）
+lodging tax	宿泊税
+long-term care insurance	介護保険
+long-term interest rate	長期金利
+look for	探す
+loss	損失・赤字
+low-cost airlines	格安航空会社
+lower house	下院・衆議院
+loyalty program	会員制度（ポイント制度）
+luxury brands	高級ブランド
+machine learning	機械学習
+make up	構成する・占める
+manage	運営する・管理する
+management	経営陣・経営／運営
+management contracts	運営受託契約
+management fees	管理費・運営受託の報酬
+manga artist	漫画家
+manufacturing standards	製造の基準（GMP）
+margin	利益率
+market	市場
+market cap	時価総額
+market check	マーケット・チェック（他の買い手を探して価格を確かめること）
+market share	市場シェア
+market value	時価総額
+master lease	おおもとの賃借契約
+master's course	修士課程
+mayor	市長
+megabank	メガバンク（大手銀行）
+member of parliament	国会議員
+merger	合併
+metal detectors	金属探知機
+mini program	ミニプログラム（アプリの中の小さなアプリ）
+minister	大臣
+ministry	省
+ministry of economy, trade and industry	経済産業省
+minority shareholders	少数株主（支配していない側の株主）
+model contract	契約書のひな型（モデル約款）
+moral hazard	モラルハザード
+mortgage	住宅や不動産を担保にした借金
+municipality	市町村・自治体
+naming rights	命名権（施設に企業名を付ける権利）
+national security	国家の安全保障
+natural decrease	自然減
+net assets	純資産
+net debt	純負債（借金から手元のお金を引いた額）
+net income	純利益
+net loss	純損失
+net profit	純利益
+net working capital	正味運転資本
+neutral rate	中立金利
+number theory	数論（整数の性質を調べる数学）
+nursing care	介護
+occupancy	（ホテルの）客室稼働率
+occupancy rate	客室稼働率
+occupational health nurses	産業保健師
+off-season	閑散期
+offer	提案・申し出（する）／TOBなどの買い付け
+officer	役員・担当の責任者
+on average	平均して
+on behalf of	〜に代わって
+on site	現地に、敷地内に
+online	ネット上の・オンラインの
+open campus	オープンキャンパス（学校見学会）
+open-air bath	露天風呂
+operate	（ホテルなどを）運営する
+operating agreement	運営契約
+operating income	営業利益（本業のもうけ）
+operating license	営業許可
+operating loss	営業赤字
+operating profit	営業利益（本業のもうけ）
+operation	運営・事業
+operator	運営会社
+option trading	オプション取引（決めた値段で売買する権利の取引）
+ordinance	条例
+ordinary profit	経常利益
+other capital surplus	その他資本剰余金
+outlook	見通し
+owner	所有者・オーナー
+parent	親会社／親
+parent company	親会社
+partner	提携先・共同経営者
+partnership	提携・共同事業
+pay back	返済する
+pay off	完済する・成果が出る
+payout ratio	配当性向
+payroll	給与の支払い
+pension fund	年金基金
+percentage points	ポイント（割合の差を表す単位）
+period dramas	時代もの（時代小説）
+permanent contract	無期の雇用契約（期限のない契約）
+personal guarantees	経営者保証（社長個人が借金を保証すること）
+pet sitters	留守中にペットの世話をする人
+phase out	段階的にやめる
+physical assets	形のある資産（土地・建物・設備など）
+pickled plums	梅干し
+pipeline	開業・開発の予定案件
+placement fees	紹介料
+plan	計画（する）
+planning commission	（市や郡の）計画委員会
+plunge pool	水風呂
+point out	指摘する
+poison pill	ポイズンピル（買収者の持ち分を薄める防衛策）
+policy	政策・方針
+policy rate	政策金利（中央銀行が決める基準の金利）
+portfolio	保有する資産や物件のまとまり
+pre-tax profit	税引き前利益
+prefecture	（日本の）都道府県
+preferred shares	優先株（配当を先に受け取れる株）
+premium	（株価への）上乗せ分／高級な
+pretend to	〜のふりをする
+prime location	一等地
+prime rate	プライムレート（優良企業向けの最優遇金利）
+principal	（借金の）元本
+private	非上場の／民間の・個人の
+private equity	未公開株投資（PE）
+private lodging	民泊（住宅などに客を泊めること）
+pro rata	按分比例
+probe	調査
+processed foods	加工食品
+product lifecycle management	製品ライフサイクル管理（PLM）
+professor emeritus	名誉教授
+profit	利益
+profit forecast	利益予想
+profit margin	利益率
+property	不動産・物件／財産
+property tax	固定資産税
+proposal	提案
+prosecution service	検察（起訴するかを決める役所）
+proxy	委任状（株主の代わりに投票する権利）
+proxy advisers	議決権行使助言会社
+public	上場している・公開の／公共の
+public agency	公的機関
+public hearing	公聴会
+public schools	公立学校（英国では「パブリックスクール」＝伝統ある私立校）
+public works	公共事業
+put off	延期する
+put option	プットオプション（相手が売る権利）
+quality control	品質管理
+quarter	四半期（3か月）
+rainy season	梅雨
+raise	（資金を）集める／（料金・賃金を）上げる
+rate	金利／料金／割合
+rather than	〜よりむしろ
+rating agency	格付け会社
+real estate	不動産
+real estate investment trusts	不動産投資信託（REIT）
+rebound	回復（する）
+rebrand	ブランド名を変える
+rebranding	ブランドの変更
+recommendation-based exam	推薦入試
+record date	基準日（この日の株主が議決権を持つ）
+record highs	過去最高
+reduced rates	軽減税率
+reference witnesses	参考人
+refinance	借り換える
+refinancing	借り換え
+regenerative medicine	再生医療
+regulation	規制
+regulator	規制当局
+reject	拒否する
+renovate	改装する
+renovation	改装
+rent	家賃・賃料
+rental income	家賃収入
+rental management	賃貸管理
+repeat business	再訪（同じ客がまた来ること）
+replacement parts	補修用部品
+representative director	代表取締役
+research institutes	研究機関
+residential units	住宅の戸
+residual value	残価（契約終了時の買取額）
+response rate	回答率
+restructuring	事業再編・リストラ
+result in	〜という結果になる
+retained earnings	利益剰余金（稼いだ利益の積み上げ）
+retire early	早期退職する
+retirement age	定年
+return	（投資の）リターン・収益／返す
+return on assets	総資産利益率（ROA）
+return on equity	自己資本利益率（ROE）
+revenue	売上高・収入
+revenue management	収益管理（需要を見て料金を変え、売り上げを最大にすること）
+revenue per available room	販売できる客室1室あたりの売上（RevPAR）
+risk-free rate	リスクフリーレート（リスクのない資産の利回り）
+roadside station	道の駅
+roll	（roll out で）展開する・導入する
+roll out	展開する・導入する
+room rates	客室単価
+round trip	往復
+ruling	判決
+ruling party	与党
+runs out	なくなる・切れる
+sales	売上高・販売
+sales channels	販売経路
+samurai drama	時代劇
+satellite offices	サテライトオフィス（本社から離れた小さな拠点）
+school corporation	学校法人
+self check-in	セルフチェックイン
+sell off	売り払う
+senior loan	シニアローン（返済順位が最優先の借金）
+set aside	（お金などを）取っておく
+set up	設立する・設ける
+settle	和解する・解決する
+settlement	和解
+shadow work	シャドウ・ワーク（賃金が払われず、労働と見なされない仕事）
+share	株・持ち分／共有する／市場シェア
+share buyback	自社株買い
+share ownership	株の持ち分・所有
+share price	株価
+share swap	株式交換
+shareholder	株主
+shareholder proposals	株主提案
+shareholders' equity	株主資本
+shareholding	株の保有・持ち株
+shark repellents	サメよけ（敵対的買収を防ぐための定款の決まり）
+shift	移る・変化
+short-term bonds	短期社債
+shut down	閉鎖する
+sick leave	病気休職
+signaling theory	信号理論
+silicon wafers	シリコンウエハー（半導体を作る薄い円盤）
+simple majority	単純過半数（半分を超えること）
+simplified merger	簡易合併（株主総会なしでできる合併）
+sister hotels	同じ系列のホテル
+slump	急落・不振
+smartphone	スマートフォン
+so far	これまでのところ
+social norms	社会規範（みんなが守る暗黙の決まり）
+spare funds	手元資金の余裕
+special classes of shares	種類株式（配当などの条件が普通株と違う株）
+special committee	特別委員会
+special interests	利権
+special purpose company	特別目的会社（SPC）
+speed up	加速させる
+spin off	（事業を）分離・独立させる
+split off	切り離す
+spokesperson	広報担当者
+spy agency	情報機関（スパイ活動をする国の組織）
+stake	（会社への）出資比率・持ち株
+stakeholder	利害関係者
+standing committee	常設委員会
+stands out	目立つ・際立つ
+startup	新興企業・スタートアップ
+state legislature	州議会
+steelmaker	鉄鋼メーカー
+steering committee	議会運営委員会
+stem	（stem from で）〜から生じる
+step down	辞任する・退く
+stepped in	介入する
+stock	株式／在庫
+stock exchange	証券取引所
+stock market	株式市場
+stock price	株価
+strategic review	戦略的見直し（身売りも含め会社の進路を検討すること）
+street parking	路上駐車
+strike	ストライキ
+subsidiary	子会社
+subsidy	補助金
+succeed	成功する・（買収などが）成立する
+such as	〜のような・たとえば
+sue	訴える
+supplementary budget	補正予算
+supply	供給
+supply chain	供給網
+surge	急増（する）
+surviving company	存続会社（合併後に残る会社）
+sweeps away	一掃する
+take over	引き継ぐ・（会社を）買収する
+take part in	〜に参加する
+takeover	（会社の）買収
+takeover defenses	買収防衛策
+target	目標／買収の対象
+target company	買われる側の会社
+tariff	関税
+task force	専門の作業チーム
+tax credit	税額控除
+taxable income	課税される所得
+tenant	借り手・入居者
+tender offer	TOB（株式公開買い付け）
+term	（契約の）条件／期間／用語
+terminal value	残存価値（予測期間の後に残る価値）
+terms of stay	宿泊約款
+test drive	試乗
+thrown away	捨てる
+took effect	施行される・効力を持つ
+took office	就任した
+took root	根付く・定着する
+total fertility rate	合計特殊出生率
+track record	実績
+trade magazine	業界誌
+trade paper	業界紙
+trading houses	商社
+training camps	合宿
+treasury shares	自己株式
+treasury stock	自己株式
+treatment rooms	施術室
+trust business	信託業
+turn down	断る
+turn into	〜に変える・〜になる
+turning point	節目・転機
+two-step buyout	2段階買収
+unauthorized access	不正アクセス
+under oath	宣誓したうえで（うそをつくと罰がある場で）
+union	労働組合
+unit	（会社の）部門・子会社／（住宅の）戸
+unpaid work	不払い労働
+unrealized	（損益が）まだ確定していない・含みの
+unrealized gains	含み益（まだ売っていない資産の値上がり分）
+unsolicited offer	非友好的買収提案（頼まれていない提案）
+unveil	発表する・公開する
+up to	最大で〜・〜まで
+upper house	上院・参議院
+utility bills	光熱費
+vacation rentals	民泊（旅行者への短期の貸し出し）
+valuation	評価額・企業価値の評価
+value	価値・価格／評価する
+variable rate	変動金利
+variable rent	変動賃料
+venture	新しい事業・ベンチャー
+vice mayor	副市長
+vice principal	教頭
+virtual machines	仮想マシン（ソフトの上に作ったコンピューター）
+virtual servers	仮想サーバー
+visa status	在留資格
+vocational schools	専門学校
+vote	投票（する）・議決
+voting rights	議決権
+wage	賃金
+wastewater	下水・排水
+weather agency	気象庁
+website	ウェブサイト
+white knight	ホワイトナイト（友好的な別の買い手）
+white paper	白書（政府が出す報告書）
+winding down	段階的に終了する
+winner's curse	勝者の呪い
+withdraw	取り下げる・撤退する
+withdrawal	取り下げ・撤退
+work on	〜に取り組む
+workforce	従業員全体・労働力
+working-age population	生産年齢人口（15〜64歳）
+write-down	評価損（資産の価値を下げて計上すること）
+year on year	前年同期比で
+year-on-year	前年同期比で
+yield	利回り
+were	〜だった・いた（be の過去形）
+borrower	借り手・お金を借りる側
+tensor	テンソル（多次元の数の並び）
+rebuild	建て直す・立て直す
+rebuilt	建て直した・立て直した（rebuild の過去形）
+redesign	設計し直す・デザインを変える
+rebook	予約を取り直す
+cybersecurity	サイバー対策（ネット上の攻撃を防ぐこと）
+tech	技術・IT（企業）
+email	メール（を送る）
+euro	ユーロ（欧州の通貨）
+km	キロメートル
+mm	ミリメートル
+esim	eSIM（差し替えのいらない電子的なSIM）
+national government	国・中央政府
+high school	高校
+theme park	テーマパーク
+travel agency	旅行会社
+travel agent	旅行会社・旅行代理店の担当者
+in total	合計で・全部で
+number one	1位・一番の
+black and white	白黒の
+short time	短い時間
+long run	長い期間（in the long run で「長い目で見れば」）
+press release	報道向けの発表文（プレスリリース）
+city plan	市の計画
+spend money	お金を使う
+market price	市場価格
