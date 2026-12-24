@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html style="touch-action:pan-y pinch-zoom" lang="ja">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -738,7 +738,7 @@ function ReadingCards() {
         <div style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: 10, background: N.group }}>
           <div style={{ height: 48, marginTop: hdrHidden ? -48 : 0, transition: "margin-top .2s",
             display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 16px", borderBottom: `1px solid #E2E2E6` }}>
-            <button onClick={() => setView("list")} style={{ border: "none", background: "none", color: N.text, fontSize: 15, padding: 0, cursor: "pointer" }}>一覧へ</button>
+            <button onClick={() => setView("list")} aria-label="戻る" style={{ border: "none", background: "none", color: N.text, width: 44, height: 40, margin: "-10px 0 -10px -14px", padding: 0, cursor: "pointer", flex: "none", display: "flex", alignItems: "center", justifyContent: "center" }}><span style={{ width: 11, height: 11, marginLeft: 5, borderLeft: "2.2px solid currentColor", borderBottom: "2.2px solid currentColor", transform: "rotate(45deg)" }} /></button>
             <div style={{ display: "flex", gap: 18 }}>
               <button onClick={expandAll} style={{ border: "none", background: "none", color: N.sub, fontSize: 13, padding: 0, cursor: "pointer" }}>{allOpen ? "章をたたむ" : "章をすべて表示"}</button>
               <button onClick={() => setConfirmId(active.id)} style={{ border: "none", background: "none", color: N.sub, fontSize: 13, padding: 0, cursor: "pointer" }}>削除</button>
@@ -867,9 +867,9 @@ function ReadingCards() {
             padding: "14px 18px 10px", borderBottom: `1px solid ${C.rule}`,
           }}
         >
-          <button onClick={() => setView("list")}
-            style={{ border: "none", background: "none", color: C.ink, fontSize: 15, cursor: "pointer", padding: 0 }}>
-            一覧へ
+          <button onClick={() => setView("list")} aria-label="戻る"
+            style={{ border: "none", background: "none", color: C.ink, cursor: "pointer", width: 44, height: 40, margin: "-10px 0 -8px -12px", padding: 0, flex: "none", display: "flex", alignItems: "center", justifyContent: "center" }}>
+            <span style={{ width: 11, height: 11, marginLeft: 5, borderLeft: "2.2px solid currentColor", borderBottom: "2.2px solid currentColor", transform: "rotate(45deg)" }} />
           </button>
           {mobile && curSec ? (() => {
             const [ci, si] = curSec.split("-").map(Number);
@@ -1388,6 +1388,35 @@ function ReadingCards() {
 
 const rootEl = document.getElementById("root");
 ReactDOM.createRoot(rootEl).render(<ReadingCards />);
+
+/* カード画面を右へスライドすると一覧へ戻る（ニュースの記事画面と同じ動き） */
+(() => {
+  const html = document.documentElement; let sx = 0, sy = 0, st = 0, dx = 0, m = "none";
+  const sideways = (el) => { for (; el && el !== rootEl && el.nodeType === 1; el = el.parentElement) { if (/(auto|scroll)/.test(getComputedStyle(el).overflowX) && el.scrollWidth > el.clientWidth + 2) return true; } return false; };
+  const put = (x, anim) => { rootEl.style.transition = anim ? "transform .2s ease-out" : "none"; rootEl.style.transform = "translateX(" + x + "px)"; };
+  const reset = () => { rootEl.style.transition = rootEl.style.transform = ""; html.style.overflowX = ""; };
+  document.addEventListener("touchstart", (e) => {
+    if (m === "done") return; m = "none";
+    const sel = window.getSelection && String(window.getSelection());
+    if (document.body.dataset.view !== "read" || e.touches.length !== 1 || sel || sideways(e.target)) return;
+    const t = e.touches[0]; sx = t.clientX; sy = t.clientY; st = Date.now(); dx = 0; m = "";
+  }, { passive: true });
+  document.addEventListener("touchmove", (e) => {
+    if (m === "none") return; if (m === "done") { if (e.cancelable) e.preventDefault(); return; }
+    const t = e.touches[0], x = t.clientX - sx, y = t.clientY - sy;
+    if (!m) { if (Math.abs(x) < 10 && Math.abs(y) < 10) return; if (e.touches.length > 1 || x < 0 || x < Math.abs(y) * 1.4) { m = "none"; return; } m = "h"; html.style.overflowX = "clip"; }
+    if (e.cancelable) e.preventDefault(); dx = Math.max(0, x); put(dx, false);
+  }, { passive: false });
+  const end = (ok) => {
+    if (m !== "h") { if (m !== "done") m = "none"; return; }
+    if (ok && (dx > innerWidth * 0.3 || (dx > 40 && Date.now() - st < 260))) {
+      m = "done"; put(innerWidth, true);
+      setTimeout(() => { m = "none"; window.dispatchEvent(new Event("rc-shelf")); setTimeout(reset, 60); }, 200);
+    } else { m = "none"; put(0, true); setTimeout(() => { if (m !== "h") reset(); }, 210); }
+  };
+  document.addEventListener("touchend", () => end(true), { passive: true });
+  document.addEventListener("touchcancel", () => end(false), { passive: true });
+})();
 </script>
 </body>
 </html>

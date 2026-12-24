@@ -6,8 +6,11 @@
   <作業フォルダ>/hooks/<カードid>.txt … その本で過去の号（最新号・archive の7号・stock）に使った細部の一覧
       1行 = 号の日付 | book_hook.section | book_hook.detail | 見出し
   <作業フォルダ>/used_urls.txt … 過去の号と在庫の sources の URL（1行1件）
+  <作業フォルダ>/prev_stories.txt … 続報の飛び先にできる記事（tools/story.py）。1行 = 号/id | 見出し | 要約
 """
 import json, glob, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import story
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -39,6 +42,8 @@ def main():
         open(os.path.join(work, "hooks", b + ".txt"), "w", encoding="utf-8").write("\n".join(sorted(lines, reverse=True)) + "\n")
     open(os.path.join(work, "used_urls.txt"), "w").write("\n".join(sorted(urls)) + "\n")
     print(f"hooks: {len(hooks)} 冊 / used_urls: {len(urls)} 件 → {work}")
+
+    story.write_list("news", work)
 
 
 if __name__ == "__main__":

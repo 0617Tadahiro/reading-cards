@@ -13,14 +13,14 @@ English 版（en）も tools/en_check.py で調べる（news/en_style.md）。
 """
 import json, glob, os, re, subprocess, sys, datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import en_check
+import en_check, story
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 R = ROOT + "/"
 KEYS = ["id", "headline", "original_title", "summary_short", "summary_long", "article_type", "body", "structure",
         "source_name", "source_url", "sources", "region", "country", "category", "tags", "datetime", "image_url",
         "image_credit", "image_source_url", "media", "quote_photos", "photo_link", "note_logos", "figures", "book",
-        "book_hook", "recall", "reread"]
+        "book_hook", "recall", "reread", "story"]
 
 
 def past_urls():
@@ -46,6 +46,7 @@ def main():
     arts = [a for a in rr if a.get("article_type") == "通常"] + [a for a in rr if a.get("article_type") == "豆知識"]
     cards = {json.load(open(R + f, encoding="utf-8"))["id"] for f in json.load(open(R + "cards.json"))["files"]}
     used = past_urls()
+    tg = story.targets("news")
     led = json.load(open(R + "news/logos/sources.json", encoding="utf-8"))["logos"]
     lfiles = {l["file"] for l in led}
     figmap, probs, hooks, books, srcs, out = [], [], set(), {}, set(), []
@@ -58,6 +59,11 @@ def main():
         a = {k: a.get(k) for k in KEYS}
         if src.get("en"):
             a["en"] = src["en"]
+        if src.get("prev"):
+            a["prev"] = src["prev"]
+        for x in story.check("news", a, tg):
+            probs.append((tid, x))
+        story.resolve("news", a, tg)
         for x in en_check.check_en(a):
             probs.append((tid, "English 版: " + x))
         a["id"] = f"n{n:03d}"
@@ -126,6 +132,7 @@ def main():
     json.dump(figmap, open(work + "figmap.json", "w"))
     ew = [en_check.stats(a) for a in out if a.get("en")]
     print("articles", len(out), "books", books, "figs", len(figmap))
+    print("顛末", {k: sum(1 for a in out if a.get("story") == k) for k in story.KINDS})
     print("English 版 %d本・合計%d語" % (len(ew), sum(x[0] for x in ew)))
     for p in probs:
         print("PROB", p)
