@@ -714,3 +714,54 @@ press release	報道向けの発表文（プレスリリース）
 city plan	市の計画
 spend money	お金を使う
 market price	市場価格
+median	中央値（順に並べたときの真ん中の値）
+mean	平均・平均値／意味する
+correlation	相関（二つが一緒に動く関係。原因とは限らない）
+causation	因果関係（原因と結果の関係）
+sample	標本（調べた対象）・サンプル
+variable	変数（変わりうる量）／変わりやすい
+coefficient	係数（影響の大きさを表す数字）
+regression	回帰分析（要因の影響を数字で見積もる方法）
+hypothesis	仮説
+meta-analysis	メタ分析（多くの研究をまとめる分析）
+peer-reviewed	査読を受けた（ほかの研究者の審査を通った）
+retract	（論文を）撤回する
+retracted	（論文が）撤回された
+rebuttal	反論
+estimate	推計する・推計値
+bias	偏り
+biased	偏った
+finding	わかったこと・研究結果
+robust	（条件を変えても）結果が揺らがない／強い
+ebitda	利息・税金・減価償却を引く前の利益
+gdp	国内総生産（国の中で生み出された価値の合計）
+peer review	査読（ほかの研究者による審査）
+publication bias	出版バイアス（効いた研究ほど発表されやすい偏り）
+statistically significant	統計的に有意な（偶然とは考えにくい）
+treatment group	実施する組（対策を受ける組）
+control group	比べるための組（対策を受けない組）
+randomized controlled trial	ランダム化比較試験（くじで2つの組に分けて比べる実験）
+natural experiment	自然実験（たまたま起きた違いを使って比べる方法）
+cause and effect	原因と結果
+effect size	効果量（効果の大きさを表す数字）
+sample size	標本の数（調べた件数）
+confidence interval	信頼区間（本当の値が入ると考えられる幅）
+standard deviation	標準偏差（ばらつきの大きさ）
+standard error	標準誤差（推計のぶれの大きさ）
+fixed effects	固定効果（対象ごとの変わらない違いを取り除く方法）
+working paper	公開中の研究途中の論文
+discussion paper	討議用の論文（学術誌に載る前の原稿）
+gross operating profit	営業総利益（ホテル運営そのものの利益）
+default setting	初期設定
+cancel out	打ち消し合う
+by chance	偶然に
+better off	より良い状態で
+consulting firm	コンサルティング会社（会社に助言する会社）
+labor shortages	人手不足
+download	ダウンロードする（ネットから取り込む）
+database	データベース（整理したデータの集まり）
+revpar	販売できる客室1室あたりの売上（RevPAR）
+adr	平均客室単価（ADR）
+pe	未公開株投資（private equity の略）
+covid	新型コロナウイルス
+gpt	OpenAIのAIモデルの名前
