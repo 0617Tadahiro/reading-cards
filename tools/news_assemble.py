@@ -11,7 +11,8 @@
 English 版（en）も tools/en_check.py で調べる（news/en_style.md）。
 問題があれば PROB 行を出して終了コード1（issue.json は書く）。
 """
-import json, glob, os, re, subprocess, sys, datetime
+import json, glob, os, re, subprocess, sys, datetime, shutil
+import xml.etree.ElementTree as ET
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import en_check, story
 
@@ -93,8 +94,10 @@ def main():
             probs.append((tid, "== が残っている"))
         if a["image_url"] or a["image_credit"] or a["image_source_url"]:
             probs.append((tid, "image_* が空でない"))
-        if a["figures"] or a["note_logos"]:
-            probs.append((tid, "figures・note_logos は [] にする（図とロゴは2026-12-13でやめた）"))
+        if a["note_logos"]:
+            probs.append((tid, "note_logos は [] にする（ロゴはやめた）"))
+        if len(a["figures"] or []) > 1:
+            probs.append((tid, "図は1枚まで"))
         for nl in a["note_logos"] or []:
             if "〈" + nl["note"] + "〉" not in a["body"] or nl["file"] not in lfiles:
                 probs.append((tid, "note_logos が本文の題・台帳と合わない", nl))
@@ -130,6 +133,13 @@ def main():
     issue = {"generated_at": now, "app": base["app"], "version": base["version"], "note": base["note"], "articles": out}
     json.dump(issue, open(work + "issue.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     json.dump(figmap, open(work + "figmap.json", "w"))
+    for src, dst in figmap:
+        try:
+            ET.parse(src)
+        except Exception as e:
+            print("PROB 図が読めない", src, e); probs.append(("fig", src)); continue
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        shutil.copyfile(src, dst)
     ew = [en_check.stats(a) for a in out if a.get("en")]
     print("articles", len(out), "books", books, "figs", len(figmap))
     print("顛末", {k: sum(1 for a in out if a.get("story") == k) for k in story.KINDS})
