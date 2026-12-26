@@ -71,13 +71,11 @@ brand	ブランド
 branded residences	ホテルなどのブランド名を付けた分譲住宅
 break even	元を取る（損も得もない）
 break-up fee	違約金
-bring in	（お金や人を）取り入れる
 browser	（ネットを見る）ブラウザー
 bubble economy	バブル経済
 budget	予算
 bullet train	新幹線
 business succession	事業承継
-buy out	（株や権利を）すべて買い取る
 buyback	自社株買い
 buyout	買収（株をすべて買い取ること）
 buyout fund	買収ファンド（会社を買い、価値を上げて売る投資会社）
@@ -94,7 +92,6 @@ capital surplus	資本剰余金（株主が出したお金のうち資本金に�
 capsule hotel	カプセルホテル
 career support	キャリアの支援
 carried out	実施する
-carry out	実施する
 cash flow	キャッシュフロー（事業が生む現金）
 cash register	レジ
 cashless	現金を使わない
@@ -158,10 +155,8 @@ critical thinking	批判的思考（うのみにせず考えること）
 cross-held shares	政策保有株式（取引先などの株）
 crude steel	粗鋼（加工する前の鋼）
 curriculum guidelines	学習指導要領（学校で教える内容の国の基準）
-cut back	減らす・縮小する
 deal	取引・契約
 deal protection	ディールプロテクション（取引保護）
-deal with	〜に対処する
 debt	借金・負債
 decline	減少（する）
 deduction points	減点
@@ -183,7 +178,6 @@ discretionary work system	裁量労働制（実際の時間でなく、決めた
 district court	地方裁判所
 divided over	〜をめぐって意見が割れている
 dividend	配当
-draw up	（計画や書類を）作成する
 drop	下がる・減少
 due diligence	買収前の詳しい調査
 due to	〜が原因で
@@ -242,7 +236,6 @@ gap year	ギャップイヤー（入学前や卒業後の1年ほどの空き期�
 general manager	総支配人
 generative ai	生成AI（文章や画像などを作るAI）
 go private	非上場になる
-go public	上場する
 going concern	会社が続いていく前提（継続企業）
 governing board	理事会
 governor	知事／（中央銀行の）総裁
@@ -327,9 +320,7 @@ launch	始める・発売する
 law	法律
 lawmaker	国会議員・議員
 lawsuit	訴訟
-lay off	（人を）解雇する
 layoff	人員削減・解雇
-lead to	〜につながる
 lease	賃貸契約（する）
 left out	外す・除外する
 legally binding	法的拘束力のある
@@ -346,14 +337,12 @@ local allocation tax	地方交付税（国が自治体に配るお金）
 lodging tax	宿泊税
 long-term care insurance	介護保険
 long-term interest rate	長期金利
-look for	探す
 loss	損失・赤字
 low-cost airlines	格安航空会社
 lower house	下院・衆議院
 loyalty program	会員制度（ポイント制度）
 luxury brands	高級ブランド
 machine learning	機械学習
-make up	構成する・占める
 manage	運営する・管理する
 management	経営陣・経営／運営
 management contracts	運営受託契約
@@ -401,7 +390,6 @@ off-season	閑散期
 offer	提案・申し出（する）／TOBなどの買い付け
 officer	役員・担当の責任者
 on average	平均して
-on behalf of	〜に代わって
 on site	現地に、敷地内に
 online	ネット上の・オンラインの
 open campus	オープンキャンパス（学校見学会）
@@ -424,8 +412,6 @@ parent	親会社／親
 parent company	親会社
 partner	提携先・共同経営者
 partnership	提携・共同事業
-pay back	返済する
-pay off	完済する・成果が出る
 payout ratio	配当性向
 payroll	給与の支払い
 pension fund	年金基金
@@ -434,7 +420,6 @@ period dramas	時代もの（時代小説）
 permanent contract	無期の雇用契約（期限のない契約）
 personal guarantees	経営者保証（社長個人が借金を保証すること）
 pet sitters	留守中にペットの世話をする人
-phase out	段階的にやめる
 physical assets	形のある資産（土地・建物・設備など）
 pickled plums	梅干し
 pipeline	開業・開発の予定案件
@@ -442,7 +427,6 @@ placement fees	紹介料
 plan	計画（する）
 planning commission	（市や郡の）計画委員会
 plunge pool	水風呂
-point out	指摘する
 poison pill	ポイズンピル（買収者の持ち分を薄める防衛策）
 policy	政策・方針
 policy rate	政策金利（中央銀行が決める基準の金利）
@@ -477,7 +461,6 @@ public agency	公的機関
 public hearing	公聴会
 public schools	公立学校（英国では「パブリックスクール」＝伝統ある私立校）
 public works	公共事業
-put off	延期する
 put option	プットオプション（相手が売る権利）
 quality control	品質管理
 quarter	四半期（3か月）
@@ -528,7 +511,6 @@ revenue per available room	販売できる客室1室あたりの売上（RevPAR�
 risk-free rate	リスクフリーレート（リスクのない資産の利回り）
 roadside station	道の駅
 roll	（roll out で）展開する・導入する
-roll out	展開する・導入する
 room rates	客室単価
 round trip	往復
 ruling	判決
@@ -540,10 +522,7 @@ samurai drama	時代劇
 satellite offices	サテライトオフィス（本社から離れた小さな拠点）
 school corporation	学校法人
 self check-in	セルフチェックイン
-sell off	売り払う
 senior loan	シニアローン（返済順位が最優先の借金）
-set aside	（お金などを）取っておく
-set up	設立する・設ける
 settle	和解する・解決する
 settlement	和解
 shadow work	シャドウ・ワーク（賃金が払われず、労働と見なされない仕事）
@@ -559,7 +538,6 @@ shareholding	株の保有・持ち株
 shark repellents	サメよけ（敵対的買収を防ぐための定款の決まり）
 shift	移る・変化
 short-term bonds	短期社債
-shut down	閉鎖する
 sick leave	病気休職
 signaling theory	信号理論
 silicon wafers	シリコンウエハー（半導体を作る薄い円盤）
@@ -568,15 +546,12 @@ simplified merger	簡易合併（株主総会なしでできる合併）
 sister hotels	同じ系列のホテル
 slump	急落・不振
 smartphone	スマートフォン
-so far	これまでのところ
 social norms	社会規範（みんなが守る暗黙の決まり）
 spare funds	手元資金の余裕
 special classes of shares	種類株式（配当などの条件が普通株と違う株）
 special committee	特別委員会
 special interests	利権
 special purpose company	特別目的会社（SPC）
-speed up	加速させる
-spin off	（事業を）分離・独立させる
 split off	切り離す
 spokesperson	広報担当者
 spy agency	情報機関（スパイ活動をする国の組織）
@@ -589,7 +564,6 @@ state legislature	州議会
 steelmaker	鉄鋼メーカー
 steering committee	議会運営委員会
 stem	（stem from で）〜から生じる
-step down	辞任する・退く
 stepped in	介入する
 stock	株式／在庫
 stock exchange	証券取引所
@@ -609,7 +583,6 @@ supply chain	供給網
 surge	急増（する）
 surviving company	存続会社（合併後に残る会社）
 sweeps away	一掃する
-take over	引き継ぐ・（会社を）買収する
 take part in	〜に参加する
 takeover	（会社の）買収
 takeover defenses	買収防衛策
@@ -639,7 +612,6 @@ treasury shares	自己株式
 treasury stock	自己株式
 treatment rooms	施術室
 trust business	信託業
-turn down	断る
 turn into	〜に変える・〜になる
 turning point	節目・転機
 two-step buyout	2段階買収
@@ -652,7 +624,6 @@ unrealized	（損益が）まだ確定していない・含みの
 unrealized gains	含み益（まだ売っていない資産の値上がり分）
 unsolicited offer	非友好的買収提案（頼まれていない提案）
 unveil	発表する・公開する
-up to	最大で〜・〜まで
 upper house	上院・参議院
 utility bills	光熱費
 vacation rentals	民泊（旅行者への短期の貸し出し）
@@ -765,3 +736,202 @@ adr	平均客室単価（ADR）
 pe	未公開株投資（private equity の略）
 covid	新型コロナウイルス
 gpt	OpenAIのAIモデルの名前
+# 熟語（2026-12-26）。「sort ~ out」は間に言葉が入っても引ける
+sort ~ out	整理する・解決する
+set ~ up	設立する・立ち上げる
+take ~ over	引き継ぐ・買収する
+buy ~ out	（株や権利を）すべて買い取る
+buy ~ up	買い占める
+buy ~ back	買い戻す
+sell ~ off	売り払う
+sell ~ out	売り切る・（持ち分を）手放す
+carry ~ out	実施する
+point ~ out	指摘する
+rule ~ out	（可能性を）否定する・除外する
+turn ~ down	断る
+turn ~ around	立て直す・好転させる
+put ~ off	延期する
+put ~ forward	提案する
+call ~ off	中止する
+lay ~ off	（従業員を）解雇する
+shut ~ down	閉鎖する・停止する
+close ~ down	閉鎖する・廃業する
+open ~ up	開放する・開拓する
+pay ~ off	（借金を）返し切る／成果が出る
+pay ~ back	返済する
+pay ~ out	支払う
+give ~ up	あきらめる・手放す
+give ~ away	ただで配る・譲る
+give ~ back	返す
+bring ~ in	導入する・呼び込む・稼ぐ
+bring ~ about	引き起こす
+bring ~ back	復活させる
+take ~ on	引き受ける・雇う
+take ~ back	取り戻す・撤回する
+take ~ down	取り下げる・撤去する
+take ~ up	取り上げる・（時間や場所を）占める
+put ~ up	（資金を）出す・掲げる・建てる
+put ~ together	まとめる・組み立てる
+pull ~ out	撤退する・引き抜く
+pull ~ off	（難しいことを）成功させる
+push ~ back	延期する・反発する
+push ~ up	押し上げる
+push ~ down	押し下げる
+drive ~ up	（価格などを）押し上げる
+drive ~ down	（価格などを）押し下げる
+phase ~ out	段階的にやめる
+roll ~ out	展開する・導入する
+work ~ out	解決する・算出する
+figure ~ out	理解する・解明する
+find ~ out	突き止める・知る
+hand ~ over	引き渡す
+hand ~ out	配る
+spin ~ off	分社化する
+split ~ up	分割する
+break ~ up	解体する・分割する
+break ~ down	内訳を示す／故障する
+build ~ up	積み上げる・増やす
+make ~ up	占める・構成する・埋め合わせる
+write ~ off	損失として帳消しにする
+write ~ down	価値を引き下げて損失にする／書き留める
+cut ~ off	切り離す・打ち切る
+cut ~ back	削減する
+cut ~ down	削減する
+back ~ up	裏づける・支援する
+draw ~ up	（文書や計画を）作成する
+drop ~ off	送り届ける／減る
+pick ~ up	拾う・受け取る・（景気などが）上向く
+clear ~ up	解消する・明らかにする
+follow ~ up	追って対応する
+fill ~ in	記入する・埋める
+fill ~ up	満たす
+line ~ up	そろえる・手配する
+map ~ out	綿密に計画する
+spell ~ out	はっきり説明する
+single ~ out	名指しする・選び出す
+weigh ~ up	比較して検討する
+wind ~ down	縮小して終える
+wind ~ up	清算する・終わる
+lock ~ in	（価格や条件を）固定する
+let ~ go	解雇する・手放す
+turn ~ over	引き渡す・（売上が）回転する
+add ~ up	合計する／つじつまが合う
+set ~ aside	取っておく・（判決を）破棄する
+water ~ down	内容を弱める
+hold ~ back	抑える・控える
+come up with	考え出す・用意する
+deal with	対処する・扱う
+look into	調査する
+look for	探す
+look after	世話をする・管理する
+rely on	頼る
+depend on	〜次第である・頼る
+focus on	力を入れる
+account for	（割合を）占める・説明する
+call for	求める
+apply for	申し込む
+sign up	登録する・契約する
+step down	辞任する
+step in	介入する
+step up	強化する
+go up	上がる
+go down	下がる
+go ahead	進める・実行される
+go through	経験する・（手続きを）通る
+go back	戻る・さかのぼる
+go on	続く・起こる
+go public	上場する／公表する
+come out	発表される・明らかになる
+come down	下がる
+come back	戻る
+come into effect	施行される
+take effect	発効する
+take place	行われる
+take part	参加する
+pull back	後退する・手を引く
+pull away	引き離す
+run out	なくなる・切れる
+run into	（問題に）ぶつかる
+fall short	届かない・不足する
+fall through	（計画が）不成立に終わる
+fall back	後退する・頼る
+drop out	脱落する・中退する
+break out	（戦争や火事が）起こる
+speed up	速める
+slow down	減速する
+grow up	育つ
+end up	結局〜になる
+catch up	追いつく
+keep up with	〜に遅れずについていく
+make up for	埋め合わせる
+speak out	公然と意見を言う
+stand out	目立つ・際立つ
+stand down	退任する
+stay away	距離を置く
+move away	離れる・移る
+back down	引き下がる・譲歩する
+back out	手を引く・撤回する
+crack down	取り締まる
+kick off	始まる
+level off	横ばいになる
+pile up	積み重なる
+take off	離陸する・急成長する
+turn out	〜と分かる
+hold on	持ちこたえる・待つ
+hold up	持ちこたえる・遅らせる
+move on	次に進む
+move in	入居する・参入する
+get back	戻る・取り戻す
+get out	抜け出す・撤退する
+check in	チェックインする
+check out	チェックアウトする・確かめる
+sell for	〜の値で売れる
+stem from	〜が原因である
+amount to	合計〜になる
+lead to	〜につながる
+be set to	〜する見通しだ
+on top of	〜に加えて
+in charge of	〜を担当して
+in line with	〜に沿って
+on behalf of	〜を代表して
+in return for	〜と引き換えに
+as a result	その結果
+in the face of	〜に直面して
+by far	断然
+so far	これまでのところ
+for good	永久に
+at stake	かかっている・危うい
+under way	進行中で
+up to	最大で〜まで
+rent ~ out	貸し出す
+put ~ out	（声明などを）出す・公表する
+take ~ out	取り出す・（借金や保険を）組む
+take ~ away	取り上げる・奪う
+give ~ out	配る・発表する
+set out	（方針などを）示す・述べる／取りかかる
+step back	一歩引く・退く
+come up	持ち上がる・話題になる
+keep up	保つ・遅れずについていく
+grow out of	〜から生まれる
+team up	手を組む
+walk away	手を引く・立ち去る
+move up	上がる・繰り上げる
+speak up	声を上げる・意見を言う
+go out	外出する・出ていく
+pay up	（しぶしぶ）支払う
+right away	すぐに
+turn ~ back	引き返させる・追い返す
+stand up	立ち向かう・立ち上がる
+pull ~ down	引き下げる・取り壊す
+go away	立ち去る・なくなる
+throw ~ out	捨てる・（訴えを）退ける
+pick ~ out	選び出す
+fall out	仲たがいする・抜け落ちる
+come off	外れる・成功する
+move out	引っ越す・退去する
+leave ~ off	（一覧などから）外す
+call ~ back	呼び戻す・折り返し電話する
+bring ~ out	発売する・引き出す
+keep ~ off	近づけない・載せない
+shut ~ out	締め出す
+grow out	〜から生まれる（grow out of）

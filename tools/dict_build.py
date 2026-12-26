@@ -72,15 +72,24 @@ def main():
         if k in words and w != k: continue                # 小文字の見出し語を優先（March より march の順はそのまま両方載せる）
         words[k] = [ipa, sen] + ([base] if base and base != k else [])
         if base and base != k and not sen: IRR[k] = base
-    for a, b in (("took", "take"), ("went", "go"), ("left", "leave"), ("made", "make"), ("paid", "pay"), ("sold", "sell"), ("ran", "run"), ("cut", "cut"), ("led", "lead"), ("laid", "lay"), ("held", "hold"), ("put", "put"), ("set", "set")): IRR[a] = b
+    for a, b in (("took", "take"), ("went", "go"), ("left", "leave"), ("made", "make"), ("paid", "pay"), ("sold", "sell"), ("ran", "run"), ("cut", "cut"), ("led", "lead"), ("laid", "lay"), ("held", "hold"), ("put", "put"), ("set", "set"),
+                 ("taken", "take"), ("bought", "buy"), ("brought", "bring"), ("gave", "give"), ("given", "give"), ("came", "come"), ("gone", "go"),
+                 ("got", "get"), ("found", "find"), ("written", "write"), ("wrote", "write"), ("drew", "draw"), ("drawn", "draw"), ("fell", "fall"),
+                 ("fallen", "fall"), ("grew", "grow"), ("broke", "break"), ("broken", "break"), ("drove", "drive"), ("driven", "drive"),
+                 ("kept", "keep"), ("stood", "stand"), ("spun", "spin"), ("wound", "wind"), ("spoke", "speak"), ("caught", "catch"), ("kicked", "kick"),
+                 ("going", "go"), ("thrown", "throw"), ("threw", "throw"), ("goes", "go"), ("done", "do"), ("ran", "run")): IRR[a] = b
     for w, (ipa, sen, base) in ents.items():
         if " " in w and w == w.lower() and sen and len(w.split()) <= 4 and re.fullmatch(r"[a-z' -]+", w):
             phr[" ".join(stem(x) for x in w.split())] = [w, "；".join(sen[:2])]
-    terms = {}
+    terms, sep = {}, {}
     for l in open(os.path.join(ROOT, "tools", "dict_terms.txt"), encoding="utf-8"):
         if l.startswith("#") or "\t" not in l: continue
         k, v = l.rstrip("\n").split("\t")
-        if " " in k: phr[" ".join(stem(x) for x in k.split())] = [k, v, 1]
+        if " ~ " in k:                                     # 間に言葉が入る熟語（sort it out）
+            key = " ".join(stem(x) for x in k.split() if x != "~")
+            sep[key] = 1
+            phr[key] = [k.replace("~", "〜"), v, 1]
+        elif " " in k: phr[" ".join(stem(x) for x in k.split())] = [k, v, 1]
         else: terms[k.lower()] = v
     by = collections.defaultdict(dict)
     for k, v in words.items():
@@ -89,7 +98,7 @@ def main():
         os.makedirs(o, exist_ok=True)
         for c, d in by.items():
             json.dump(d, open(os.path.join(o, c + ".json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
-        json.dump({"t": terms, "p": phr, "i": IRR}, open(os.path.join(o, "phrases.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+        json.dump({"t": terms, "p": phr, "s": sep, "i": IRR}, open(os.path.join(o, "phrases.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print("単語 %d・熟語 %d・手書き %d・不規則 %d" % (len(words), len(phr), len(terms), len(IRR)))
 
 
