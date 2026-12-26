@@ -323,6 +323,7 @@ const serializeChapter = (c) => {
 };
 
 // ---- 章ラベル（案A：章カードの帯に出す）----
+// num は項の番号（8-1 など）に使う。章ではないところ（はじめに・解説・参考文献など）は番号を付けない
 function chapterLabel(title, idx) {
   const m = title.match(/^第\s*([0-9０-９一二三四五六七八九十]+)\s*章\s*(.*)$/);
   const kanji = { 一: 1, 二: 2, 三: 3, 四: 4, 五: 5, 六: 6, 七: 7, 八: 8, 九: 9, 十: 10 };
@@ -331,10 +332,10 @@ function chapterLabel(title, idx) {
     const n = /^\d+$/.test(raw) ? Number(raw) : (kanji[raw] || raw);
     return { label: `CHAPTER ${n}`, name: m[2] || title, num: String(n) };
   }
-  if (/^(はじめに|まえがき|序文|プロローグ)/.test(title)) return { label: "INTRODUCTION", name: title, num: "0" };
+  if (/^(はじめに|まえがき|序文|プロローグ)/.test(title)) return { label: "INTRODUCTION", name: title, num: "" };
   if (/^序章/.test(title)) return { label: "PROLOGUE", name: title.replace(/^序章\s*/, "") || title, num: "序" };
-  if (/^(むすび|おわりに|あとがき|終章|エピローグ)/.test(title)) return { label: "EPILOGUE", name: title, num: "終" };
-  return { label: `PART ${idx + 1}`, name: title, num: String(idx + 1) };
+  if (/^(むすび|おわりに|あとがき|終章|エピローグ)/.test(title)) return { label: "EPILOGUE", name: title, num: /^終章/.test(title) ? "終" : "" };
+  return { label: `PART ${idx + 1}`, name: title, num: (title.match(/^(\d+)[.．]\s*/) || ["", ""])[1] };
 }
 
 // ---- 開閉マーカー ----
@@ -746,7 +747,7 @@ function ReadingCards() {
           </div>
           {cur && (
             <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "10px 16px", borderBottom: `1px solid #E2E2E6`, background: N.bg }}>
-              <span style={{ fontSize: 12, color: N.sub, whiteSpace: "nowrap" }}>{chapterLabel(book.chapters[cur[0]].title, cur[0]).num}-{cur[1] + 1}</span>
+              {chapterLabel(book.chapters[cur[0]].title, cur[0]).num && <span style={{ fontSize: 12, color: N.sub, whiteSpace: "nowrap" }}>{chapterLabel(book.chapters[cur[0]].title, cur[0]).num}-{cur[1] + 1}</span>}
               <span style={{ flex: 1, fontSize: 13.5, fontWeight: 700, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{book.chapters[cur[0]].sections[cur[1]].title}</span>
               <button onClick={() => closeSec(curSec)} style={{ border: `1px solid ${N.line}`, borderRadius: 999, background: N.bg, color: N.text, fontSize: 12.5, padding: "5px 12px", cursor: "pointer", whiteSpace: "nowrap" }}>閉じる</button>
             </div>
@@ -802,7 +803,7 @@ function ReadingCards() {
                           <div key={key} ref={(el) => (secRefs.current[key] = el)} style={{ borderTop: si > 0 ? `1px solid ${N.line}` : "none" }}>
                             <button ref={(el) => (rowRefs.current[key] = el)} onClick={() => (sOpen ? closeSec(key) : toggle(openSec, setOpenSec, key))}
                               style={{ display: "flex", alignItems: "baseline", gap: 12, width: "100%", textAlign: "left", border: "none", background: "none", cursor: "pointer", padding: "15px 16px", scrollMarginTop: 110 }}>
-                              <span style={{ fontSize: 12.5, color: sOpen ? N.accent : N.sub, minWidth: 30, fontVariantNumeric: "tabular-nums" }}>{isSum ? "まとめ" : `${lab.num}-${si + 1}`}</span>
+                              {(isSum || lab.num) && <span style={{ fontSize: 12.5, color: sOpen ? N.accent : N.sub, minWidth: 30, fontVariantNumeric: "tabular-nums" }}>{isSum ? "まとめ" : `${lab.num}-${si + 1}`}</span>}
                               <span style={{ flex: 1, fontSize: 15.5, fontWeight: 700, color: N.text, lineHeight: 1.6 }}>{sx.title}</span>
                               <span style={{ alignSelf: "center" }}>{chev(sOpen)}</span>
                             </button>
@@ -877,7 +878,7 @@ function ReadingCards() {
             return (
               <div style={{ display: "flex", alignItems: "center", gap: 10, minWidth: 0, flex: 1, justifyContent: "flex-end" }}>
                 <span style={{ fontSize: 12.5, color: C.faint, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-                  {lab.num}-{si + 1} {ch.sections[si].title}
+                  {lab.num ? `${lab.num}-${si + 1} ` : ""}{ch.sections[si].title}
                 </span>
                 <button onClick={() => closeSec(curSec)}
                   style={{ border: "none", background: "none", color: C.red, fontSize: 13, fontWeight: 700, cursor: "pointer", padding: 0, whiteSpace: "nowrap" }}>
