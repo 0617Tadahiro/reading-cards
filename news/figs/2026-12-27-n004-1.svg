@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 640" font-family="'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP',sans-serif">
+<defs><marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f5d8a"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0782a"/></marker></defs>
+<rect width="600" height="640" fill="#fff"/>
+<g fill="#f3f6f9" stroke="#2b3a4a" stroke-width="3"><rect x="130" y="20" width="340" height="84" rx="10"/><rect x="130" y="250" width="340" height="84" rx="10"/><rect x="130" y="480" width="340" height="84" rx="10"/></g>
+<g text-anchor="middle" fill="#1d2935"><text x="300" y="56" font-size="24" font-weight="700">投資ファンド2社</text><text x="300" y="88" font-size="20">2021年に4000億ウォンを出資</text>
+<text x="300" y="286" font-size="24" font-weight="700">SKスクエア（親会社）</text><text x="300" y="318" font-size="20">持ち株 69.8% → 10%</text>
+<text x="300" y="516" font-size="24" font-weight="700">ゴールドマン・サックス</text><text x="300" y="548" font-size="20">持ち株 0% → 81.5%</text></g>
+<g fill="none" stroke-width="4"><path d="M250 108V244" stroke="#2f5d8a" marker-end="url(#b)"/><path d="M350 246V110" stroke="#b0782a" marker-end="url(#g)"/><path d="M250 338V474" stroke="#2f5d8a" marker-end="url(#b)"/><path d="M350 476V340" stroke="#b0782a" marker-end="url(#g)"/></g>
+<g font-size="22" font-weight="700"><text x="20" y="172" fill="#2f5d8a">① 株 21.7%</text><text x="370" y="172" fill="#b0782a">① 4028億ウォン</text><text x="20" y="402" fill="#2f5d8a">② 株 81.5%</text><text x="370" y="402" fill="#b0782a">② 約6000億ウォン</text></g>
+<g font-size="20" fill="#1d2935"><text x="20" y="200">を売る</text><text x="370" y="200">1株11万9567ウォン</text><text x="20" y="430">を売る</text><text x="370" y="430">1株約4万7000ウォン</text></g>
+<g font-size="20" fill="#1d2935"><path d="M60 604H110" stroke="#2f5d8a" stroke-width="4"/><text x="120" y="611">株の動き</text><path d="M260 604H310" stroke="#b0782a" stroke-width="4"/><text x="320" y="611">お金の動き</text></g>
+</svg>
