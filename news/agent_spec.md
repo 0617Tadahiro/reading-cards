@@ -52,6 +52,7 @@
 - 見本：tools/news_example.json（投資の記事を書くときだけ読めばよい。箱と数字の見本で、話の順番は「ことの顛末」に従う）。
 
 ## 事実の確かめ方
+- 情報源の順番（2026-12-26、読者の指示）：大手ほど事実確認が厳しい傾向があるので、大手から調べ始める。①当事者の発表（適時開示・官公庁の資料・会社のリリース）で数字と日付を確認 → ②超大手で事実を確認（共同・時事・NHK・日経・読売・朝日・毎日・産経、Reuters・AP・AFP・BBC・Bloomberg・Financial Times・Wall Street Journal・New York Times・Washington Post） → ③専門紙・地方紙・業界サイトで補う（大手が扱わない話は専門紙・地方紙だけでよい。話題の範囲は狭めない）。Yahoo!ニュースの転載は、できるだけ元の社の記事を出典にする。有料記事・ボット確認・アクセスしない媒体の決まりはそのまま（読めていない大手の記事を読んだことにしない）。
 - ネタ探しは、まず Google ニュースの RSS を curl で読む（WebSearch の回数を使わない）：`curl -s "https://news.google.com/rss/search?q=<キーワードをURLエンコード>+when:3d&hl=ja&gl=JP&ceid=JP:ja"`（英語圏は `&hl=en-GB&gl=GB&ceid=GB:en`）。pubDate は当てにならないことがあるので本文の日付で確かめる。link は Google の転送URLなので、本文は媒体のサイトを curl で読むか、WebSearch で元記事のURLを確かめる。
 - WebSearch は今日の指示の回数まで。本文は curl で取って数字・日付・社名を確かめる。スニペットだけで数字を書かない。決算・開示は会社の公式資料（PDF は pdftotext）を優先。
 - 本文を読めていない記事は sources に入れない。有料記事は、見出しで分かる事実の出典としてだけ可（その事実は本文で「〇〇新聞によれば」と書き分ける）。見出ししか読めない記事を主要出典（sources の先頭）にしない。有料記事の課金回避はしない。AI要約サイト（japanir.jp、NOVAIST など）・広告記事は出典にしない。
