@@ -31,7 +31,7 @@
 ### 構成（Hotel Insight の hotel/ と同じ並び）
 - `news/index.html` … アプリ本体。hotel/index.html を土台にしたもの。記事の追加では触らない。違いは、ブランド名・データの置き場所・保存などのキー名と、読書カード用の部分（下のナビの「本棚」〈`../` へ〉と「トップ」を「ニュース」にした表記（アイコンなしの文字だけ。保存ボタン・写真リンクなども記号を付けない）。index.html の中に入っているときは自分のナビを隠し、「読書カードを開く」は本棚側でカードを開いて横に流す、一覧の見出しの上と記事冒頭の書名の札〈青系の淡い札『書名』〉、記事の下の「この本で振り返る」、本文に差し込む自作の図）だけ。タグはどちらのアプリでも一覧に出さない（2026-12-23から）。Hotel Insight 側の見た目や動きを変えたら、同じ変更をこちらにも入れる
 - `news/figs/` … 自作の図（必要なときだけ。2026-12-26に再開）。`news/logos/` … 以前の号の会社ロゴ（ロゴはやめたまま）。どちらも過去号が参照するので消さない
-- `news/manifest.webmanifest`・`news/sw.js`・`news/icon-192.png`・`news/icon-512.png`・`news/icon-maskable.png` … PWA（ホーム画面に追加して使う）。Hotel Insight と同じ形
+- `news/manifest.webmanifest`・`news/sw.js`・`news/icon-192.png`・`news/icon-512.png`・`news/icon-maskable.png` … PWA（ホーム画面に追加して使う）。Hotel Insight と同じ形。`news/favicon.ico`・`news/favicon-16/32/48/96.png` は小さく出る所（パソコンのタブ・ブックマーク・タスクバー）用に絵を大きく単純にしたもの（2026-12-26から。Hotel Insight の `hotel/` にも同じ名前で置く）
 - `news/articles.json` … 最新号。`{generated_at, app, version, note, articles:[...]}`
 - `news/archive/<YYYY-MM-DD>.json` と `news/archive/index.json` … 過去の号（上部の日付で切り替える。7号分＝1日おきなので約2週間）。同じ日に2号あるときは `2026-12-05-am` のように添え字を付ける（`am` は「朝」と表示）
 - `news/card_index/<カードid>.md` … カードの索引（章・節の見出し、補足の題、Q&Aの質問だけ）。`python3 tools/card_index.py` で作る。号を作る担当はカード本体を丸ごと読まず、これで節を選んで `tools/card_section.py` で切り出す（2026-12-13から）
