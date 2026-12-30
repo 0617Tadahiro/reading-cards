@@ -6,11 +6,12 @@
   <作業フォルダ>/hooks/<カードid>.txt … その本で過去の号（最新号・archive の7号・stock）に使った細部の一覧
       1行 = 号の日付 | book_hook.section | book_hook.detail | 見出し
   <作業フォルダ>/used_urls.txt … 過去の号と在庫の sources の URL（1行1件）
+  <作業フォルダ>/funds.txt … 投資ファンドの買収・売却・出資の新着と報道の見出し（tools/fund_feeds.py。1分ほどかかる）
   <作業フォルダ>/prev_stories.txt … 続報の飛び先にできる記事（tools/story.py）。1行 = 号/id | 見出し | 要約
 """
 import json, glob, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import story
+import story, fund_feeds
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -44,6 +45,10 @@ def main():
     print(f"hooks: {len(hooks)} 冊 / used_urls: {len(urls)} 件 → {work}")
 
     story.write_list("news", work)
+    try:
+        fund_feeds.run(work, 7)
+    except Exception as e:   # 取れなくても号づくりは続ける
+        print("  funds.txt を作れなかった:", e)
 
 
 if __name__ == "__main__":
