@@ -96,13 +96,18 @@ def main():
             probs.append((tid, "image_* が空でない"))
         if a["note_logos"]:
             probs.append((tid, "note_logos は [] にする（ロゴはやめた）"))
-        if len(a["figures"] or []) > 1:
-            probs.append((tid, "図は1枚まで"))
+        if len(a["figures"] or []) > 2:
+            probs.append((tid, "図は2枚まで"))
+        if not a["figures"] and not any(q.get("section") for q in (a["quote_photos"] or [])[1:]):
+            probs.append((tid, "文中に画像がない（tools/fig_make.py で図を1枚作るか、2枚目の写真を section つきで入れる）"))
+        for q in (a["quote_photos"] or []):
+            if not q.get("caption_en"):
+                probs.append((tid, "写真に caption_en がない", q["caption"]))
         for nl in a["note_logos"] or []:
             if "〈" + nl["note"] + "〉" not in a["body"] or nl["file"] not in lfiles:
                 probs.append((tid, "note_logos が本文の題・台帳と合わない", nl))
         for q in a["quote_photos"] or []:
-            r = subprocess.run(["curl", "-sIL", "-m", "20", "-o", "/dev/null", "-w", "%{http_code} %{content_type}", q["img"]],
+            r = subprocess.run(["curl", "-sL", "-m", "40", "-e", "https://0617tadahiro.github.io/", "-o", "/dev/null", "-w", "%{http_code} %{content_type}", q["img"]],
                                capture_output=True, text=True).stdout
             if not (r.startswith("200") and "image/" in r):
                 probs.append((tid, "写真が 200/image でない", q["img"], r))
@@ -115,6 +120,12 @@ def main():
             new = f"figs/{date}-{a['id']}-{k}.svg"
             figmap.append((p, R + "news/" + new))
             fg["src"] = new
+            pe = work + (fg.get("src_en") or "-")
+            if not os.path.exists(pe) or not fg.get("caption_en"):
+                probs.append((tid, "英語の図（src_en）か caption_en がない", fg.get("src_en")))
+            else:
+                figmap.append((pe, R + "news/" + new[:-4] + "-en.svg"))
+                fg["src_en"] = new[:-4] + "-en.svg"
             for lg in fg.get("logos") or []:
                 if lg["name"] not in {l["company"] for l in led} and not any(lg["name"] in l["company"] for l in led):
                     probs.append((tid, "図のロゴが台帳にない", lg["name"]))

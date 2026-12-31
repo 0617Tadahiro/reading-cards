@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 484" font-family="'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP',Arial,sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b4a6f"/></marker></defs>
+<rect width="600" height="484" fill="#fff"/>
+<text x="20" y="34" font-size="24" font-weight="700" fill="#1d2b3a">What insurers can and cannot use</text>
+<rect x="20" y="70" width="560.0" height="80" rx="10" fill="#eef3f9" stroke="#2b4a6f" stroke-width="3"/>
+<rect x="20" y="70" width="12.0" height="80" rx="4" fill="#2b4a6f"/>
+<text x="50" y="104" font-size="22" font-weight="700" fill="#1d2b3a">Not allowed: Test results of people with</text>
+<text x="50" y="132" font-size="22" font-weight="700" fill="#1d2b3a">no symptoms</text>
+<rect x="20" y="164" width="560.0" height="52" rx="10" fill="#eef3f9" stroke="#2b4a6f" stroke-width="3"/>
+<rect x="20" y="164" width="12.0" height="52" rx="4" fill="#2b4a6f"/>
+<text x="50" y="198" font-size="22" font-weight="700" fill="#1d2b3a">Not allowed: Results from home test kits</text>
+<rect x="20" y="230" width="560.0" height="80" rx="10" fill="#eef3f9" stroke="#2b4a6f" stroke-width="3"/>
+<rect x="20" y="230" width="12.0" height="80" rx="4" fill="#2b4a6f"/>
+<text x="50" y="264" font-size="22" font-weight="700" fill="#1d2b3a">Allowed: Personal and family medical</text>
+<text x="50" y="292" font-size="22" font-weight="700" fill="#1d2b3a">history</text>
+<rect x="20" y="324" width="560.0" height="132" rx="10" fill="#eef3f9" stroke="#2b4a6f" stroke-width="3"/>
+<rect x="20" y="324" width="12.0" height="132" rx="4" fill="#2b4a6f"/>
+<text x="50" y="358" font-size="22" font-weight="700" fill="#1d2b3a">With conditions: Results that help the</text>
+<text x="50" y="386" font-size="22" font-weight="700" fill="#1d2b3a">customer</text>
+<text x="50" y="412" font-size="20" fill="#5b6470">For example, when the person agrees in</text>
+<text x="50" y="438" font-size="20" fill="#5b6470">writing</text>
+</svg>

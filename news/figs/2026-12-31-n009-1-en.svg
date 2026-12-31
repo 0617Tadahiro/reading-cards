@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 460" font-family="'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP',Arial,sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b4a6f"/></marker></defs>
+<rect width="600" height="460" fill="#fff"/>
+<text x="20" y="34" font-size="24" font-weight="700" fill="#1d2b3a">What people said about neighborhood</text>
+<text x="20" y="66" font-size="24" font-weight="700" fill="#1d2b3a">associations</text>
+<text x="20" y="122" font-size="20" fill="#1d2b3a">Good point: Helps in disasters and stops crime</text>
+<rect x="20" y="132" width="484.6" height="34" rx="4" fill="#c08a1e"/>
+<text x="515" y="157" font-size="22" font-weight="700" fill="#c08a1e">70.3%</text>
+<text x="20" y="204" font-size="20" fill="#1d2b3a">Reason to join: To use services such as garbage</text>
+<text x="20" y="230" font-size="20" fill="#1d2b3a">collection</text>
+<rect x="20" y="240" width="355.7" height="34" rx="4" fill="#2b4a6f"/>
+<text x="386" y="265" font-size="22" font-weight="700" fill="#1d2b3a">51.6%</text>
+<text x="20" y="312" font-size="20" fill="#1d2b3a">Bad point: Pressure to join and take part</text>
+<rect x="20" y="322" width="303.3" height="34" rx="4" fill="#2b4a6f"/>
+<text x="333" y="347" font-size="22" font-weight="700" fill="#1d2b3a">44%</text>
+<text x="20" y="394" font-size="20" fill="#1d2b3a">Way to cut work: Digital notices</text>
+<rect x="20" y="404" width="363.3" height="34" rx="4" fill="#2b4a6f"/>
+<text x="393" y="429" font-size="22" font-weight="700" fill="#1d2b3a">52.7%</text>
+</svg>

@@ -66,7 +66,8 @@
      "caption": "ニチレイの本社ビル",
      "section": "",
      "kind": "引用",
-     "render": false
+     "render": false,
+     "caption_en": "Nichirei's head office"
     },
     {
      "img": "https://www.nichireifoods.co.jp/assets/images/common/mega-menu/img-1.webp",
@@ -76,7 +77,8 @@
      "caption": "ニチレイの冷凍食品",
      "section": "背景",
      "kind": "引用",
-     "render": false
+     "render": false,
+     "caption_en": "Frozen food made by Nichirei"
     },
     {
      "img": "https://www.nichirei-logi.co.jp/images/top/slide1.jpg",
@@ -86,7 +88,8 @@
      "caption": "低温物流を担うニチレイロジグループの冷蔵倉庫",
      "section": "仕組みと数字",
      "kind": "引用",
-     "render": false
+     "render": false,
+     "caption_en": "A cold warehouse run by the Nichirei logistics group"
     }
    ],
    "photo_link": {
@@ -94,7 +97,17 @@
     "site": ""
    },
    "note_logos": [],
-   "figures": [],
+   "figures": [
+    {
+     "src": "figs/2026-12-31-n001-1.svg",
+     "src_en": "figs/2026-12-31-n001-1-en.svg",
+     "caption": "オアシスの考える値段と株価の比較",
+     "caption_en": "Oasis's possible price compared with the stock price",
+     "source": "",
+     "section": "仕組みと数字",
+     "logos": []
+    }
+   ],
    "book": {
     "id": "ota-tekitaiteki-baishu-activist",
     "title": "敵対的買収とアクティビスト",
@@ -185,13 +198,35 @@
     "url": "",
     "owner": ""
    },
-   "quote_photos": [],
+   "quote_photos": [
+    {
+     "img": "https://s7ap1.scene7.com/is/image/incredibleindia/marine-drive-mumbai-maharashtra-1-attr-hero?qlt=82&ts=1742186125437",
+     "page": "https://www.incredibleindia.gov.in/en/maharashtra/mumbai",
+     "site": "Incredible India（インド観光省）",
+     "credit": "",
+     "caption": "三井住友銀行が拠点を置くムンバイの海沿いの街",
+     "caption_en": "Mumbai, where Sumitomo Mitsui Banking has a branch",
+     "section": "",
+     "kind": "引用",
+     "render": false
+    }
+   ],
    "photo_link": {
     "url": "",
     "site": ""
    },
    "note_logos": [],
-   "figures": [],
+   "figures": [
+    {
+     "src": "figs/2026-12-31-n002-1.svg",
+     "src_en": "figs/2026-12-31-n002-1-en.svg",
+     "caption": "総額の内訳（本文の金額から計算）",
+     "caption_en": "Breakdown of the total, worked out from the amounts in the article",
+     "source": "",
+     "section": "仕組みと数字",
+     "logos": []
+    }
+   ],
    "book": {
     "id": "globis-finance-kyoshitsu",
     "title": "グロービスMBA集中講義［実況］ファイナンス教室",
@@ -300,7 +335,17 @@
     "site": ""
    },
    "note_logos": [],
-   "figures": [],
+   "figures": [
+    {
+     "src": "figs/2026-12-31-n003-1.svg",
+     "src_en": "figs/2026-12-31-n003-1-en.svg",
+     "caption": "二つの買収案と、12月28日の株価",
+     "caption_en": "The two offers and the stock price on Dec. 28",
+     "source": "",
+     "section": "仕組みと数字",
+     "logos": []
+    }
+   ],
    "book": {
     "id": "ota-tekitaiteki-baishu-activist",
     "title": "敵対的買収とアクティビスト",
@@ -393,7 +438,17 @@
     "site": ""
    },
    "note_logos": [],
-   "figures": [],
+   "figures": [
+    {
+     "src": "figs/2026-12-31-n004-1.svg",
+     "src_en": "figs/2026-12-31-n004-1-en.svg",
+     "caption": "株が増えたときの持ち株の割合",
+     "caption_en": "Share of the company after new stock is issued",
+     "source": "",
+     "section": "仕組みと数字",
+     "logos": []
+    }
+   ],
    "book": {
     "id": "globis-finance-kyoshitsu",
     "title": "グロービスMBA集中講義［実況］ファイナンス教室",
@@ -489,7 +544,8 @@
      "caption": "長野大学の建物",
      "section": "",
      "kind": "引用",
-     "render": false
+     "render": false,
+     "caption_en": "A building at Nagano University"
     },
     {
      "img": "https://www.nagano.ac.jp/upload/faculty/content/daigakuin072825_pic2.png",
@@ -499,7 +555,8 @@
      "caption": "長野大学の教室",
      "section": "背景",
      "kind": "引用",
-     "render": false
+     "render": false,
+     "caption_en": "A classroom at the university"
     }
    ],
    "photo_link": {
@@ -507,7 +564,17 @@
     "site": ""
    },
    "note_logos": [],
-   "figures": [],
+   "figures": [
+    {
+     "src": "figs/2026-12-31-n005-1.svg",
+     "src_en": "figs/2026-12-31-n005-1-en.svg",
+     "caption": "訴えから二審の判決まで",
+     "caption_en": "From the first report to the high court ruling",
+     "source": "",
+     "section": "仕組みと数字",
+     "logos": []
+    }
+   ],
    "book": {
     "id": "kimura-kokuritsu-daigaku-kyoju",
     "title": "国立大学教授のお仕事――とある部局長のホンネ",
@@ -625,7 +692,17 @@
     "site": ""
    },
    "note_logos": [],
-   "figures": [],
+   "figures": [
+    {
+     "src": "figs/2026-12-31-n006-1.svg",
+     "src_en": "figs/2026-12-31-n006-1-en.svg",
+     "caption": "最も多かったときと今の店の数",
+     "caption_en": "Stores at the peak and now",
+     "source": "",
+     "section": "仕組みと数字",
+     "logos": []
+    }
+   ],
    "book": {
     "id": "wada-baishu-fund",
     "title": "買収ファンド ハゲタカか、経営革命か",
@@ -727,7 +804,17 @@
     "site": ""
    },
    "note_logos": [],
-   "figures": [],
+   "figures": [
+    {
+     "src": "figs/2026-12-31-n007-1.svg",
+     "src_en": "figs/2026-12-31-n007-1-en.svg",
+     "caption": "評価損を出す前と後の1株の値段",
+     "caption_en": "Value per share before and after the write-down",
+     "source": "",
+     "section": "仕組みと数字",
+     "logos": []
+    }
+   ],
    "book": {
     "id": "kunisada-zaimu3hyo-ittai",
     "title": "財務3表一体理解法",
@@ -832,7 +919,17 @@
     "site": ""
    },
    "note_logos": [],
-   "figures": [],
+   "figures": [
+    {
+     "src": "figs/2026-12-31-n008-1.svg",
+     "src_en": "figs/2026-12-31-n008-1-en.svg",
+     "caption": "北アイルランドの選抜試験のたどった道",
+     "caption_en": "What happened to the test in Northern Ireland",
+     "source": "",
+     "section": "仕組みと数字",
+     "logos": []
+    }
+   ],
    "book": {
     "id": "public-school-eiga",
     "title": "映画で読み解く イギリスの名門校",
@@ -925,7 +1022,17 @@
     "site": ""
    },
    "note_logos": [],
-   "figures": [],
+   "figures": [
+    {
+     "src": "figs/2026-12-31-n009-1.svg",
+     "src_en": "figs/2026-12-31-n009-1-en.svg",
+     "caption": "アンケートの主な答え",
+     "caption_en": "Main answers in the survey",
+     "source": "",
+     "section": "仕組みと数字",
+     "logos": []
+    }
+   ],
    "book": {
     "id": "hirokane-danshi-no-saho",
     "title": "男子の作法",
@@ -1045,7 +1152,8 @@
      "caption": "沖縄県庁",
      "section": "",
      "kind": "引用",
-     "render": false
+     "render": false,
+     "caption_en": "The Okinawa Prefectural Government building"
     }
    ],
    "photo_link": {
@@ -1053,7 +1161,17 @@
     "site": ""
    },
    "note_logos": [],
-   "figures": [],
+   "figures": [
+    {
+     "src": "figs/2026-12-31-n010-1.svg",
+     "src_en": "figs/2026-12-31-n010-1-en.svg",
+     "caption": "全教員に占める割合。2025年度の全国は0.75%",
+     "caption_en": "Share of all teachers. The national figure for fiscal 2025 is 0.75%",
+     "source": "",
+     "section": "仕組みと数字",
+     "logos": []
+    }
+   ],
    "book": {
     "id": "higuchi-okinawa-hinkon",
     "title": "沖縄から貧困がなくならない本当の理由",
@@ -1150,7 +1268,17 @@
     "site": ""
    },
    "note_logos": [],
-   "figures": [],
+   "figures": [
+    {
+     "src": "figs/2026-12-31-n011-1.svg",
+     "src_en": "figs/2026-12-31-n011-1-en.svg",
+     "caption": "2024年の報酬の内訳（本紙計算）",
+     "caption_en": "Breakdown of the 2024 pay (our calculation)",
+     "source": "",
+     "section": "仕組みと数字",
+     "logos": []
+    }
+   ],
    "book": {
     "id": "ariely-yosoudoori-fugouri",
     "title": "予想どおりに不合理",
@@ -1254,7 +1382,8 @@
      "caption": "法律を審議したカリフォルニア州議会の下院の議場",
      "section": "",
      "kind": "引用",
-     "render": false
+     "render": false,
+     "caption_en": "The California State Assembly room, where the bill was discussed"
     }
    ],
    "photo_link": {
@@ -1262,7 +1391,17 @@
     "site": ""
    },
    "note_logos": [],
-   "figures": [],
+   "figures": [
+    {
+     "src": "figs/2026-12-31-n012-1.svg",
+     "src_en": "figs/2026-12-31-n012-1-en.svg",
+     "caption": "新しい法律で使えなくなるもの、残るもの",
+     "caption_en": "What the new law stops and what it still allows",
+     "source": "",
+     "section": "仕組みと数字",
+     "logos": []
+    }
+   ],
    "book": {
     "id": "natsume-joho-no-hitaishosei",
     "title": "情報の非対称性入門：レモン市場に学ぶ、知られざる経済の真実",
@@ -1348,7 +1487,17 @@
     "site": ""
    },
    "note_logos": [],
-   "figures": [],
+   "figures": [
+    {
+     "src": "figs/2026-12-31-n013-1.svg",
+     "src_en": "figs/2026-12-31-n013-1-en.svg",
+     "caption": "計画と実際の費用、集まった寄付",
+     "caption_en": "Planned cost, real cost and donations",
+     "source": "",
+     "section": "仕組みと数字",
+     "logos": []
+    }
+   ],
    "book": {
     "id": "yokoyama-kaso-business",
     "title": "過疎ビジネス",
@@ -1456,7 +1605,8 @@
      "caption": "スポーツの試合でにぎわうメルボルン・クリケット・グラウンド",
      "section": "背景",
      "kind": "引用",
-     "render": false
+     "render": false,
+     "caption_en": "A full Melbourne Cricket Ground"
     }
    ],
    "photo_link": {
@@ -1464,7 +1614,17 @@
     "site": ""
    },
    "note_logos": [],
-   "figures": [],
+   "figures": [
+    {
+     "src": "figs/2026-12-31-n014-1.svg",
+     "src_en": "figs/2026-12-31-n014-1-en.svg",
+     "caption": "テレビの新しい決まりと、ネットで断る仕組み",
+     "caption_en": "New TV rules and the online opt-out",
+     "source": "",
+     "section": "仕組みと数字",
+     "logos": []
+    }
+   ],
    "book": {
     "id": "ariely-yosoudoori-fugouri",
     "title": "予想どおりに不合理",
@@ -1573,7 +1733,17 @@
     "site": ""
    },
    "note_logos": [],
-   "figures": [],
+   "figures": [
+    {
+     "src": "figs/2026-12-31-n015-1.svg",
+     "src_en": "figs/2026-12-31-n015-1-en.svg",
+     "caption": "韓国のホスピス利用率",
+     "caption_en": "Hospice use in South Korea",
+     "source": "",
+     "section": "仕組みと数字",
+     "logos": []
+    }
+   ],
    "book": {
     "id": "weber-beruf",
     "title": "職業としての学問",
@@ -1661,7 +1831,8 @@
      "caption": "埼玉県立熊谷高校の校舎",
      "section": "",
      "kind": "引用",
-     "render": false
+     "render": false,
+     "caption_en": "Kumagaya High School in Saitama"
     },
     {
      "img": "https://kumagaya-h.spec.ed.jp/lib/images/slide06.jpg",
@@ -1671,7 +1842,8 @@
      "caption": "熊谷高校の校内",
      "section": "背景",
      "kind": "引用",
-     "render": false
+     "render": false,
+     "caption_en": "Inside the grounds of Kumagaya High School"
     }
    ],
    "photo_link": {
@@ -1679,7 +1851,17 @@
     "site": ""
    },
    "note_logos": [],
-   "figures": [],
+   "figures": [
+    {
+     "src": "figs/2026-12-31-n016-1.svg",
+     "src_en": "figs/2026-12-31-n016-1-en.svg",
+     "caption": "県教委の見込み。39%減る",
+     "caption_en": "Forecast by the board of education: a 39% drop",
+     "source": "",
+     "section": "仕組みと数字",
+     "logos": []
+    }
+   ],
    "book": {
     "id": "ueno-gakkoka-shakai",
     "title": "サヨナラ、学校化社会",
@@ -1782,7 +1964,8 @@
      "caption": "12月25日に始まった、都道府県対抗の中学バレー全国大会の開会式",
      "section": "",
      "kind": "引用",
-     "render": false
+     "render": false,
+     "caption_en": "Opening ceremony of the national junior high volleyball event that began on Dec. 25"
     }
    ],
    "photo_link": {
@@ -1790,7 +1973,17 @@
     "site": ""
    },
    "note_logos": [],
-   "figures": [],
+   "figures": [
+    {
+     "src": "figs/2026-12-31-n017-1.svg",
+     "src_en": "figs/2026-12-31-n017-1-en.svg",
+     "caption": "県の選考の条件と、国民スポーツ大会の制度",
+     "caption_en": "The local condition and the national rule",
+     "source": "",
+     "section": "背景",
+     "logos": []
+    }
+   ],
    "book": {
     "id": "higuchi-okinawa-hinkon",
     "title": "沖縄から貧困がなくならない本当の理由",
@@ -1878,7 +2071,8 @@
      "caption": "コミケの会場になった東京ビッグサイト",
      "section": "",
      "kind": "引用",
-     "render": false
+     "render": false,
+     "caption_en": "Tokyo Big Sight, where Comic Market was held"
     },
     {
      "img": "https://www.bigsight.jp/img/carousel-01-02.jpg",
@@ -1888,7 +2082,8 @@
      "caption": "東京ビッグサイトの展示ホール（別の催しのときの様子）",
      "section": "背景",
      "kind": "引用",
-     "render": false
+     "render": false,
+     "caption_en": "An exhibition hall at Tokyo Big Sight (during another event)"
     }
    ],
    "photo_link": {
@@ -1896,7 +2091,17 @@
     "site": ""
    },
    "note_logos": [],
-   "figures": [],
+   "figures": [
+    {
+     "src": "figs/2026-12-31-n018-1.svg",
+     "src_en": "figs/2026-12-31-n018-1-en.svg",
+     "caption": "骨髄バンクの登録と提供の流れ",
+     "caption_en": "How the marrow bank works",
+     "source": "",
+     "section": "仕組みと数字",
+     "logos": []
+    }
+   ],
    "book": {
     "id": "grant-give-and-take",
     "title": "GIVE & TAKE「与える人」こそ成功する時代",
@@ -1988,7 +2193,8 @@
      "caption": "ブレーメンにあるケーファーの本社",
      "section": "",
      "kind": "引用",
-     "render": false
+     "render": false,
+     "caption_en": "KAEFER's head office in Bremen"
     },
     {
      "img": "https://kaefer.com/wp-content/uploads/2026/02/KAEFER-Team-meeting.webp",
@@ -1998,7 +2204,8 @@
      "caption": "作業の打ち合わせをするケーファーの社員",
      "section": "背景",
      "kind": "引用",
-     "render": false
+     "render": false,
+     "caption_en": "KAEFER workers in a team meeting"
     }
    ],
    "photo_link": {
@@ -2006,7 +2213,17 @@
     "site": ""
    },
    "note_logos": [],
-   "figures": [],
+   "figures": [
+    {
+     "src": "figs/2026-12-31-n019-1.svg",
+     "src_en": "figs/2026-12-31-n019-1-en.svg",
+     "caption": "取引の前と後",
+     "caption_en": "Before and after the deal",
+     "source": "",
+     "section": "仕組みと数字",
+     "logos": []
+    }
+   ],
    "book": {
     "id": "wada-baishu-fund",
     "title": "買収ファンド ハゲタカか、経営革命か",
@@ -2099,7 +2316,8 @@
      "caption": "投資ファンド、インテグラルのオフィスの入り口",
      "section": "背景",
      "kind": "引用",
-     "render": false
+     "render": false,
+     "caption_en": "The office entrance of Integral, the investment fund"
     }
    ],
    "photo_link": {
@@ -2107,7 +2325,17 @@
     "site": ""
    },
    "note_logos": [],
-   "figures": [],
+   "figures": [
+    {
+     "src": "figs/2026-12-31-n020-1.svg",
+     "src_en": "figs/2026-12-31-n020-1-en.svg",
+     "caption": "投資家のお金が病院に届くまで",
+     "caption_en": "From investors to the animal hospitals",
+     "source": "",
+     "section": "仕組みと数字",
+     "logos": []
+    }
+   ],
    "book": {
     "id": "wada-baishu-fund",
     "title": "買収ファンド ハゲタカか、経営革命か",

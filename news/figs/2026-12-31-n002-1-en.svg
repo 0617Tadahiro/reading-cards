@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 286" font-family="'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP',Arial,sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b4a6f"/></marker></defs>
+<rect width="600" height="286" fill="#fff"/>
+<text x="20" y="34" font-size="24" font-weight="700" fill="#1d2b3a">What makes up the 1.31 trillion yen</text>
+<text x="20" y="90" font-size="20" font-weight="700" fill="#1d2b3a">Money from Sumitomo Mitsui Banking</text>
+<rect x="20" y="102" width="373.2" height="44" rx="3" fill="#2b4a6f"/>
+<rect x="395" y="102" width="115.6" height="44" rx="3" fill="#c08a1e"/>
+<rect x="513" y="102" width="65.2" height="44" rx="3" fill="#8fa6bf"/>
+<rect x="20" y="160" width="20.0" height="20" rx="3" fill="#2b4a6f"/>
+<text x="50" y="177" font-size="20" fill="#1d2b3a">New shares and other steps now (up to 870 billion</text>
+<text x="50" y="205" font-size="20" fill="#1d2b3a">yen) 67%</text>
+<rect x="20" y="216" width="20.0" height="20" rx="3" fill="#c08a1e"/>
+<text x="50" y="233" font-size="20" fill="#1d2b3a">Already paid: about 280 billion yen 21%</text>
+<rect x="20" y="244" width="20.0" height="20" rx="3" fill="#8fa6bf"/>
+<text x="50" y="261" font-size="20" fill="#1d2b3a">Capital of the India branches: 160 billion yen 12%</text>
+</svg>

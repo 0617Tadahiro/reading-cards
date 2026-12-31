@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 504" font-family="'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP',Arial,sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b4a6f"/></marker></defs>
+<rect width="600" height="504" fill="#fff"/>
+<text x="20" y="34" font-size="24" font-weight="700" fill="#1d2b3a">How the case changed in the high court</text>
+<rect x="20" y="70" width="560.0" height="80" rx="10" fill="#eef3f9" stroke="#2b4a6f" stroke-width="3"/>
+<circle cx="54" cy="110" r="18" fill="#2b4a6f"/>
+<text x="54" y="118" font-size="22" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<text x="88" y="104" font-size="22" font-weight="700" fill="#1d2b3a">2019: The professor reports suspected</text>
+<text x="88" y="132" font-size="22" font-weight="700" fill="#1d2b3a">wrongdoing to the president</text>
+<path d="M300 155 V179" stroke="#2b4a6f" stroke-width="4" marker-end="url(#a)"/>
+<rect x="20" y="184" width="560.0" height="52" rx="10" fill="#eef3f9" stroke="#2b4a6f" stroke-width="3"/>
+<circle cx="54" cy="210" r="18" fill="#2b4a6f"/>
+<text x="54" y="218" font-size="22" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<text x="88" y="218" font-size="22" font-weight="700" fill="#1d2b3a">The university cuts the professor&#x27;s pay</text>
+<path d="M300 241 V265" stroke="#2b4a6f" stroke-width="4" marker-end="url(#a)"/>
+<rect x="20" y="270" width="560.0" height="80" rx="10" fill="#eef3f9" stroke="#2b4a6f" stroke-width="3"/>
+<circle cx="54" cy="310" r="18" fill="#2b4a6f"/>
+<text x="54" y="318" font-size="22" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<text x="88" y="304" font-size="22" font-weight="700" fill="#1d2b3a">High court: only stopping the server</text>
+<text x="88" y="332" font-size="22" font-weight="700" fill="#1d2b3a">broke the rules</text>
+<path d="M300 355 V379" stroke="#2b4a6f" stroke-width="4" marker-end="url(#a)"/>
+<rect x="20" y="384" width="560.0" height="106" rx="10" fill="#fdf3dc" stroke="#c08a1e" stroke-width="3"/>
+<circle cx="54" cy="437" r="18" fill="#c08a1e"/>
+<text x="54" y="445" font-size="22" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+<text x="88" y="418" font-size="22" font-weight="700" fill="#1d2b3a">The pay cut was too heavy, so it was</text>
+<text x="88" y="446" font-size="22" font-weight="700" fill="#1d2b3a">cancelled</text>
+<text x="88" y="472" font-size="20" fill="#5b6470">The university must pay 25,800 yen</text>
+</svg>
