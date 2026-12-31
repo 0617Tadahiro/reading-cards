@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 406" font-family="'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP',Arial,sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b4a6f"/></marker></defs>
+<rect width="600" height="406" fill="#fff"/>
+<text x="20" y="34" font-size="24" font-weight="700" fill="#1d2b3a">Rate added to teachers&#x27; salaries</text>
+<path d="M20 358 H580" stroke="#c9ced6" stroke-width="3"/>
+<polyline points="50,262 133,239 217,216 300,193 383,170 467,147 550,124" fill="none" stroke="#2b4a6f" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="50" cy="262" r="7" fill="#2b4a6f"/>
+<g paint-order="stroke" stroke="#fff" stroke-width="6" stroke-linejoin="round">
+<text x="50" y="246" font-size="20" font-weight="700" fill="#2b4a6f" text-anchor="middle">4%</text>
+</g>
+<circle cx="133" cy="239" r="7" fill="#2b4a6f"/>
+<g paint-order="stroke" stroke="#fff" stroke-width="6" stroke-linejoin="round">
+<text x="133" y="223" font-size="20" font-weight="700" fill="#2b4a6f" text-anchor="middle">5%</text>
+</g>
+<circle cx="217" cy="216" r="7" fill="#2b4a6f"/>
+<g paint-order="stroke" stroke="#fff" stroke-width="6" stroke-linejoin="round">
+<text x="217" y="200" font-size="20" font-weight="700" fill="#2b4a6f" text-anchor="middle">6%</text>
+</g>
+<circle cx="300" cy="193" r="7" fill="#2b4a6f"/>
+<g paint-order="stroke" stroke="#fff" stroke-width="6" stroke-linejoin="round">
+<text x="300" y="177" font-size="20" font-weight="700" fill="#2b4a6f" text-anchor="middle">7%</text>
+</g>
+<circle cx="383" cy="170" r="7" fill="#2b4a6f"/>
+<g paint-order="stroke" stroke="#fff" stroke-width="6" stroke-linejoin="round">
+<text x="383" y="154" font-size="20" font-weight="700" fill="#2b4a6f" text-anchor="middle">8%</text>
+</g>
+<circle cx="467" cy="147" r="7" fill="#2b4a6f"/>
+<g paint-order="stroke" stroke="#fff" stroke-width="6" stroke-linejoin="round">
+<text x="467" y="131" font-size="20" font-weight="700" fill="#2b4a6f" text-anchor="middle">9%</text>
+</g>
+<circle cx="550" cy="124" r="7" fill="#2b4a6f"/>
+<g paint-order="stroke" stroke="#fff" stroke-width="6" stroke-linejoin="round">
+<text x="550" y="108" font-size="20" font-weight="700" fill="#2b4a6f" text-anchor="middle">10%</text>
+</g>
+<text x="50" y="388" font-size="20" fill="#5b6470" text-anchor="middle">2025</text>
+<text x="133" y="388" font-size="20" fill="#5b6470" text-anchor="middle">2026</text>
+<text x="217" y="388" font-size="20" fill="#5b6470" text-anchor="middle">2027</text>
+<text x="300" y="388" font-size="20" fill="#5b6470" text-anchor="middle">2028</text>
+<text x="383" y="388" font-size="20" fill="#5b6470" text-anchor="middle">2029</text>
+<text x="467" y="388" font-size="20" fill="#5b6470" text-anchor="middle">2030</text>
+<text x="550" y="388" font-size="20" fill="#5b6470" text-anchor="middle">2031</text>
+</svg>

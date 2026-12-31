@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 446" font-family="'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP',Arial,sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b4a6f"/></marker></defs>
+<rect width="600" height="446" fill="#fff"/>
+<text x="20" y="34" font-size="24" font-weight="700" fill="#1d2b3a">研究費が止まると、若手の職が減る</text>
+<rect x="20" y="70" width="560.0" height="52" rx="10" fill="#eef3f9" stroke="#2b4a6f" stroke-width="3"/>
+<circle cx="54" cy="96" r="18" fill="#2b4a6f"/>
+<text x="54" y="104" font-size="22" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<text x="88" y="104" font-size="22" font-weight="700" fill="#1d2b3a">国の研究費が遅れる・止まる</text>
+<path d="M300 127 V151" stroke="#2b4a6f" stroke-width="4" marker-end="url(#a)"/>
+<rect x="20" y="156" width="560.0" height="52" rx="10" fill="#eef3f9" stroke="#2b4a6f" stroke-width="3"/>
+<circle cx="54" cy="182" r="18" fill="#2b4a6f"/>
+<text x="54" y="190" font-size="22" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<text x="88" y="190" font-size="22" font-weight="700" fill="#1d2b3a">研究室が人を雇うのを控える</text>
+<path d="M300 213 V237" stroke="#2b4a6f" stroke-width="4" marker-end="url(#a)"/>
+<rect x="20" y="242" width="560.0" height="78" rx="10" fill="#eef3f9" stroke="#2b4a6f" stroke-width="3"/>
+<circle cx="54" cy="281" r="18" fill="#2b4a6f"/>
+<text x="54" y="289" font-size="22" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<text x="88" y="276" font-size="22" font-weight="700" fill="#1d2b3a">大学が博士課程の合格者を絞る</text>
+<text x="88" y="302" font-size="20" fill="#5b6470">バークレーは2割近く減</text>
+<path d="M300 325 V349" stroke="#2b4a6f" stroke-width="4" marker-end="url(#a)"/>
+<rect x="20" y="354" width="560.0" height="78" rx="10" fill="#fdf3dc" stroke="#c08a1e" stroke-width="3"/>
+<circle cx="54" cy="393" r="18" fill="#c08a1e"/>
+<text x="54" y="401" font-size="22" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+<text x="88" y="388" font-size="22" font-weight="700" fill="#1d2b3a">若手が海外の職を探す</text>
+<text x="88" y="414" font-size="20" fill="#5b6470">フランス、カナダなど21カ国が誘う</text>
+</svg>

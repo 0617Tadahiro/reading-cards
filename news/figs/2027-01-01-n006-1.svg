@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 402" font-family="'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP',Arial,sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b4a6f"/></marker></defs>
+<rect width="600" height="402" fill="#fff"/>
+<text x="20" y="34" font-size="24" font-weight="700" fill="#1d2b3a">1万円の寄付で、サイトに渡る手数料</text>
+<text x="20" y="90" font-size="20" fill="#1d2b3a">いま（平均11.5%）</text>
+<rect x="20" y="100" width="462.6" height="34" rx="4" fill="#2b4a6f"/>
+<text x="493" y="125" font-size="22" font-weight="700" fill="#1d2b3a">1,150円</text>
+<text x="20" y="172" font-size="20" fill="#1d2b3a">2027年10月から（上限9%）</text>
+<rect x="20" y="182" width="362.0" height="34" rx="4" fill="#2b4a6f"/>
+<text x="392" y="207" font-size="22" font-weight="700" fill="#1d2b3a">900円</text>
+<text x="20" y="254" font-size="20" fill="#1d2b3a">2028年10月から（上限6%）</text>
+<rect x="20" y="264" width="241.4" height="34" rx="4" fill="#2b4a6f"/>
+<text x="271" y="289" font-size="22" font-weight="700" fill="#1d2b3a">600円</text>
+<text x="20" y="336" font-size="20" fill="#1d2b3a">2029年10月から（上限3%）</text>
+<rect x="20" y="346" width="120.7" height="34" rx="4" fill="#c08a1e"/>
+<text x="151" y="371" font-size="22" font-weight="700" fill="#c08a1e">300円</text>
+</svg>

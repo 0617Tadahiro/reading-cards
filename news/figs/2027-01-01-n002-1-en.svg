@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 402" font-family="'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP',Arial,sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b4a6f"/></marker></defs>
+<rect width="600" height="402" fill="#fff"/>
+<text x="20" y="34" font-size="24" font-weight="700" fill="#1d2b3a">Main shareholders of Kaiho Bank</text>
+<text x="20" y="90" font-size="20" fill="#1d2b3a">Okinawa Financial Group (new)</text>
+<rect x="20" y="100" width="471.4" height="34" rx="4" fill="#c08a1e"/>
+<text x="501" y="125" font-size="22" font-weight="700" fill="#c08a1e">13.77%</text>
+<text x="20" y="172" font-size="20" fill="#1d2b3a">Individual (top holder in March)</text>
+<rect x="20" y="182" width="259.5" height="34" rx="4" fill="#2b4a6f"/>
+<text x="289" y="207" font-size="22" font-weight="700" fill="#1d2b3a">7.58%</text>
+<text x="20" y="254" font-size="20" fill="#1d2b3a">Okinawa Tochi Jutaku</text>
+<rect x="20" y="264" width="207.5" height="34" rx="4" fill="#2b4a6f"/>
+<text x="237" y="289" font-size="22" font-weight="700" fill="#1d2b3a">6.06%</text>
+<text x="20" y="336" font-size="20" fill="#1d2b3a">Employees&#x27; shareholding group</text>
+<rect x="20" y="346" width="166.0" height="34" rx="4" fill="#2b4a6f"/>
+<text x="196" y="371" font-size="22" font-weight="700" fill="#1d2b3a">4.85%</text>
+</svg>

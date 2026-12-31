@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 598" font-family="'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP',Arial,sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b4a6f"/></marker></defs>
+<rect width="600" height="598" fill="#fff"/>
+<text x="20" y="34" font-size="24" font-weight="700" fill="#1d2b3a">Applicants choosing regional national</text>
+<text x="20" y="66" font-size="24" font-weight="700" fill="#1d2b3a">universities</text>
+<text x="20" y="122" font-size="20" fill="#1d2b3a">All, 2026</text>
+<rect x="20" y="132" width="230.8" height="34" rx="4" fill="#2b4a6f"/>
+<text x="261" y="157" font-size="22" font-weight="700" fill="#1d2b3a">27.2%</text>
+<text x="20" y="204" font-size="20" fill="#1d2b3a">All, 2027</text>
+<rect x="20" y="214" width="254.6" height="34" rx="4" fill="#c08a1e"/>
+<text x="285" y="239" font-size="22" font-weight="700" fill="#c08a1e">30.0%</text>
+<text x="20" y="286" font-size="20" fill="#1d2b3a">Seoul-area high schools, 2026</text>
+<rect x="20" y="296" width="139.2" height="34" rx="4" fill="#2b4a6f"/>
+<text x="169" y="321" font-size="22" font-weight="700" fill="#1d2b3a">16.4%</text>
+<text x="20" y="368" font-size="20" fill="#1d2b3a">Seoul-area high schools, 2027</text>
+<rect x="20" y="378" width="157.9" height="34" rx="4" fill="#c08a1e"/>
+<text x="188" y="403" font-size="22" font-weight="700" fill="#c08a1e">18.6%</text>
+<text x="20" y="450" font-size="20" fill="#1d2b3a">Other high schools, 2026</text>
+<rect x="20" y="460" width="440.5" height="34" rx="4" fill="#2b4a6f"/>
+<text x="470" y="485" font-size="22" font-weight="700" fill="#1d2b3a">51.9%</text>
+<text x="20" y="532" font-size="20" fill="#1d2b3a">Other high schools, 2027</text>
+<rect x="20" y="542" width="484.6" height="34" rx="4" fill="#c08a1e"/>
+<text x="515" y="567" font-size="22" font-weight="700" fill="#c08a1e">57.1%</text>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 422" font-family="'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP',Arial,sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b4a6f"/></marker></defs>
+<rect width="600" height="422" fill="#fff"/>
+<text x="20" y="34" font-size="24" font-weight="700" fill="#1d2b3a">The Chengdu company: how much money is its</text>
+<text x="20" y="66" font-size="24" font-weight="700" fill="#1d2b3a">own?</text>
+<text x="20" y="122" font-size="20" font-weight="700" fill="#1d2b3a">End of 2025</text>
+<rect x="20" y="134" width="38.9" height="44" rx="3" fill="#2b4a6f"/>
+<rect x="61" y="134" width="517.1" height="44" rx="3" fill="#c08a1e"/>
+<rect x="20" y="192" width="20.0" height="20" rx="3" fill="#2b4a6f"/>
+<text x="50" y="209" font-size="20" fill="#1d2b3a">Net assets 7.3%</text>
+<rect x="20" y="220" width="20.0" height="20" rx="3" fill="#c08a1e"/>
+<text x="50" y="237" font-size="20" fill="#1d2b3a">Debts 92.7%</text>
+<text x="20" y="282" font-size="20" font-weight="700" fill="#1d2b3a">End of November 2026</text>
+<rect x="20" y="294" width="4.2" height="44" rx="3" fill="#2b4a6f"/>
+<rect x="26" y="294" width="551.8" height="44" rx="3" fill="#c08a1e"/>
+<rect x="20" y="352" width="20.0" height="20" rx="3" fill="#2b4a6f"/>
+<text x="50" y="369" font-size="20" fill="#1d2b3a">Net assets 1.1%</text>
+<rect x="20" y="380" width="20.0" height="20" rx="3" fill="#c08a1e"/>
+<text x="50" y="397" font-size="20" fill="#1d2b3a">Debts 98.9%</text>
+</svg>

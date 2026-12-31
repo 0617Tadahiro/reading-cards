@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 478" font-family="'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP',Arial,sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b4a6f"/></marker></defs>
+<rect width="600" height="478" fill="#fff"/>
+<text x="20" y="34" font-size="24" font-weight="700" fill="#1d2b3a">When funding stops, young researchers lose</text>
+<text x="20" y="66" font-size="24" font-weight="700" fill="#1d2b3a">out</text>
+<rect x="20" y="102" width="560.0" height="52" rx="10" fill="#eef3f9" stroke="#2b4a6f" stroke-width="3"/>
+<circle cx="54" cy="128" r="18" fill="#2b4a6f"/>
+<text x="54" y="136" font-size="22" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<text x="88" y="136" font-size="22" font-weight="700" fill="#1d2b3a">Federal grants are delayed or stopped</text>
+<path d="M300 159 V183" stroke="#2b4a6f" stroke-width="4" marker-end="url(#a)"/>
+<rect x="20" y="188" width="560.0" height="52" rx="10" fill="#eef3f9" stroke="#2b4a6f" stroke-width="3"/>
+<circle cx="54" cy="214" r="18" fill="#2b4a6f"/>
+<text x="54" y="222" font-size="22" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<text x="88" y="222" font-size="22" font-weight="700" fill="#1d2b3a">Labs hold back on hiring</text>
+<path d="M300 245 V269" stroke="#2b4a6f" stroke-width="4" marker-end="url(#a)"/>
+<rect x="20" y="274" width="560.0" height="78" rx="10" fill="#eef3f9" stroke="#2b4a6f" stroke-width="3"/>
+<circle cx="54" cy="313" r="18" fill="#2b4a6f"/>
+<text x="54" y="321" font-size="22" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<text x="88" y="308" font-size="22" font-weight="700" fill="#1d2b3a">Universities admit fewer Ph.D. students</text>
+<text x="88" y="334" font-size="20" fill="#5b6470">Berkeley admitted nearly 20% fewer</text>
+<path d="M300 357 V381" stroke="#2b4a6f" stroke-width="4" marker-end="url(#a)"/>
+<rect x="20" y="386" width="560.0" height="78" rx="10" fill="#fdf3dc" stroke="#c08a1e" stroke-width="3"/>
+<circle cx="54" cy="425" r="18" fill="#c08a1e"/>
+<text x="54" y="433" font-size="22" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+<text x="88" y="420" font-size="22" font-weight="700" fill="#1d2b3a">Young researchers look for jobs abroad</text>
+<text x="88" y="446" font-size="20" fill="#5b6470">21 countries are trying to attract them</text>
+</svg>
