@@ -57,7 +57,38 @@
     "url": "",
     "owner": ""
    },
-   "quote_photos": [],
+   "quote_photos": [
+    {
+     "img": "https://www.nichirei.co.jp/assets/images/top/img_company03.jpg",
+     "page": "https://www.nichirei.co.jp/",
+     "site": "ニチレイ 公式サイト",
+     "credit": "ニチレイ",
+     "caption": "ニチレイの本社ビル",
+     "section": "",
+     "kind": "引用",
+     "render": false
+    },
+    {
+     "img": "https://www.nichireifoods.co.jp/assets/images/common/mega-menu/img-1.webp",
+     "page": "https://www.nichireifoods.co.jp/",
+     "site": "ニチレイフーズ 公式サイト",
+     "credit": "ニチレイフーズ",
+     "caption": "ニチレイの冷凍食品",
+     "section": "背景",
+     "kind": "引用",
+     "render": false
+    },
+    {
+     "img": "https://www.nichirei-logi.co.jp/images/top/slide1.jpg",
+     "page": "https://www.nichirei-logi.co.jp/",
+     "site": "ニチレイロジグループ 公式サイト",
+     "credit": "ニチレイロジグループ",
+     "caption": "低温物流を担うニチレイロジグループの冷蔵倉庫",
+     "section": "仕組みと数字",
+     "kind": "引用",
+     "render": false
+    }
+   ],
    "photo_link": {
     "url": "",
     "site": ""
@@ -449,7 +480,28 @@
     "url": "",
     "owner": ""
    },
-   "quote_photos": [],
+   "quote_photos": [
+    {
+     "img": "https://www.nagano.ac.jp/outline/img/mv@sp.jpg",
+     "page": "https://www.nagano.ac.jp/outline/",
+     "site": "長野大学 公式サイト",
+     "credit": "長野大学",
+     "caption": "長野大学の建物",
+     "section": "",
+     "kind": "引用",
+     "render": false
+    },
+    {
+     "img": "https://www.nagano.ac.jp/upload/faculty/content/daigakuin072825_pic2.png",
+     "page": "https://www.nagano.ac.jp/",
+     "site": "長野大学 公式サイト",
+     "credit": "長野大学",
+     "caption": "長野大学の教室",
+     "section": "背景",
+     "kind": "引用",
+     "render": false
+    }
+   ],
    "photo_link": {
     "url": "",
     "site": ""
@@ -984,7 +1036,18 @@
     "url": "",
     "owner": ""
    },
-   "quote_photos": [],
+   "quote_photos": [
+    {
+     "img": "https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/000/001/top_page.png",
+     "page": "https://www.pref.okinawa.jp/",
+     "site": "沖縄県 公式サイト",
+     "credit": "沖縄県",
+     "caption": "沖縄県庁",
+     "section": "",
+     "kind": "引用",
+     "render": false
+    }
+   ],
    "photo_link": {
     "url": "",
     "site": ""
@@ -1182,7 +1245,18 @@
     "url": "",
     "owner": ""
    },
-   "quote_photos": [],
+   "quote_photos": [
+    {
+     "img": "https://www.assembly.ca.gov/sites/assembly.ca.gov/files/styles/large/public/2025-08/billsearch-ql.webp?itok=-dT81cKt",
+     "page": "https://www.assembly.ca.gov/",
+     "site": "カリフォルニア州議会下院 公式サイト",
+     "credit": "California State Assembly",
+     "caption": "法律を審議したカリフォルニア州議会の下院の議場",
+     "section": "",
+     "kind": "引用",
+     "render": false
+    }
+   ],
    "photo_link": {
     "url": "",
     "site": ""
@@ -1373,7 +1447,18 @@
     "url": "",
     "owner": ""
    },
-   "quote_photos": [],
+   "quote_photos": [
+    {
+     "img": "https://www.mcg.org.au/globalassets/global-media/images/shared-images/news/2026/12-december/bdt26_day1_373-1280x720.jpg",
+     "page": "https://www.mcg.org.au/",
+     "site": "Melbourne Cricket Ground 公式サイト",
+     "credit": "MCG",
+     "caption": "スポーツの試合でにぎわうメルボルン・クリケット・グラウンド",
+     "section": "背景",
+     "kind": "引用",
+     "render": false
+    }
+   ],
    "photo_link": {
     "url": "",
     "site": ""
@@ -1567,7 +1652,28 @@
     "url": "",
     "owner": ""
    },
-   "quote_photos": [],
+   "quote_photos": [
+    {
+     "img": "https://kumagaya-h.spec.ed.jp/lib/images/slide01.jpg",
+     "page": "https://kumagaya-h.spec.ed.jp/",
+     "site": "熊谷高校 公式サイト",
+     "credit": "埼玉県立熊谷高等学校",
+     "caption": "埼玉県立熊谷高校の校舎",
+     "section": "",
+     "kind": "引用",
+     "render": false
+    },
+    {
+     "img": "https://kumagaya-h.spec.ed.jp/lib/images/slide06.jpg",
+     "page": "https://kumagaya-h.spec.ed.jp/",
+     "site": "熊谷高校 公式サイト",
+     "credit": "埼玉県立熊谷高等学校",
+     "caption": "熊谷高校の校内",
+     "section": "背景",
+     "kind": "引用",
+     "render": false
+    }
+   ],
    "photo_link": {
     "url": "",
     "site": ""
@@ -1667,7 +1773,18 @@
     "url": "",
     "owner": ""
    },
-   "quote_photos": [],
+   "quote_photos": [
+    {
+     "img": "https://www.jva.or.jp/wp-content/uploads/2026/12/20261225-1.jpg",
+     "page": "https://www.jva.or.jp/",
+     "site": "日本バレーボール協会 公式サイト",
+     "credit": "日本バレーボール協会",
+     "caption": "12月25日に始まった、都道府県対抗の中学バレー全国大会の開会式",
+     "section": "",
+     "kind": "引用",
+     "render": false
+    }
+   ],
    "photo_link": {
     "url": "",
     "site": ""
@@ -1752,7 +1869,28 @@
     "url": "",
     "owner": ""
    },
-   "quote_photos": [],
+   "quote_photos": [
+    {
+     "img": "https://www.bigsight.jp/img/carousel-01-01.jpg",
+     "page": "https://www.bigsight.jp/",
+     "site": "東京ビッグサイト 公式サイト",
+     "credit": "東京ビッグサイト",
+     "caption": "コミケの会場になった東京ビッグサイト",
+     "section": "",
+     "kind": "引用",
+     "render": false
+    },
+    {
+     "img": "https://www.bigsight.jp/img/carousel-01-02.jpg",
+     "page": "https://www.bigsight.jp/",
+     "site": "東京ビッグサイト 公式サイト",
+     "credit": "東京ビッグサイト",
+     "caption": "東京ビッグサイトの展示ホール（別の催しのときの様子）",
+     "section": "背景",
+     "kind": "引用",
+     "render": false
+    }
+   ],
    "photo_link": {
     "url": "",
     "site": ""
@@ -1841,7 +1979,28 @@
     "url": "",
     "owner": ""
    },
-   "quote_photos": [],
+   "quote_photos": [
+    {
+     "img": "https://kaefer.com/wp-content/uploads/2025/12/KAEFER-HQ-News-Teaser-700x500-1.jpg",
+     "page": "https://kaefer.com/",
+     "site": "KAEFER 公式サイト",
+     "credit": "KAEFER",
+     "caption": "ブレーメンにあるケーファーの本社",
+     "section": "",
+     "kind": "引用",
+     "render": false
+    },
+    {
+     "img": "https://kaefer.com/wp-content/uploads/2026/02/KAEFER-Team-meeting.webp",
+     "page": "https://kaefer.com/company/",
+     "site": "KAEFER 公式サイト",
+     "credit": "KAEFER",
+     "caption": "作業の打ち合わせをするケーファーの社員",
+     "section": "背景",
+     "kind": "引用",
+     "render": false
+    }
+   ],
    "photo_link": {
     "url": "",
     "site": ""
@@ -1931,7 +2090,18 @@
     "url": "",
     "owner": ""
    },
-   "quote_photos": [],
+   "quote_photos": [
+    {
+     "img": "https://www.integralkk.com/images/top/top_recruit-gallery5.webp",
+     "page": "https://www.integralkk.com/",
+     "site": "インテグラル 公式サイト",
+     "credit": "インテグラル",
+     "caption": "投資ファンド、インテグラルのオフィスの入り口",
+     "section": "背景",
+     "kind": "引用",
+     "render": false
+    }
+   ],
    "photo_link": {
     "url": "",
     "site": ""
