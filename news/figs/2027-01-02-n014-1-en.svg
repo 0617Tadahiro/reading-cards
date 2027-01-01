@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 438" font-family="'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP',Arial,sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b4a6f"/></marker></defs>
+<rect width="600" height="438" fill="#fff"/>
+<text x="20" y="34" font-size="24" font-weight="700" fill="#1d2b3a">Three boxes in the new income statement</text>
+<rect x="20" y="70" width="560.0" height="104" rx="10" fill="#eef3f9" stroke="#2b4a6f" stroke-width="3"/>
+<rect x="20" y="70" width="12.0" height="104" rx="4" fill="#2b4a6f"/>
+<text x="50" y="104" font-size="22" font-weight="700" fill="#1d2b3a">Operating</text>
+<text x="50" y="130" font-size="20" fill="#5b6470">Sales and costs of the business, gains on</text>
+<text x="50" y="156" font-size="20" fill="#5b6470">equipment, impairment</text>
+<rect x="20" y="188" width="560.0" height="104" rx="10" fill="#eef3f9" stroke="#2b4a6f" stroke-width="3"/>
+<rect x="20" y="188" width="12.0" height="104" rx="4" fill="#2b4a6f"/>
+<text x="50" y="222" font-size="22" font-weight="700" fill="#1d2b3a">Investing</text>
+<text x="50" y="248" font-size="20" fill="#5b6470">Profits from stakes in other firms, deposit</text>
+<text x="50" y="274" font-size="20" fill="#5b6470">interest, dividends</text>
+<rect x="20" y="306" width="560.0" height="104" rx="10" fill="#eef3f9" stroke="#2b4a6f" stroke-width="3"/>
+<rect x="20" y="306" width="12.0" height="104" rx="4" fill="#2b4a6f"/>
+<text x="50" y="340" font-size="22" font-weight="700" fill="#1d2b3a">Financing</text>
+<text x="50" y="366" font-size="20" fill="#5b6470">Loan interest and other costs of raising</text>
+<text x="50" y="392" font-size="20" fill="#5b6470">money</text>
+</svg>

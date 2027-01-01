@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 438" font-family="'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP',Arial,sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b4a6f"/></marker></defs>
+<rect width="600" height="438" fill="#fff"/>
+<text x="20" y="34" font-size="24" font-weight="700" fill="#1d2b3a">Graduate programs with no new students in</text>
+<text x="20" y="66" font-size="24" font-weight="700" fill="#1d2b3a">Taiwan</text>
+<path d="M20 390 H580" stroke="#c9ced6" stroke-width="3"/>
+<polyline points="50,321 150,243 250,263 350,340 450,243 550,156" fill="none" stroke="#2b4a6f" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="50" cy="321" r="7" fill="#2b4a6f"/>
+<g paint-order="stroke" stroke="#fff" stroke-width="6" stroke-linejoin="round">
+<text x="50" y="305" font-size="20" font-weight="700" fill="#2b4a6f" text-anchor="middle">46</text>
+</g>
+<circle cx="150" cy="243" r="7" fill="#2b4a6f"/>
+<g paint-order="stroke" stroke="#fff" stroke-width="6" stroke-linejoin="round">
+<text x="150" y="227" font-size="20" font-weight="700" fill="#2b4a6f" text-anchor="middle">54</text>
+</g>
+<circle cx="250" cy="263" r="7" fill="#2b4a6f"/>
+<g paint-order="stroke" stroke="#fff" stroke-width="6" stroke-linejoin="round">
+<text x="250" y="247" font-size="20" font-weight="700" fill="#2b4a6f" text-anchor="middle">52</text>
+</g>
+<circle cx="350" cy="340" r="7" fill="#2b4a6f"/>
+<g paint-order="stroke" stroke="#fff" stroke-width="6" stroke-linejoin="round">
+<text x="350" y="324" font-size="20" font-weight="700" fill="#2b4a6f" text-anchor="middle">44</text>
+</g>
+<circle cx="450" cy="243" r="7" fill="#2b4a6f"/>
+<g paint-order="stroke" stroke="#fff" stroke-width="6" stroke-linejoin="round">
+<text x="450" y="227" font-size="20" font-weight="700" fill="#2b4a6f" text-anchor="middle">54</text>
+</g>
+<circle cx="550" cy="156" r="7" fill="#2b4a6f"/>
+<g paint-order="stroke" stroke="#fff" stroke-width="6" stroke-linejoin="round">
+<text x="550" y="140" font-size="20" font-weight="700" fill="#2b4a6f" text-anchor="middle">63</text>
+</g>
+<text x="50" y="420" font-size="20" fill="#5b6470" text-anchor="middle">2021</text>
+<text x="150" y="420" font-size="20" fill="#5b6470" text-anchor="middle">2022</text>
+<text x="250" y="420" font-size="20" fill="#5b6470" text-anchor="middle">2023</text>
+<text x="350" y="420" font-size="20" fill="#5b6470" text-anchor="middle">2024</text>
+<text x="450" y="420" font-size="20" fill="#5b6470" text-anchor="middle">2025</text>
+<text x="550" y="420" font-size="20" fill="#5b6470" text-anchor="middle">2026</text>
+</svg>

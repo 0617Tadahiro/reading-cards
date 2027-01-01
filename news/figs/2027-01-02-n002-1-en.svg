@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 614" font-family="'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP',Arial,sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b4a6f"/></marker></defs>
+<rect width="600" height="614" fill="#fff"/>
+<text x="20" y="34" font-size="24" font-weight="700" fill="#1d2b3a">Steps before the London school can open</text>
+<rect x="20" y="70" width="560.0" height="78" rx="10" fill="#eef3f9" stroke="#2b4a6f" stroke-width="3"/>
+<circle cx="54" cy="109" r="18" fill="#2b4a6f"/>
+<text x="54" y="117" font-size="22" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<text x="88" y="104" font-size="22" font-weight="700" fill="#1d2b3a">Enough families pay deposits</text>
+<text x="88" y="130" font-size="20" fill="#5b6470">Done, according to what parents were told</text>
+<path d="M300 153 V177" stroke="#2b4a6f" stroke-width="4" marker-end="url(#a)"/>
+<rect x="20" y="182" width="560.0" height="78" rx="10" fill="#eef3f9" stroke="#2b4a6f" stroke-width="3"/>
+<circle cx="54" cy="221" r="18" fill="#2b4a6f"/>
+<text x="54" y="229" font-size="22" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<text x="88" y="216" font-size="22" font-weight="700" fill="#1d2b3a">The group finds a building</text>
+<text x="88" y="242" font-size="20" fill="#5b6470">Not yet decided</text>
+<path d="M300 265 V289" stroke="#2b4a6f" stroke-width="4" marker-end="url(#a)"/>
+<rect x="20" y="294" width="560.0" height="106" rx="10" fill="#eef3f9" stroke="#2b4a6f" stroke-width="3"/>
+<circle cx="54" cy="347" r="18" fill="#2b4a6f"/>
+<text x="54" y="355" font-size="22" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<text x="88" y="328" font-size="22" font-weight="700" fill="#1d2b3a">It applies to register with the</text>
+<text x="88" y="356" font-size="22" font-weight="700" fill="#1d2b3a">government</text>
+<text x="88" y="382" font-size="20" fill="#5b6470">The advice is to allow at least six months</text>
+<path d="M300 405 V429" stroke="#2b4a6f" stroke-width="4" marker-end="url(#a)"/>
+<rect x="20" y="434" width="560.0" height="52" rx="10" fill="#eef3f9" stroke="#2b4a6f" stroke-width="3"/>
+<circle cx="54" cy="460" r="18" fill="#2b4a6f"/>
+<text x="54" y="468" font-size="22" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+<text x="88" y="468" font-size="22" font-weight="700" fill="#1d2b3a">Education inspectors visit the building</text>
+<path d="M300 491 V515" stroke="#2b4a6f" stroke-width="4" marker-end="url(#a)"/>
+<rect x="20" y="520" width="560.0" height="80" rx="10" fill="#fdf3dc" stroke="#c08a1e" stroke-width="3"/>
+<circle cx="54" cy="560" r="18" fill="#c08a1e"/>
+<text x="54" y="568" font-size="22" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+<text x="88" y="554" font-size="22" font-weight="700" fill="#1d2b3a">The school may open only after</text>
+<text x="88" y="582" font-size="22" font-weight="700" fill="#1d2b3a">registration</text>
+</svg>

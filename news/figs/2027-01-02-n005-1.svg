@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 402" font-family="'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP',Arial,sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b4a6f"/></marker></defs>
+<rect width="600" height="402" fill="#fff"/>
+<text x="20" y="34" font-size="24" font-weight="700" fill="#1d2b3a">英国の私立校で寮に住む生徒</text>
+<text x="20" y="90" font-size="20" fill="#1d2b3a">1974年</text>
+<rect x="20" y="100" width="436.2" height="34" rx="4" fill="#2b4a6f"/>
+<text x="466" y="125" font-size="22" font-weight="700" fill="#1d2b3a">114,104人</text>
+<text x="20" y="172" font-size="20" fill="#1d2b3a">2014年</text>
+<rect x="20" y="182" width="261.7" height="34" rx="4" fill="#2b4a6f"/>
+<text x="292" y="207" font-size="22" font-weight="700" fill="#1d2b3a">68,453人</text>
+<text x="20" y="254" font-size="20" fill="#1d2b3a">2021年</text>
+<rect x="20" y="264" width="238.6" height="34" rx="4" fill="#2b4a6f"/>
+<text x="269" y="289" font-size="22" font-weight="700" fill="#1d2b3a">62,405人</text>
+<text x="20" y="336" font-size="20" fill="#1d2b3a">2026年</text>
+<rect x="20" y="346" width="221.1" height="34" rx="4" fill="#c08a1e"/>
+<text x="251" y="371" font-size="22" font-weight="700" fill="#c08a1e">57,836人</text>
+</svg>
